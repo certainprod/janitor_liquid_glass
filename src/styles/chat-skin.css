@@ -53,8 +53,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_chatLayoutContainer_"] {
 /* Chat header / topbar / sidebar glass treatment (JanitorAI uses CSS modules, not <header>) */
 html[data-lg-jai="on"][data-lg-route="chat"] header,
 html[data-lg-jai="on"][data-lg-route="chat"] nav,
-html[data-lg-jai="on"][data-lg-route="chat"] aside,
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] {
+html[data-lg-jai="on"][data-lg-route="chat"] aside {
   background-color: var(--lg-jai-surface-strong) !important;
   border-bottom: 1px solid var(--lg-jai-border) !important;
   backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.75);
@@ -64,48 +63,127 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] {
     0 6px 24px rgba(0, 0, 0, 0.22);
 }
 
-/* Header buttons (Back, using janitor, menu) */
+/* Main chat header card: cohesive Liquid Glass panel with subtle bottom curve */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] {
+  background-color: color-mix(in srgb, #282828 52%, transparent) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-top: 0 !important;
+  border-radius: 0 0 22px 22px !important;
+  backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.55) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.55) !important;
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 30px rgba(0, 0, 0, 0.28) !important;
+  padding-bottom: 8px;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [class*="_headerContainer_"] {
+  background-color: color-mix(in srgb, rgb(12, 13, 19) 82%, transparent) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+/* Header buttons (Back, using janitor, menu): unified Liquid Glass pills at rest */
 html[data-lg-jai="on"][data-lg-route="chat"] header button,
 html[data-lg-jai="on"][data-lg-route="chat"] header a[role="button"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button {
-  border-radius: 9999px;
-  border: 1px solid transparent;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px) saturate(1.5);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 8px rgba(0, 0, 0, 0.16);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
   transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] header button:hover,
 html[data-lg-jai="on"][data-lg-route="chat"] header a[role="button"]:hover,
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button:hover {
-  background-color: rgba(255, 255, 255, 0.14) !important;
-  border-color: var(--lg-jai-border-strong) !important;
-  box-shadow: inset 0 1px 0 var(--lg-jai-highlight);
+  background-color: rgba(255, 255, 255, 0.17) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
-/* Composer OUTER wrapper: single unified Liquid Glass container (avoid double glass on inner wrapper) */
-html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] {
-  border-radius: 24px !important;
-  border: 1px solid var(--lg-jai-border) !important;
+/* Header character badge ("Artemis") and divider line */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDivider_"] {
+  padding-inline: 12px;
+  gap: 8px;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerLine_"] {
+  background: rgba(255, 255, 255, 0.12) !important;
+  height: 1px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"] {
+  padding: 4px 12px !important;
+  border-radius: 9999px !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Header expandable accordion panel (replace flat opaque rgb(42, 43, 46)) */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionPanel_"] {
   background-color: var(--lg-jai-surface-strong) !important;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.8);
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.8);
+  border: 1px solid var(--lg-jai-border) !important;
+  border-radius: 18px !important;
+  backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.6);
+  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.6);
   box-shadow:
     inset 0 1px 0 var(--lg-jai-highlight),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
-    var(--lg-jai-shadow) !important;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+    0 10px 28px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* Composer OUTER wrapper: authentic dark Liquid Glass card (from glass-card.tsx)
+ * with the kit's signature #3291FF focus accent (from glass-popover.tsx). */
+html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] {
+  border-radius: 26px !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  outline: 1px solid rgba(0, 0, 0, 0.22) !important;
+  outline-offset: 0 !important;
+  background-color: color-mix(in srgb, #282828 62%, transparent) !important;
+  background-clip: padding-box !important;
+  overflow: clip !important;
+  isolation: isolate;
+  backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.5) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 16px 36px rgba(0, 0, 0, 0.28),
+    0 26px 56px rgba(0, 0, 0, 0.18) !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [data-chat-composer="true"] {
+  background-color: color-mix(in srgb, rgb(14, 16, 22) 84%, transparent) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"]:focus-within {
-  border-color: var(--lg-jai-border-strong) !important;
+  border-color: rgba(50, 145, 255, 0.82) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    0 16px 48px rgba(0, 0, 0, 0.38) !important;
+    0 0 0 3px rgba(50, 145, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(50, 145, 255, 0.18),
+    0 18px 44px rgba(0, 0, 0, 0.38) !important;
 }
 
-/* Inner composer wrapper stays transparent so there is never a nested border */
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_chatInputInner_"] {
+/* Inner composer wrapper stays transparent only when it is NOT itself the [data-chat-composer] card. */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_chatInputInner_"]:not([data-chat-composer="true"]) {
   border: 0 !important;
   background-color: transparent !important;
   box-shadow: none !important;
@@ -151,6 +229,28 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button:
     0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
+@keyframes lg-jai-menu-pop {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lg-jai-menu-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+}
+
 /* Native floating menus, popovers, persona/slash command lists.
  * Excludes our own overlay and portaled liquid-glass popups so they are not repainted with a flat background. */
 html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
@@ -164,19 +264,82 @@ html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"]:not([data-lg-overla
   box-shadow:
     inset 0 1px 0 var(--lg-jai-highlight),
     var(--lg-jai-shadow) !important;
+  transform-origin: bottom left !important;
+  animation: lg-jai-menu-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
 
-/* Frosted Liquid Glass cards for chat messages (preserve native bottom action/arrow alignment) */
+/* Chakra / Popper floating containers stay mounted in DOM and toggle `visibility: hidden` <-> `visible`.
+ * Delaying the `visibility` flip on close lets the inner dialog/menu smoothly animate BOTH in and out. */
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement],
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper {
+  transition: visibility 0ms linear 0ms !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility: hidden"],
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility:hidden"],
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper[style*="visibility: hidden"],
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper[style*="visibility:hidden"] {
+  transition: visibility 0ms linear 220ms !important;
+  pointer-events: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility: hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility:hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility: hidden"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility:hidden"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility: hidden"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility:hidden"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper[style*="visibility: hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper[style*="visibility:hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+  opacity: 0 !important;
+  transform: translateY(18px) scale(0.94) !important;
+  transition:
+    opacity 180ms ease-in,
+    transform 210ms cubic-bezier(0.4, 0, 1, 1) !important;
+}
+
+/* Radix UI Popovers / Menus (e.g. Thinking button): Radix Presence keeps the node mounted
+ * while a CSS animation is running on `[data-state="closed"]`. */
+html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+  transform-origin: var(--radix-popover-content-transform-origin, bottom center) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"][data-state="closed"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"][data-state="closed"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"][data-state="closed"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+  animation: lg-jai-menu-exit 200ms cubic-bezier(0.4, 0, 1, 1) both !important;
+  pointer-events: none !important;
+}
+
+/* Frosted Liquid Glass cards for chat messages (preserve native bottom action/arrow alignment).
+ * clip-path: inset(0 round 22px) forces Firefox/Zen WebRender to mask backdrop-filter strictly
+ * to the 22px curve with zero rectangular bleed outside the corners. */
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_messageDisplayWrapper_"] {
   border-radius: 22px !important;
   border: 1px solid var(--lg-jai-border) !important;
   background-color: var(--lg-jai-surface) !important;
+  background-clip: padding-box !important;
+  clip-path: inset(0 round 22px) !important;
+  margin-block: 6px;
   backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.65);
   -webkit-backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.65);
   box-shadow:
     inset 0 1px 0 var(--lg-jai-highlight),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-    0 10px 30px rgba(0, 0, 0, 0.22) !important;
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04) !important;
 }
 
 /* Subtle scrollbar styling for chat */
@@ -194,13 +357,19 @@ html[data-lg-jai="on"][data-lg-route="chat"] ::-webkit-scrollbar-track {
   background: transparent;
 }
 
-/* Reduced motion: disable the transitions this skin adds */
+/* Reduced motion: disable the transitions and animations this skin adds */
 @media (prefers-reduced-motion: reduce) {
   html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"],
   html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button,
   html[data-lg-jai="on"][data-lg-route="chat"] header button,
-  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button {
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button,
+  html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+  html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+  html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+  html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement],
+  html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper {
     transition: none !important;
+    animation: none !important;
   }
 }
 

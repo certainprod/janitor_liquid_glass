@@ -225,10 +225,12 @@ type Page = {
   rigid: boolean
   /** A scroll of the page asked for the frame being drawn, and the timer of the picture taken once it has ended. */
   scrolled: boolean
+  /** A nested element scrolled under the glass; refresh faster than the idle 120 ms cadence. */
+  innerScrolled: boolean
   timer: number
 }
 
-const newPage = (): Page => ({ canvas: document.createElement('canvas'), ctx: null, key: '', at: 0, stale: true, fill: '', size: '', left: 0, top: 0, sx: 0, sy: 0, pinned: [], rigid: false, scrolled: false, timer: 0 })
+const newPage = (): Page => ({ canvas: document.createElement('canvas'), ctx: null, key: '', at: 0, stale: true, fill: '', size: '', left: 0, top: 0, sx: 0, sy: 0, pinned: [], rigid: false, scrolled: false, innerScrolled: false, timer: 0 })
 
 /** The shared physics and shape of one popup: the anchor's canvas and the surface's both draw it. */
 function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: GlassPopupFrom) {
@@ -928,9 +930,10 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
           // Never re-read the page mid-flight: that would drop frames. Nor for its age while the
           // page scrolls and the glass rides along (as in GlassLayer): nothing behind it changes
           // then, and it takes one picture once the scroll has ended, in its turn.
-          const aged = now - page.at > 120
+          const aged = now - page.at > (page.innerScrolled ? 16 : 120)
           const carried = rides && page.scrolled
           page.scrolled = false
+          page.innerScrolled = false
           const again = !!page.ctx && (page.stale || (key !== page.key && !rides) || (!moving && aged && !carried))
           clearTimeout(page.timer)
           page.timer = 0
@@ -1469,6 +1472,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     // (When it is the page that scrolls, the glass and what is behind it go by together.)
     const onScroll = (ev: Event) => {
       if (!(ev.target instanceof Element)) for (const p of [...pages, panelPage]) if (p) p.scrolled = true
+      else for (const p of [...pages, panelPage]) if (p) p.innerScrolled = true
       if (triggerView) triggerView.repaint = true
       if (panelView) panelView.repaint = true
       e.wake()

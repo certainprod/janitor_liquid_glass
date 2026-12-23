@@ -21,5 +21,5 @@
 
 ## Status & Next Steps
 - **Done:** MVP for `/chats/*`; audit fixes; Firefox/Zen WebGL2 runtime bridge (`firefox-webgl-bridge.ts`: `requestIdleCallback` window-binding + `CanvasRenderingContext2D.drawImage` 2D+WebGL2 taint guard with teardown); `Clear`/`Tinted` wired via `data-lg-material` + `--glass-tint`; removed double `backdrop-filter` lag on WebGL2 popover; `tempo="quick"` + crisp resting composer border.
-- **Gotchas:** `GlassPopoverContent` ignores `side` unless `over="edge"`. `PopoverContent` portals to `document.body` outside `[data-lg-overlay-root]` (exclude `:not([data-glass-popup])` in `chat-skin.css`). Content-script `history.pushState` patch does NOT see page navigation — polling is authoritative.
+- **Gotchas:** `GlassPopoverContent` ignores `side` unless `over="edge"`. `PopoverContent` portals to `document.body` outside `[data-lg-overlay-root]` (exclude `:not([data-glass-popup])` in `chat-skin.css`). Content-script `history.pushState` patch does NOT see page navigation — polling is authoritative. Local 4-line patch in `glass-popup.tsx` (`innerScrolled` flag) lowers snapshot throttle from `120 ms` to `16 ms` during nested container scroll.
 - **Next:** Verify WebGL2 refraction, zero `SecurityError` spam, and smooth popover animation live in Zen (`about:debugging` → Reload `firefox-mv2\manifest.json` + `Ctrl+Shift+R`).

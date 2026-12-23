@@ -22,7 +22,6 @@ export function SettingsPopover({ settings, onUpdate }: SettingsPopoverProps) {
     <GlassPopover
       key={settings.dockPosition}
       from={settings.dockPosition === 'top' ? 'top' : 'bottom'}
-      tempo="quick"
     >
       <GlassPopoverTrigger
         aria-label="Liquid Glass settings"
