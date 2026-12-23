@@ -14,6 +14,7 @@ describe('migrateSettings', () => {
       material: 'invalid',
       chatBubbleGlass: false,
       dockPosition: 'top',
+      chatBackdrop: 'invalid',
     });
 
     expect(result).toEqual({
@@ -23,6 +24,14 @@ describe('migrateSettings', () => {
       material: 'clear',
       chatBubbleGlass: false,
       dockPosition: 'top',
+      chatBackdrop: 'art',
     });
+  });
+
+  it('preserves valid chatBackdrop values', () => {
+    expect(migrateSettings({ chatBackdrop: 'grid' }).chatBackdrop).toBe('grid');
+    expect(migrateSettings({ chatBackdrop: 'dots' }).chatBackdrop).toBe('dots');
+    expect(migrateSettings({ chatBackdrop: 'plain' }).chatBackdrop).toBe('plain');
+    expect(migrateSettings({ chatBackdrop: 'art' }).chatBackdrop).toBe('art');
   });
 });

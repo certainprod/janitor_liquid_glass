@@ -1,6 +1,7 @@
 export type RenderMode = 'webgl' | 'lite';
 export type GlassMaterial = 'clear' | 'tinted';
 export type DockPosition = 'bottom' | 'top';
+export type ChatBackdrop = 'art' | 'grid' | 'dots' | 'plain';
 
 export interface ExtensionSettings {
   schemaVersion: 1;
@@ -9,6 +10,7 @@ export interface ExtensionSettings {
   material: GlassMaterial;
   chatBubbleGlass: boolean;
   dockPosition: DockPosition;
+  chatBackdrop: ChatBackdrop;
 }
 
 export const STORAGE_KEY = 'lg_jai_settings';
@@ -20,6 +22,7 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
   material: 'clear',
   chatBubbleGlass: true,
   dockPosition: 'bottom',
+  chatBackdrop: 'art',
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -46,6 +49,13 @@ export function migrateSettings(raw: unknown): ExtensionSettings {
     dockPosition: raw.dockPosition === 'top' || raw.dockPosition === 'bottom'
       ? raw.dockPosition
       : DEFAULT_SETTINGS.dockPosition,
+    chatBackdrop:
+      raw.chatBackdrop === 'art' ||
+      raw.chatBackdrop === 'grid' ||
+      raw.chatBackdrop === 'dots' ||
+      raw.chatBackdrop === 'plain'
+        ? raw.chatBackdrop
+        : DEFAULT_SETTINGS.chatBackdrop,
   };
 }
 

@@ -49,9 +49,42 @@ export default defineContentScript({
       html.removeAttribute('data-lg-mode');
       html.removeAttribute('data-lg-material');
       html.removeAttribute('data-lg-bubbles');
+      html.removeAttribute('data-lg-backdrop');
+      html.style.removeProperty('--lg-jai-art-url');
+    };
+
+    let artTimer: number | null = null;
+    const stopArtTimer = () => {
+      if (artTimer !== null) {
+        window.clearTimeout(artTimer);
+        artTimer = null;
+      }
+    };
+
+    /**
+     * Reads the bot avatar image URL from the chat DOM and exposes it via CSS
+     * `--lg-jai-art-url` so the Art backdrop uses pure CSS blur (no canvas CORS taint).
+     */
+    const syncChatArt = (retriesLeft = 6) => {
+      stopArtTimer();
+      const html = document.documentElement;
+      const img =
+        document.querySelector<HTMLImageElement>('img[src*="bot-avatars"]') ??
+        document.querySelector<HTMLImageElement>('[class*="_accordionPanel_"] img') ??
+        document.querySelector<HTMLImageElement>('[class*="_headerContainer_"] img');
+      const src = img?.currentSrc || img?.src || '';
+      if (src) {
+        const escaped = src.replace(/"/g, '\\"');
+        html.style.setProperty('--lg-jai-art-url', `url("${escaped}")`);
+        return;
+      }
+      if (retriesLeft > 0 && currentRoute === 'chat' && !ctx.isInvalid) {
+        artTimer = window.setTimeout(() => syncChatArt(retriesLeft - 1), 600);
+      }
     };
 
     const unmountOverlay = () => {
+      stopArtTimer();
       reactRoot?.unmount();
       reactRoot = null;
       hostEl?.remove();
@@ -79,6 +112,12 @@ export default defineContentScript({
       html.setAttribute('data-lg-mode', currentSettings.renderMode);
       html.setAttribute('data-lg-material', currentSettings.material);
       html.setAttribute('data-lg-bubbles', currentSettings.chatBubbleGlass ? 'on' : 'off');
+      html.setAttribute('data-lg-backdrop', currentSettings.chatBackdrop);
+      if (currentSettings.chatBackdrop === 'art') {
+        syncChatArt();
+      } else {
+        stopArtTimer();
+      }
 
       // Mount in Light DOM with data-glass-skip so liquid-glass's dom-snapshot
       // walks document.body directly to refract the real JanitorAI page behind it.

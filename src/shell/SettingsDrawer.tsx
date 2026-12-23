@@ -9,7 +9,7 @@ import {
   GlassPopoverTitle,
   GlassPopoverTrigger,
 } from '@/components/liquid-glass/glass-popover';
-import type { DockPosition, ExtensionSettings, GlassMaterial, RenderMode } from '@/storage/settings';
+import type { ChatBackdrop, DockPosition, ExtensionSettings, GlassMaterial, RenderMode } from '@/storage/settings';
 import { SlidersIcon } from './Icons';
 
 interface SettingsPopoverProps {
@@ -35,7 +35,7 @@ export function SettingsPopover({ settings, onUpdate }: SettingsPopoverProps) {
         side={settings.dockPosition === 'top' ? 'bottom' : 'top'}
         align="start"
         sideOffset={12}
-        className="w-72"
+        className="w-80"
         style={
           {
             '--glass-tint':
@@ -89,6 +89,22 @@ export function SettingsPopover({ settings, onUpdate }: SettingsPopoverProps) {
               options={[
                 { value: 'bottom', label: 'Bottom' },
                 { value: 'top', label: 'Top' },
+              ]}
+            />
+          </div>
+
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm font-medium">Backdrop</span>
+            <GlassTabs
+              aria-label="Chat backdrop"
+              size="sm"
+              value={settings.chatBackdrop}
+              onValueChange={(value) => onUpdate({ chatBackdrop: value as ChatBackdrop })}
+              options={[
+                { value: 'art', label: 'Art' },
+                { value: 'grid', label: 'Grid' },
+                { value: 'dots', label: 'Dots' },
+                { value: 'plain', label: 'Plain' },
               ]}
             />
           </div>
