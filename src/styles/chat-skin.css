@@ -362,6 +362,8 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] {
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerGrid_"] {
+  position: relative !important;
+  z-index: 3 !important;
   width: 100% !important;
   max-width: none !important;
   flex: 0 0 auto !important;
@@ -379,6 +381,15 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerGrid_"] > * {
   display: flex !important;
   align-items: center !important;
   gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class*="_menuWrapper_"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+  overflow: visible !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [class*="_headerContainer_"] {
@@ -404,20 +415,23 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class
   pointer-events: auto;
 }
 
-/* Header buttons (Back, using janitor, menu): unified Liquid Glass pills at rest */
+/* Header buttons (Back, using janitor, menu): unified Liquid Glass pills at rest.
+ * Scoped to _headerGrid_ (not _accordionPanel_ descendants) and without nested backdrop-filter
+ * so Chrome/Blink never clips hover borders when the chat drawer/panel is open. */
 html[data-lg-jai="on"][data-lg-route="chat"] header button,
 html[data-lg-jai="on"][data-lg-route="chat"] header a[role="button"],
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button {
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerGrid_"] button {
   border-radius: 9999px !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   background-color: rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(12px) saturate(1.5);
-  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 2px 8px rgba(0, 0, 0, 0.16);
   padding: 6px 12px !important;
   min-height: 34px;
+  flex-shrink: 0;
   font-family: var(--lg-apple-font) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
@@ -425,9 +439,36 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button
   transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerGrid_"] button[class*="_apiTag_"] {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerGrid_"] :is(
+  button[class*="_menuButton_"],
+  button[aria-label*="close" i],
+  button[aria-label*="закрыть" i],
+  button:has(> svg:only-child)
+) {
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
 html[data-lg-jai="on"][data-lg-route="chat"] header button:hover,
 html[data-lg-jai="on"][data-lg-route="chat"] header a[role="button"]:hover,
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button:hover {
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerGrid_"] button:hover {
   background-color: rgba(255, 255, 255, 0.17) !important;
   border-color: rgba(255, 255, 255, 0.34) !important;
   box-shadow:
@@ -435,19 +476,50 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button
     0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
-/* Header character badge ("Artemis") centered cleanly inside the floating pill toolbar */
+/* Header character badge ("Artemis") centered cleanly inside the floating pill toolbar.
+ * Constrained width + 2-line clamp prevents long bot titles from colliding with Back or "используется janitor". */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class*="_customDivider_"] {
   position: absolute !important;
   top: 50% !important;
   left: 50% !important;
   transform: translate(-50%, -50%) !important;
   width: auto !important;
+  max-width: clamp(160px, calc(100% - 450px), 460px) !important;
   padding: 0 !important;
   margin: 0 !important;
   gap: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
   pointer-events: none !important;
   overflow: visible !important;
   z-index: 2 !important;
+}
+
+/* When the side drawer/panel is open or the viewport is medium-width, anchor the bot title
+ * strictly between Back (left) and "используется janitor" + menu (right) to avoid collisions. */
+@media (min-width: 641px) {
+  html[data-lg-jai="on"][data-lg-route="chat"]:has(
+    [class*="_panel_rum1c_"],
+    [class*="_panel_"][class*="_docs_"],
+    [class*="_dockedPanel_"]
+  ) [class*="_headerContainer_"] [class*="_customDivider_"] {
+    left: 104px !important;
+    right: 236px !important;
+    transform: translateY(-50%) !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 1080px) and (min-width: 641px) {
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class*="_customDivider_"] {
+    left: 104px !important;
+    right: 236px !important;
+    transform: translateY(-50%) !important;
+    width: auto !important;
+    max-width: none !important;
+  }
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class*="_customDividerLine_"] {
@@ -460,9 +532,12 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"] {
   pointer-events: auto !important;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 6px 16px !important;
-  border-radius: 9999px !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 5px 14px !important;
+  border-radius: 18px !important;
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   backdrop-filter: none !important;
@@ -471,11 +546,41 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"] {
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 2px 10px rgba(0, 0, 0, 0.16) !important;
   font-family: var(--lg-apple-display) !important;
-  font-size: 13.5px !important;
+  font-size: 13px !important;
   font-weight: 600 !important;
+  line-height: 1.2 !important;
   letter-spacing: -0.01em !important;
+  text-align: center !important;
   color: rgba(255, 255, 255, 0.96) !important;
   transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+/* Clean 2-line wrap with ellipsis for long bot titles without distorting inline chevrons */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"]:not(:has(button, a, span, p)),
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"] :is(button, a):not(:has(span, p, svg)),
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"] :is(span, p):not(:has(span, svg)) {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"] :is(button, a):has(span, svg) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"] svg {
+  flex-shrink: 0 !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"]:hover {
@@ -728,21 +833,37 @@ html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [role="d
   background-color: rgba(10, 13, 22, 0.9) !important;
 }
 
-/* Menu / listbox options & composer persona/command menu items (`.captured-menu-label`)
- * matched 1:1 to GlassSelect items (`rounded-2xl h-10 px-3.5`, soft white/14 hover). */
+/* Menu / listbox options & assistant/persona dropdown items (`.captured-menu-label`)
+ * Overhauled Tahoe Liquid Glass hierarchy: strips cheap grey highlight bars, separates
+ * assistant actions, active persona row (checkmark + edit pencil), and footer actions cleanly. */
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] > div:has(.vertical-scroll-fade-mask):not([data-lg-overlay-root] *):not([data-glass-popup]) :is(div, section, ul):not([role="separator"]):not([aria-selected="true"]):not([data-active]):not([data-highlighted]),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper > div:has(.vertical-scroll-fade-mask):not([data-lg-overlay-root] *):not([data-glass-popup]) :is(div, section, ul):not([role="separator"]):not([aria-selected="true"]):not([data-active]):not([data-highlighted]) {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
 html[data-lg-jai="on"][data-lg-route="chat"] [role="menuitem"]:not([data-lg-overlay-root] *):not([data-glass-popup] *),
 html[data-lg-jai="on"][data-lg-route="chat"] [role="option"]:not([data-lg-overlay-root] *):not([data-glass-popup] *),
 html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask button:has(.captured-menu-label),
-html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask > div > button {
-  border-radius: 16px !important;
-  border: 0 !important;
+html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask > div > button,
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] > div:has(.vertical-scroll-fade-mask) button,
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper > div:has(.vertical-scroll-fade-mask) button {
+  border-radius: 14px !important;
+  border: 1px solid transparent !important;
   outline: none !important;
-  min-height: 38px;
-  padding-inline: 14px !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  min-height: 36px;
+  padding: 6px 12px !important;
+  gap: 8px;
   font-family: var(--lg-apple-font) !important;
+  font-size: 13.5px !important;
   font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
   color: rgba(255, 255, 255, 0.94) !important;
-  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [role="menuitem"]:not([data-lg-overlay-root] *):not([data-glass-popup] *):hover,
@@ -752,16 +873,62 @@ html[data-lg-jai="on"][data-lg-route="chat"] [role="menuitem"]:not([data-lg-over
 html[data-lg-jai="on"][data-lg-route="chat"] [role="option"]:not([data-lg-overlay-root] *):not([data-glass-popup] *):hover,
 html[data-lg-jai="on"][data-lg-route="chat"] [role="option"]:not([data-lg-overlay-root] *):not([data-glass-popup] *)[data-highlighted],
 html[data-lg-jai="on"][data-lg-route="chat"] [role="option"]:not([data-lg-overlay-root] *):not([data-glass-popup] *)[data-focus],
-html[data-lg-jai="on"][data-lg-route="chat"] [role="option"]:not([data-lg-overlay-root] *):not([data-glass-popup] *)[aria-selected="true"],
 html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask button:has(.captured-menu-label):hover,
-html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask button:has(.captured-menu-label):focus,
 html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask button:has(.captured-menu-label):focus-visible,
 html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask button:has(.captured-menu-label)[data-highlighted],
 html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask > div > button:hover,
-html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask > div > button:focus,
-html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask > div > button:focus-visible {
-  background-color: rgba(255, 255, 255, 0.14) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask > div > button:focus-visible,
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] > div:has(.vertical-scroll-fade-mask) button:hover,
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] > div:has(.vertical-scroll-fade-mask) button:focus-visible,
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper > div:has(.vertical-scroll-fade-mask) button:hover,
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper > div:has(.vertical-scroll-fade-mask) button:focus-visible {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+/* Active / selected persona row inside assistant & persona dropdowns */
+html[data-lg-jai="on"][data-lg-route="chat"] [role="option"]:not([data-lg-overlay-root] *):not([data-glass-popup] *)[aria-selected="true"],
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] > div:has(.vertical-scroll-fade-mask) :is([aria-selected="true"], [data-active="true"], [class*="active" i], [class*="selected" i]),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper > div:has(.vertical-scroll-fade-mask) :is([aria-selected="true"], [data-active="true"], [class*="active" i], [class*="selected" i]) {
+  background-color: rgba(10, 132, 255, 0.16) !important;
+  border: 1px solid rgba(10, 132, 255, 0.34) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Compact circular edit-pencil icon button inside persona rows (no boxy grey hover square) */
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] > div:has(.vertical-scroll-fade-mask) button:has(> svg:only-child),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper > div:has(.vertical-scroll-fade-mask) button:has(> svg:only-child),
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]) button:has(> svg:only-child) {
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* Subtle glass hairline dividers & muted secondary labels inside assistant/persona popups */
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] > div:has(.vertical-scroll-fade-mask) :is(hr, [role="separator"]),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper > div:has(.vertical-scroll-fade-mask) :is(hr, [role="separator"]),
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]) :is(hr, [role="separator"]) {
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  background-color: rgba(255, 255, 255, 0.09) !important;
+  margin-block: 5px !important;
+  margin-inline: 8px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] > div:has(.vertical-scroll-fade-mask) :is(small, [class*="subtitle" i], [class*="description" i], [class*="badge" i]),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper > div:has(.vertical-scroll-fade-mask) :is(small, [class*="subtitle" i], [class*="description" i], [class*="badge" i]) {
+  color: rgba(255, 255, 255, 0.56) !important;
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
 }
 
 /* Composer persona/command menu outer container (always mounted, toggles visibility via Popper).
@@ -981,6 +1148,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuItem_"]:focus-visible
 /* Floating Settings / Memory / Customize / Glass panel (_panel_rum1c_) — macOS Tahoe full redesign */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] {
+  z-index: 45 !important;
   border-radius: 24px !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   background: rgba(14, 18, 28, 0.78) !important;
@@ -1015,6 +1183,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"]
   padding: 10px 12px !important;
   min-height: 52px !important;
   height: auto !important;
+  overflow: visible !important;
   background: rgba(255, 255, 255, 0.03) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
 }
@@ -1025,23 +1194,34 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"]
   inset: auto !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 5px !important;
+  gap: 6px !important;
   flex: 0 0 auto !important;
   width: auto !important;
   height: auto !important;
   margin: 0 !important;
   padding: 0 !important;
+  overflow: visible !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_iconButton_rum1c_"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_iconButton_"] {
   width: 28px !important;
   height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
   border-radius: 9999px !important;
   background: rgba(255, 255, 255, 0.07) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
   color: rgba(255, 255, 255, 0.86) !important;
-  transition: background-color 140ms ease, border-color 140ms ease !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_iconButton_rum1c_"]:hover,
@@ -1281,18 +1461,223 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_nameText_"] {
   color: rgba(255, 255, 255, 0.96) !important;
 }
 
+/* Eliminate dark/black horizontal hover bar behind message action buttons (_bdlxg_).
+ * Strictly avoids padding/margin/overflow/clip-path on LI._messageDisplayWrapper_ or _scroller_. */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"] :is(
+  [class*="_messageControls_"],
+  [class*="_messageFooter_"],
+  [class*="_botMessageControlWrapper_"],
+  [class*="_controlPanel_"],
+  [class*="_botChoicesContainer_"],
+  [class*="_actionBar_"],
+  [class*="_hoverBar_"],
+  [class*="_footerActions_"],
+  [class*="_bdlxg_"]:has(> button[class*="_controlPanelButton_"], > button[class*="_footerActionButton_"], > button[class*="_botChoiceButton_"])
+),
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"] :is(
+  [class*="_messageControls_"],
+  [class*="_messageFooter_"],
+  [class*="_botMessageControlWrapper_"],
+  [class*="_controlPanel_"],
+  [class*="_botChoicesContainer_"],
+  [class*="_actionBar_"],
+  [class*="_hoverBar_"],
+  [class*="_footerActions_"],
+  [class*="_bdlxg_"]:has(> button[class*="_controlPanelButton_"], > button[class*="_footerActionButton_"], > button[class*="_botChoiceButton_"])
+):hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"] :is(
+  [class*="_messageControls_"],
+  [class*="_messageFooter_"],
+  [class*="_botMessageControlWrapper_"],
+  [class*="_controlPanel_"]
+)::before,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"] :is(
+  [class*="_messageControls_"],
+  [class*="_messageFooter_"],
+  [class*="_botMessageControlWrapper_"],
+  [class*="_controlPanel_"]
+)::after {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_controlPanelButton_"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_footerActionButton_"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_botChoiceButton_"] {
   border-radius: 9999px !important;
-  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_controlPanelButton_"]:hover,
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_footerActionButton_"]:hover,
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_botChoiceButton_"]:hover {
-  background-color: rgba(255, 255, 255, 0.12) !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
   color: #ffffff !important;
+}
+
+/* Message edit mode (CHAT-01): Tahoe Liquid Glass textarea, confirm/cancel icons & "Ассистент" button */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"] textarea {
+  width: 100%;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background-color: rgba(10, 13, 22, 0.5) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 2px 8px rgba(0, 0, 0, 0.24) !important;
+  padding: 12px 14px !important;
+  font-family: var(--lg-apple-font) !important;
+  line-height: 1.55 !important;
+  outline: none !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"] textarea:focus,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"] textarea:focus-visible {
+  border-color: rgba(10, 132, 255, 0.72) !important;
+  background-color: rgba(10, 13, 22, 0.62) !important;
+  box-shadow:
+    0 0 0 3px rgba(10, 132, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"]:has(textarea) button:not([class*="_botChoiceButton_"]) {
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background-color: rgba(255, 255, 255, 0.09) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 8px rgba(0, 0, 0, 0.18) !important;
+  min-height: 30px;
+  padding: 4px 12px !important;
+  font-family: var(--lg-apple-font) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"]:has(textarea) button:has(> svg:only-child) {
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"]:has(textarea) button:not([class*="_botChoiceButton_"]):hover {
+  background-color: rgba(255, 255, 255, 0.17) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  color: #ffffff !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"]:has(textarea) :is(
+  button[aria-label*="save" i],
+  button[aria-label*="confirm" i],
+  button[aria-label*="сохран" i],
+  button[aria-label*="примен" i],
+  button[title*="save" i],
+  button[title*="сохран" i]
+):hover {
+  background-color: rgba(10, 132, 255, 0.28) !important;
+  border-color: rgba(10, 132, 255, 0.6) !important;
+  color: #ffffff !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"]:has(textarea) :is(
+  button[aria-label*="cancel" i],
+  button[aria-label*="отмен" i],
+  button[title*="cancel" i],
+  button[title*="отмен" i]
+):hover {
+  background-color: rgba(255, 69, 58, 0.22) !important;
+  border-color: rgba(255, 105, 97, 0.48) !important;
+  color: #ff9c97 !important;
+}
+
+/* Bottom persona picker modal ("Искать персоны..." / "Новая персона") & "прокси разрешены" banner on /chat */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_modal_4i2wy_"] {
+  overflow: hidden !important;
+  background: rgba(14, 18, 28, 0.82) !important;
+  backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 26px 26px 0 0 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 24px 64px rgba(0, 0, 0, 0.54) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_modal_4i2wy_"] [class*="_footer_4i2wy_"] {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  padding: 12px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_modal_4i2wy_"], [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup])) :is(div, form, label):has(> input:is([type="search"], [placeholder*="Search" i], [placeholder*="Искать" i], [placeholder*="персон" i], [placeholder*="persona" i])) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 9999px !important;
+  min-height: 38px !important;
+  padding-inline: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_modal_4i2wy_"], [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup])) :is(div, form, label):has(> input:is([type="search"], [placeholder*="Search" i], [placeholder*="Искать" i], [placeholder*="персон" i], [placeholder*="persona" i])):focus-within {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(10, 132, 255, 0.72) !important;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.2) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_modal_4i2wy_"], [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup])) input:is([type="search"], [placeholder*="Search" i], [placeholder*="Искать" i], [placeholder*="персон" i], [placeholder*="persona" i]) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-family: var(--lg-apple-font) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionPanel_"] :is([class*="proxy" i], [class*="Proxy"]),
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_chatInputContainer_"] :is([class*="proxy" i], [class*="Proxy"]) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 11px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
 }
 
 /* Liquid Glass styling for Customize Background image dropzone & slider value pills */

@@ -783,7 +783,23 @@ export function NativeControlsBridge() {
       }
     };
 
-    const scheduleScan = () => {
+    const scheduleScan = (mutations?: MutationRecord[]) => {
+      if (mutations && registry.size === 0) {
+        let relevant = false;
+        for (const m of mutations) {
+          for (const node of m.addedNodes) {
+            if (
+              node instanceof HTMLElement &&
+              (node.matches(PANEL_SELECTOR) || node.querySelector(PANEL_SELECTOR) !== null)
+            ) {
+              relevant = true;
+              break;
+            }
+          }
+          if (relevant) break;
+        }
+        if (!relevant) return;
+      }
       if (rafId !== null) return;
       rafId = requestAnimationFrame(scan);
     };
