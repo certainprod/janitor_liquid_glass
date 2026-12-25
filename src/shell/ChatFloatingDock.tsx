@@ -1,148 +1,134 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import type { JanitorRoute } from '@/adapters/route-observer';
 import type { ExtensionSettings } from '@/storage/settings';
-import { SlidersIcon } from './Icons';
 import { SettingsPopover } from './SettingsDrawer';
 
 interface ChatFloatingDockProps {
   settings: ExtensionSettings;
+  route: JanitorRoute;
+  pathname?: string;
   onUpdate: (patch: Partial<Omit<ExtensionSettings, 'schemaVersion'>>) => void;
 }
 
 /**
  * Compact floating settings trigger anchored in a free edge margin so it never
  * clips off-screen or overlaps JanitorAI's composer / Thinking / Send controls.
+ * Respects iOS safe-area insets and hides while the mobile virtual keyboard is open.
  */
-export function ChatFloatingDock({ settings, onUpdate }: ChatFloatingDockProps) {
-  const [liteMenuOpen, setLiteMenuOpen] = useState(false);
+export function ChatFloatingDock({
+  settings,
+  route,
+  pathname,
+  onUpdate,
+}: ChatFloatingDockProps) {
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
+  const [chatDockPos, setChatDockPos] = useState<{ top: number; left?: number } | null>(null);
 
-  const positionClass =
-    settings.dockPosition === 'top' ? 'top-20 left-4' : 'bottom-4 left-4';
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const check = () => {
+      // On iOS Safari / mobile, visualViewport.height shrinks significantly when the keyboard opens.
+      setKeyboardOpen(window.innerHeight - vv.height > 140);
+    };
+    check();
+    vv.addEventListener('resize', check, { passive: true });
+    return () => vv.removeEventListener('resize', check);
+  }, []);
 
-  if (settings.renderMode === 'lite') {
-    const surfaceClass =
-      settings.material === 'tinted'
-        ? 'lg-lite-surface lg-lite-surface-tinted'
-        : 'lg-lite-surface';
+  const isTop = settings.dockPosition === 'top';
 
-    const menuPositionClass =
-      settings.dockPosition === 'top'
-        ? 'top-full mt-2 left-0'
-        : 'bottom-full mb-2 left-0';
+  useEffect(() => {
+    const html = document.documentElement;
+    if (route === 'chat' && isTop) {
+      html.setAttribute('data-lg-has-dock', 'top');
+    } else {
+      html.removeAttribute('data-lg-has-dock');
+    }
+    return () => {
+      html.removeAttribute('data-lg-has-dock');
+    };
+  }, [route, isTop]);
 
-    return (
-      <div
-        data-lg-interactive=""
-        className={`fixed ${positionClass}`}
-      >
-        <div className="relative">
-          <button
-            type="button"
-            aria-label="Liquid Glass settings"
-            title="Liquid Glass settings"
-            className={`${surfaceClass} lg-lite-btn !h-10 !w-10 rounded-full`}
-            onClick={() => setLiteMenuOpen((open) => !open)}
-          >
-            <SlidersIcon />
-          </button>
+  useEffect(() => {
+    if (route !== 'chat' || !isTop) {
+      setChatDockPos(null);
+      return;
+    }
 
-          {liteMenuOpen && (
-            <div
-              className={`${surfaceClass} ${menuPositionClass} absolute w-64 rounded-2xl p-3 text-sm`}
-            >
-              <div className="mb-2 flex items-center justify-between">
-                <span className="font-semibold">Liquid Glass (Lite)</span>
-                <button
-                  type="button"
-                  className="rounded-md px-1.5 py-0.5 text-xs opacity-75 hover:bg-white/15 hover:opacity-100"
-                  onClick={() => setLiteMenuOpen(false)}
-                >
-                  Close
-                </button>
-              </div>
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between">
-                  <span className="opacity-80">Mode</span>
-                  <div className="flex gap-1">
-                    <button
-                      type="button"
-                      className="rounded-full px-2.5 py-1 text-xs hover:bg-white/15"
-                      onClick={() => {
-                        setLiteMenuOpen(false);
-                        onUpdate({ renderMode: 'webgl' });
-                      }}
-                    >
-                      WebGL2
-                    </button>
-                    <button
-                      type="button"
-                      className="rounded-full bg-white/25 px-2.5 py-1 text-xs font-medium"
-                      onClick={() => onUpdate({ renderMode: 'lite' })}
-                    >
-                      Lite
-                    </button>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="opacity-80">Material</span>
-                  <button
-                    type="button"
-                    className="rounded-full bg-white/15 px-2.5 py-1 text-xs hover:bg-white/25"
-                    onClick={() =>
-                      onUpdate({
-                        material: settings.material === 'tinted' ? 'clear' : 'tinted',
-                      })
-                    }
-                  >
-                    {settings.material === 'tinted' ? 'Tinted' : 'Clear'}
-                  </button>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="opacity-80">Dock</span>
-                  <button
-                    type="button"
-                    className="rounded-full bg-white/15 px-2.5 py-1 text-xs hover:bg-white/25"
-                    onClick={() =>
-                      onUpdate({
-                        dockPosition: settings.dockPosition === 'top' ? 'bottom' : 'top',
-                      })
-                    }
-                  >
-                    {settings.dockPosition === 'top' ? 'Top' : 'Bottom'}
-                  </button>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="opacity-80">Bubble glass</span>
-                  <button
-                    type="button"
-                    className="rounded-full bg-white/15 px-2.5 py-1 text-xs hover:bg-white/25"
-                    onClick={() =>
-                      onUpdate({ chatBubbleGlass: !settings.chatBubbleGlass })
-                    }
-                  >
-                    {settings.chatBubbleGlass ? 'On' : 'Off'}
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  className="mt-1 w-full rounded-xl bg-white/15 py-1.5 text-xs font-medium hover:bg-white/25"
-                  onClick={() => onUpdate({ enabled: false })}
-                >
-                  Disable shell
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  }
+    let rafId = 0;
+    let observer: ResizeObserver | null = null;
+    let observedHeader: Element | null = null;
+
+    const measure = () => {
+      const header = document.querySelector<HTMLElement>('[class*="_headerContainer_"]');
+      if (!header) {
+        setChatDockPos(null);
+        return;
+      }
+      if (observer && observedHeader !== header) {
+        if (observedHeader) observer.unobserve(observedHeader);
+        observer.observe(header);
+        observedHeader = header;
+      }
+      const rect = header.getBoundingClientRect();
+      if (rect.height <= 0) return;
+      if (window.innerWidth <= 640) {
+        const backBtn = header.querySelector<HTMLElement>(
+          'button[class*="_desktopBackBtn_"], button',
+        );
+        const btnSize = 34;
+        const top = Math.round(rect.top + (rect.height - btnSize) / 2);
+        const left = backBtn
+          ? Math.round(backBtn.getBoundingClientRect().right + 6)
+          : Math.round(rect.left + 48);
+        setChatDockPos({ top, left });
+      } else {
+        setChatDockPos({ top: Math.ceil(rect.bottom + 8) });
+      }
+    };
+
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(() => {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(measure);
+      });
+    }
+
+    measure();
+    const timer = window.setTimeout(measure, 350);
+    const lateTimer = window.setTimeout(measure, 1100);
+    window.addEventListener('resize', measure, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(timer);
+      window.clearTimeout(lateTimer);
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
+    };
+  }, [route, pathname, isTop]);
+
+  if (keyboardOpen) return null;
+
+  const dockStyle =
+    route === 'chat' && isTop && chatDockPos !== null
+      ? ({
+          '--lg-dock-top': `${chatDockPos.top}px`,
+          ...(chatDockPos.left !== undefined
+            ? { '--lg-dock-left': `${chatDockPos.left}px` }
+            : {}),
+        } as React.CSSProperties)
+      : undefined;
 
   return (
     <div
       data-lg-interactive=""
-      className={`fixed ${positionClass}`}
+      data-position={isTop ? 'top' : 'bottom'}
+      style={dockStyle}
+      className="lg-floating-dock fixed z-[9995]"
     >
-      <SettingsPopover settings={settings} onUpdate={onUpdate} />
+      <SettingsPopover settings={settings} route={route} onUpdate={onUpdate} />
     </div>
   );
 }

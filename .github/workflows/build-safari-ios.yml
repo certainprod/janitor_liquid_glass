@@ -1,0 +1,88 @@
+name: Build Safari iOS Extension & Userscript
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build-safari-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & Unit tests
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Build MV3 extension & iOS Userscript
+        run: |
+          npm run build:chrome
+          npm run build:userscript
+
+      - name: Convert MV3 extension to Safari iOS Xcode project
+        run: |
+          xcrun safari-web-extension-converter \
+            .output/chrome-mv3 \
+            --app-name "JanitorAI Liquid Glass" \
+            --bundle-identifier "com.janitorai.liquidglass" \
+            --ios-only \
+            --no-open \
+            --no-prompt \
+            --force \
+            --project-location ./safari-ios
+
+      - name: Build unsigned iOS app (for AltStore / SideStore / Sideloadly)
+        run: |
+          cd "safari-ios/JanitorAI Liquid Glass"
+          xcodebuild \
+            -project "JanitorAI Liquid Glass.xcodeproj" \
+            -scheme "JanitorAI Liquid Glass" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ./build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          APP_PATH=$(find "safari-ios/JanitorAI Liquid Glass/build/Build/Products/Release-iphoneos" -maxdepth 1 -name "*.app" | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "Built .app bundle not found"
+            exit 1
+          fi
+          mkdir -p dist-ipa/Payload
+          cp -R "$APP_PATH" dist-ipa/Payload/
+          (cd dist-ipa && zip -qry "../JanitorAI-Liquid-Glass-iOS-unsigned.ipa" Payload)
+
+      - name: Upload Safari iOS unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: safari-ios-unsigned-ipa
+          path: JanitorAI-Liquid-Glass-iOS-unsigned.ipa
+
+      - name: Upload Safari iOS Userscript
+        uses: actions/upload-artifact@v4
+        with:
+          name: safari-ios-userscript
+          path: .output/userscript/janitorai-liquid-glass.user.js
+
+      - name: Upload Xcode project
+        uses: actions/upload-artifact@v4
+        with:
+          name: safari-ios-xcode-project
+          path: safari-ios

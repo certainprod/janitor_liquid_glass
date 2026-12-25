@@ -14,9 +14,9 @@ const baseProps = {
   'aria-hidden': true,
 };
 
-export function SlidersIcon({ className }: IconProps) {
+export function SlidersIcon({ className = 'w-5 h-5' }: IconProps) {
   return (
-    <svg {...baseProps} className={className}>
+    <svg width="20" height="20" {...baseProps} className={className}>
       <path d="M4 6h16" />
       <path d="M4 12h16" />
       <path d="M4 18h16" />

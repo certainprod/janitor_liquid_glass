@@ -392,6 +392,22 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
           edgeClear: 0,
           refraction: {
             paint: (back, front) => {
+              const clearLens = root.hasAttribute('data-glass-clear-lens')
+              if (clearLens) {
+                drawAround(
+                  back,
+                  document.body,
+                  { left: box.left - padX, top: box.top - padTop, width: root.offsetWidth + 2 * padX, height: root.offsetHeight + padTop + padBottom },
+                  0,
+                  {
+                    skip: (el) => el === canvas || el === root || root.contains(el) || el.hasAttribute('data-glass-skip'),
+                    onStale: () => {
+                      view.dirty = true
+                      engine.wake()
+                    },
+                  },
+                )
+              }
               back.translate(padX, padTop)
               front.translate(padX, padTop)
               paintOptions(back, front, root, selectedColor, through, () => {
@@ -451,7 +467,9 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       const c = engine.resolveColor(getComputedStyle(hl).backgroundColor)
       color = [c[0], c[1], c[2]]
       const s = engine.resolveColor(surfaceColorOf(root.parentElement))
-      surface = [s[0], s[1], s[2]]
+      surface = root.hasAttribute('data-glass-clear-lens') && s[0] < 0.14 && s[1] < 0.14 && s[2] < 0.18
+        ? [0.22, 0.27, 0.36]
+        : [s[0], s[1], s[2]]
       const t = engine.resolveColor(getComputedStyle(root).backgroundColor)
       track = [lerp(s[0], t[0], t[3]), lerp(s[1], t[1], t[3]), lerp(s[2], t[2], t[3])]
       const st = getComputedStyle(el)

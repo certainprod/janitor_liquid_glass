@@ -798,11 +798,13 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
     const opacity = parentOpacity * Number(style.opacity)
     if (opacity < 0.01) return
     const position = isDeferred || element === root ? '' : style.position
-    if (position === 'fixed' || position === 'sticky') {
+    const isNegativeBackdrop = (position === 'fixed' || position === 'sticky') && parseInt(style.zIndex, 10) < 0
+    if ((position === 'fixed' || position === 'sticky') && !isNegativeBackdrop) {
       deferred.push({ element, opacity: parentOpacity })
       found?.pinned.push(element)
       return
     }
+    if (isNegativeBackdrop && found) found.loose = true
     const drawChildren = () => {
       const inFlexOrGrid = /flex|grid/.test(display)
       const children: { node: ChildNode; childStyle: CSSStyleDeclaration | null; layer: number; z: number; rect?: DOMRect }[] = []
@@ -848,8 +850,10 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
     // (Nothing on the page moves during a walk: a box measured among its siblings is still right.)
     const rect = measured ?? element.getBoundingClientRect()
     // Screen-reader-only text (a 1 px square) and empty boxes are not painted, a hairline is;
-    // nothing outside the region is visited.
-    if (isEmpty(rect) || !intersects(rect)) return
+    // nothing outside the region is visited. Never cull `root` (e.g. `document.body` with
+    // `height: 100%; overflow: visible` scrolled past the first viewport) or children & fixed
+    // backdrops inside it would be skipped completely.
+    if (element !== root && (isEmpty(rect) || !intersects(rect))) return
     if (found) {
       if (isDeferred) found.touched = true
       else if (!found.loose) {

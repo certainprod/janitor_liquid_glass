@@ -1,0 +1,357 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { isCloudflareChallenge } from '@/adapters/cloudflare-guard';
+import {
+  bindIdleCallbacksToWindow,
+  installFirefoxWebGLGuard,
+} from '@/adapters/firefox-webgl-bridge';
+import { installDetailsAnimator } from '@/adapters/details-animator';
+import { installCardSpotlight } from '@/adapters/card-spotlight';
+import { installPopupExitAnimator } from '@/adapters/exit-animator';
+import { installMobileEnvFlags } from '@/adapters/mobile-env';
+import { installPanelTransitions } from '@/adapters/panel-transitions';
+import { installScrollFadeObserver } from '@/adapters/scroll-fade';
+import { installSegmentedSliders } from '@/adapters/segmented-slider';
+import { installTagColorBridge } from '@/adapters/tag-colors';
+import { findChatBotAvatarUrl } from '@/adapters/dom-bridge';
+import {
+  classifyRoute,
+  isSiteSkinRoute,
+  type JanitorRoute,
+  observeRouteChanges,
+} from '@/adapters/route-observer';
+import {
+  type ExtensionSettings,
+  loadSettings,
+  saveSettings,
+  subscribeSettings,
+} from '@/storage/settings';
+import { GlassShellRoot } from '@/shell/GlassShellRoot';
+import '@/styles/overlay.css';
+import '@/styles/chat-skin.css';
+import '@/styles/character-skin.css';
+import '@/styles/site-skin.css';
+import '@/styles/mobile-skin.css';
+
+const OVERLAY_ATTR = 'data-lg-overlay-root';
+const LOG_PREFIX = '[JanitorAI Liquid Glass]';
+
+export interface MountShellOptions {
+  /** Show the compact floating dock trigger (e.g. in iOS Safari Userscripts without a toolbar popup). */
+  showFloatingDock?: boolean;
+  /** Optional invalidation checker for WXT content script lifecycle. */
+  isInvalid?: () => boolean;
+}
+
+/** Overlays and portal slots left by a previous (reloaded/updated) instance of this script. */
+function removeStaleOverlays() {
+  document.querySelectorAll(`[${OVERLAY_ATTR}]`).forEach((el) => el.remove());
+  document.querySelectorAll('[data-lg-portal-slot]').forEach((el) => el.remove());
+  document
+    .querySelectorAll('[data-lg-replaced], [data-lg-replaced-select], [data-lg-replaced-switch]')
+    .forEach((el) => {
+      el.removeAttribute('data-lg-replaced');
+      el.removeAttribute('data-lg-replaced-select');
+      el.removeAttribute('data-lg-replaced-switch');
+    });
+}
+
+/**
+ * Shared bootstrapper used by both the WXT WebExtension content script
+ * (Chrome / Firefox / Android / Safari Web Extension) and the standalone
+ * Safari iOS Userscript bundle.
+ */
+export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => void {
+  if (isCloudflareChallenge(document)) {
+    return () => {};
+  }
+
+  const isInvalid = options.isInvalid ?? (() => false);
+  const showFloatingDock = options.showFloatingDock ?? false;
+
+  const restoreIdleCallbacks = bindIdleCallbacksToWindow();
+  const restoreWebGLGuard = installFirefoxWebGLGuard();
+  const stopMobileEnv = installMobileEnvFlags();
+  removeStaleOverlays();
+
+  let currentRoute: JanitorRoute = classifyRoute(window.location.pathname);
+  let currentPath = window.location.pathname;
+  let lastChatPath: string | null = null;
+  let lastArtUrl = '';
+  let lastResolvedArtUrl = '';
+  let staleArtUrl: string | null = null;
+  let currentSettings: ExtensionSettings | null = null;
+  let hostEl: HTMLDivElement | null = null;
+  let reactRoot: ReactDOM.Root | null = null;
+  let stopExitAnimator: (() => void) | null = null;
+  let stopDetailsAnimator: (() => void) | null = null;
+  let stopScrollFade: (() => void) | null = null;
+  let stopPanelTransitions: (() => void) | null = null;
+  let stopCardSpotlight: (() => void) | null = null;
+  let stopSegmentedSliders: (() => void) | null = null;
+  let stopTagColorBridge: (() => void) | null = null;
+
+  const clearDomFlags = () => {
+    const html = document.documentElement;
+    html.removeAttribute('data-lg-jai');
+    html.removeAttribute('data-lg-route');
+    html.removeAttribute('data-lg-mode');
+    html.removeAttribute('data-lg-material');
+    html.removeAttribute('data-lg-bubbles');
+    html.removeAttribute('data-lg-backdrop');
+    html.removeAttribute('data-lg-chat-width');
+    html.removeAttribute('data-lg-blur');
+    html.removeAttribute('data-lg-site-backdrop');
+    html.style.removeProperty('--lg-jai-art-url');
+    html.style.removeProperty('--lg-jai-art-blur');
+    html.style.removeProperty('--lg-jai-art-brightness');
+    lastChatPath = null;
+    lastArtUrl = '';
+    staleArtUrl = null;
+  };
+
+  let artTimer: number | null = null;
+  const stopArtTimer = () => {
+    if (artTimer !== null) {
+      window.clearTimeout(artTimer);
+      artTimer = null;
+    }
+  };
+
+  const sanitizeCssImageUrl = (raw: string): string | null => {
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    if (trimmed.startsWith('data:image/')) {
+      return trimmed.replace(/[\r\n]/g, '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    }
+    try {
+      const parsed = new URL(trimmed, window.location.href);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+      return parsed.href.replace(/[\r\n]/g, '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    } catch {
+      return null;
+    }
+  };
+
+  const artBaseKey = (url: string): string => url.split('?')[0] ?? url;
+
+  const ART_RETRY_DELAYS_MS = [150, 300, 500, 800, 1200, 1800, 2500] as const;
+
+  /**
+   * Reads the active bot avatar image URL from the chat DOM and exposes it via CSS
+   * `--lg-jai-art-url` so the Art backdrop uses pure CSS blur (no canvas CORS taint).
+   * During SPA transitions between chats, ignores the previous chat's URL while retrying
+   * so another bot's art cannot get stuck behind the newly opened chat.
+   */
+  const syncChatArt = (attempt = 0) => {
+    stopArtTimer();
+    if (isInvalid() || currentRoute !== 'chat') return;
+    const html = document.documentElement;
+    const raw = findChatBotAvatarUrl(document);
+    const safeUrl = raw ? sanitizeCssImageUrl(raw) : null;
+    const isStaleFromPreviousChat =
+      safeUrl !== null && staleArtUrl !== null && artBaseKey(safeUrl) === artBaseKey(staleArtUrl);
+    const hasMoreRetries = attempt < ART_RETRY_DELAYS_MS.length;
+
+    if (safeUrl && (!isStaleFromPreviousChat || attempt >= ART_RETRY_DELAYS_MS.length - 2)) {
+      lastArtUrl = safeUrl;
+      lastResolvedArtUrl = safeUrl;
+      if (!isStaleFromPreviousChat) {
+        staleArtUrl = null;
+      }
+      html.style.setProperty('--lg-jai-art-url', `url("${safeUrl}")`);
+      return;
+    }
+
+    if (hasMoreRetries) {
+      artTimer = window.setTimeout(() => syncChatArt(attempt + 1), ART_RETRY_DELAYS_MS[attempt]);
+    }
+  };
+
+  const unmountOverlay = () => {
+    stopArtTimer();
+    stopExitAnimator?.();
+    stopExitAnimator = null;
+    stopDetailsAnimator?.();
+    stopDetailsAnimator = null;
+    stopScrollFade?.();
+    stopScrollFade = null;
+    stopPanelTransitions?.();
+    stopPanelTransitions = null;
+    stopCardSpotlight?.();
+    stopCardSpotlight = null;
+    stopSegmentedSliders?.();
+    stopSegmentedSliders = null;
+    stopTagColorBridge?.();
+    stopTagColorBridge = null;
+    reactRoot?.unmount();
+    reactRoot = null;
+    hostEl?.remove();
+    hostEl = null;
+  };
+
+  const sync = () => {
+    if (isInvalid()) return;
+
+    const active =
+      currentSettings !== null &&
+      currentSettings.enabled &&
+      isSiteSkinRoute(currentRoute) &&
+      !isCloudflareChallenge(document);
+
+    if (!active || !currentSettings) {
+      clearDomFlags();
+      unmountOverlay();
+      return;
+    }
+
+    const html = document.documentElement;
+    html.setAttribute('data-lg-jai', 'on');
+    html.setAttribute('data-lg-route', currentRoute);
+    html.setAttribute('data-lg-mode', currentSettings.renderMode);
+    html.setAttribute('data-lg-material', currentSettings.material);
+    html.setAttribute('data-lg-bubbles', currentSettings.chatBubbleGlass ? 'on' : 'off');
+    html.setAttribute('data-lg-blur', currentSettings.glassBlur);
+
+    if (currentRoute === 'chat') {
+      if (lastChatPath !== currentPath) {
+        if (lastChatPath !== null || lastResolvedArtUrl) {
+          staleArtUrl = lastArtUrl || lastResolvedArtUrl || null;
+        }
+        lastChatPath = currentPath;
+        lastArtUrl = '';
+        html.style.removeProperty('--lg-jai-art-url');
+      }
+      html.setAttribute('data-lg-backdrop', currentSettings.chatBackdrop);
+      html.setAttribute('data-lg-chat-width', currentSettings.chatWidth);
+      html.style.setProperty('--lg-jai-art-blur', `${currentSettings.artBlur}px`);
+      html.style.setProperty('--lg-jai-art-brightness', `${currentSettings.artBrightness / 100}`);
+      html.removeAttribute('data-lg-site-backdrop');
+      if (currentSettings.chatBackdrop === 'art') {
+        syncChatArt();
+      } else {
+        stopArtTimer();
+      }
+    } else {
+      // Keep native page background untouched on creator profile pages
+      lastChatPath = null;
+      lastArtUrl = '';
+      html.removeAttribute('data-lg-backdrop');
+      html.removeAttribute('data-lg-chat-width');
+      html.style.removeProperty('--lg-jai-art-url');
+      html.style.removeProperty('--lg-jai-art-blur');
+      html.style.removeProperty('--lg-jai-art-brightness');
+      if (currentRoute !== 'profile') {
+        html.setAttribute('data-lg-site-backdrop', currentSettings.siteBackdrop);
+      } else {
+        html.removeAttribute('data-lg-site-backdrop');
+      }
+      stopArtTimer();
+    }
+
+    if (!stopExitAnimator) {
+      stopExitAnimator = installPopupExitAnimator();
+    }
+    if (!stopDetailsAnimator) {
+      stopDetailsAnimator = installDetailsAnimator();
+    }
+    if (currentRoute === 'chat') {
+      stopCardSpotlight?.();
+      stopCardSpotlight = null;
+      stopTagColorBridge?.();
+      stopTagColorBridge = null;
+      if (currentSettings.renderMode === 'lite') {
+        if (!stopSegmentedSliders) {
+          stopSegmentedSliders = installSegmentedSliders();
+        }
+      } else {
+        stopSegmentedSliders?.();
+        stopSegmentedSliders = null;
+      }
+      if (!stopScrollFade) {
+        stopScrollFade = installScrollFadeObserver();
+      }
+      if (!stopPanelTransitions) {
+        stopPanelTransitions = installPanelTransitions();
+      }
+    } else {
+      if (!stopSegmentedSliders) {
+        stopSegmentedSliders = installSegmentedSliders();
+      }
+      if (!stopTagColorBridge) {
+        stopTagColorBridge = installTagColorBridge();
+      }
+      if (!stopCardSpotlight && currentRoute === 'catalog') {
+        stopCardSpotlight = installCardSpotlight();
+      } else if (currentRoute !== 'catalog') {
+        stopCardSpotlight?.();
+        stopCardSpotlight = null;
+      }
+      stopScrollFade?.();
+      stopScrollFade = null;
+      stopPanelTransitions?.();
+      stopPanelTransitions = null;
+    }
+
+    // Mount in Light DOM with data-glass-skip so liquid-glass's dom-snapshot
+    // walks document.body directly to refract the real JanitorAI page behind it.
+    if (!hostEl || !reactRoot) {
+      hostEl = document.createElement('div');
+      hostEl.setAttribute(OVERLAY_ATTR, '');
+      hostEl.setAttribute('data-glass-skip', '');
+      document.body.appendChild(hostEl);
+      reactRoot = ReactDOM.createRoot(hostEl);
+    }
+
+    reactRoot.render(
+      <React.StrictMode>
+        <GlassShellRoot
+          settings={currentSettings}
+          route={currentRoute}
+          pathname={currentPath}
+          onUpdate={handleUpdate}
+          showFloatingDock={showFloatingDock}
+        />
+      </React.StrictMode>,
+    );
+  };
+
+  const applySettings = (next: ExtensionSettings) => {
+    currentSettings = next;
+    sync();
+  };
+
+  function handleUpdate(patch: Partial<Omit<ExtensionSettings, 'schemaVersion'>>) {
+    saveSettings(patch).then(applySettings, (error: unknown) => {
+      console.warn(`${LOG_PREFIX} Failed to save settings:`, error);
+    });
+  }
+
+  const stopRoute = observeRouteChanges((route, pathname) => {
+    currentRoute = route;
+    currentPath = pathname;
+    sync();
+  });
+
+  const stopSettings = subscribeSettings(applySettings);
+
+  loadSettings().then(
+    (initial) => {
+      // A storage change may have arrived first; it is newer than this initial read.
+      if (currentSettings === null) applySettings(initial);
+    },
+    (error: unknown) => {
+      console.warn(`${LOG_PREFIX} Failed to load settings:`, error);
+    },
+  );
+
+  return () => {
+    stopRoute();
+    stopSettings();
+    clearDomFlags();
+    unmountOverlay();
+    stopMobileEnv();
+    restoreWebGLGuard();
+    restoreIdleCallbacks();
+  };
+}

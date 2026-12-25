@@ -1039,6 +1039,24 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     cover = TINT
     cardCover = light ? CARD.tint : CARD.darkTint
     cardTint = light ? [1, 1, 1] : CARD.dark
+    // Respect `--glass-tint` (including alpha) on host/content, matching GlassLayer's contract.
+    const hostTintRaw = getComputedStyle(host).getPropertyValue('--glass-tint').trim()
+    const hostTint = hostTintRaw ? engine.resolveColor(hostTintRaw) : null
+    if (hostTint) {
+      tint = [hostTint[0], hostTint[1], hostTint[2]]
+      if (hostTint[3] < 0.99) cover = hostTint[3]
+      light = hostTint[3] > 0.45 && 0.2126 * hostTint[0] + 0.7152 * hostTint[1] + 0.0722 * hostTint[2] > 0.5
+      cardTint = tint
+      cardCover = Math.max(cover, CARD.darkTint)
+    }
+    if (content) {
+      const contentTintRaw = getComputedStyle(content).getPropertyValue('--glass-tint').trim()
+      const contentTint = contentTintRaw ? engine.resolveColor(contentTintRaw) : null
+      if (contentTint) {
+        cardTint = [contentTint[0], contentTint[1], contentTint[2]]
+        cardCover = contentTint[3] < 0.99 ? contentTint[3] : CARD.darkTint
+      }
+    }
     if ('glassFill' in host.dataset) {
       // A control painted in its own CSS background (`data-glass-fill`, as a tinted
       // GlassButtonGroup is): the glass takes that colour whole, and the surface follows it.

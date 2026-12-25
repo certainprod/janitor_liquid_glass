@@ -1,0 +1,591 @@
+/*
+ * Mobile & iOS Safari Liquid Glass adaptation layer.
+ * Scoped via `html[data-lg-jai="on"][data-lg-mobile="on"]`, `html[data-lg-ios="on"]`,
+ * `@media (max-width: 768px)`, and `@media (hover: none)`.
+ *
+ * Focuses on:
+ * - iOS safe-area insets (Dynamic Island / notch & Home Indicator)
+ * - Dynamic viewport units (`100dvh`) for Safari toolbar & virtual keyboard
+ * - Preventing iOS Safari auto-zoom on <input>/<textarea> focus (<16px)
+ * - 60fps scrolling on iPhone WebKit (keep blur on chrome/overlays, avoid 20+ card blurs)
+ * - Touch targets (44px) and eliminating sticky :hover states on touch screens
+ */
+
+/* ── 1. Hide desktop keyboard shortcut badges on mobile/touch ─────────────── */
+html[data-lg-jai="on"][data-lg-mobile="on"] header kbd {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  html[data-lg-jai="on"] header kbd {
+    display: none !important;
+  }
+}
+
+/* ── 2. Prevent iOS Safari auto-zoom & landscape font inflation ───────────── */
+html[data-lg-jai="on"][data-lg-ios="on"] {
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-lg-jai="on"][data-lg-ios="on"] :is(
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="url"],
+  input:not([type]),
+  textarea,
+  select
+) {
+  font-size: max(16px, 1em) !important;
+}
+
+/* ── 3. Mobile GPU/WebKit blur budget (respect user Glass intensity choice) ── */
+html[data-lg-jai="on"][data-lg-mobile="on"]:not([data-lg-blur="soft"]):not([data-lg-blur="deep"]):not([data-lg-route="chat"]):not([data-lg-route="character"]) {
+  --lg-site-blur: 14px;
+  --lg-site-sat: 1.6;
+}
+
+html[data-lg-jai="on"][data-lg-mobile="on"][data-lg-blur="soft"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) {
+  --lg-site-blur: 6px;
+  --lg-site-sat: 1.3;
+}
+
+html[data-lg-jai="on"][data-lg-mobile="on"][data-lg-blur="deep"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) {
+  --lg-site-blur: 28px;
+  --lg-site-sat: 1.95;
+}
+
+html[data-lg-jai="on"][data-lg-mobile="on"]:not([data-lg-blur="soft"]):not([data-lg-blur="deep"])[data-lg-route="chat"] {
+  --lg-jai-blur: 14px;
+}
+
+/* On mobile, avoid per-card backdrop-filter (20+ blurred cards drop Safari scroll FPS
+ * and trigger WebKit's border-radius/inset-shadow clipping glitch inside carousels).
+ * Keep translucent dark glass surface + crisp specular border for the Tahoe look at 60fps. */
+@media (max-width: 768px) {
+  /* On mobile, avoid per-card backdrop-filter (20+ blurred cards drop Safari scroll FPS
+   * and trigger WebKit's border-radius/inset-shadow clipping glitch inside carousels).
+   * Keep translucent dark glass surface + crisp specular border for the Tahoe look at 60fps. */
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+    .pp-cc-wrapper,
+    [class*="_chatCard_1qat4_"],
+    [class*="_card_lixs0_"],
+    .hp-plus-grid-card [class*="_card_4b3hw_"]
+  ) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(16, 19, 28, 0.76) !important;
+    border-radius: 18px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    overflow: hidden !important;
+  }
+
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-material="tinted"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+    .pp-cc-wrapper,
+    [class*="_chatCard_1qat4_"],
+    [class*="_card_lixs0_"],
+    .hp-plus-grid-card,
+    .hp-plus-grid-card [class*="_card_4b3hw_"]
+  ) {
+    background: rgba(12, 14, 22, 0.88) !important;
+  }
+}
+
+/* ── 4. Safe-area & compact geometry for floating site/character headers ──── */
+@media (max-width: 768px) {
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header[class*="_header_1vqwy_"],
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-bar-outer,
+  html[data-lg-jai="on"][data-lg-route="character"] header.profile-top-bar-flex-outer {
+    top: max(8px, env(safe-area-inset-top)) !important;
+    width: calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)) !important;
+    margin: max(8px, env(safe-area-inset-top)) auto 0 !important;
+    padding: 0 6px !important;
+    border-radius: 20px !important;
+    backdrop-filter: blur(20px) saturate(1.8) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(1.8) !important;
+  }
+
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) [class*="_pageSidebar_smz2k_"] {
+    padding: 8px 16px !important;
+  }
+
+  /* Compact nav tabs so "Home" / "For you" never overflow on 375–390px iPhones */
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header a[class*="_tab_85eqn_"] {
+    padding: 5px 10px !important;
+    font-size: 13px !important;
+  }
+
+  /* Horizontal scroll for /profile-settings tab bar so the Liquid Glass tab fits cleanly in one row */
+  html[data-lg-jai="on"][data-lg-route="settings"] :is([role="tablist"], [class*="_navWrapper_smz2k_"]) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="settings"] :is([role="tablist"], [class*="_navWrapper_smz2k_"])::-webkit-scrollbar {
+    display: none;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="settings"] .lg-settings-nav-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Desktop sidebar alignment for injected Liquid Glass settings button */
+@media (min-width: 769px) {
+  html[data-lg-jai="on"][data-lg-route="settings"] .lg-settings-nav-btn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    text-align: left !important;
+  }
+}
+
+/* ── 5. Chat route mobile layout, safe-area & dynamic viewport (100dvh) ───── */
+@media (max-width: 768px) {
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    justify-content: center !important;
+    height: auto !important;
+    min-height: 50px !important;
+    max-height: none !important;
+    width: calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)) !important;
+    margin: max(6px, env(safe-area-inset-top)) auto 6px !important;
+    padding: 6px 8px !important;
+    border-radius: 9999px !important;
+    gap: 0 !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerGrid_"] {
+    flex: 0 0 auto !important;
+    margin-top: 0 !important;
+    padding-inline: 2px !important;
+    gap: 6px !important;
+  }
+
+  /* Compact single-row mobile header buttons (icon-only Back & Menu circles, snug API badge) */
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button[class*="_desktopBackBtn_"] {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+    gap: 0 !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button[class*="_desktopBackBtn_"] span {
+    display: none !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button[class*="_desktopBackBtn_"] svg {
+    display: block !important;
+    flex-shrink: 0 !important;
+    position: static !important;
+    inset: auto !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  /* Material Icons ArrowBackIos (x: 0..11.67 inside 24x24 viewBox): ~16% optical center */
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button[class*="_desktopBackBtn_"] svg:has(path[d^="M11.67 3.87"]) {
+    transform: translateX(16%) !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button[class*="_menuButton_"] {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 0 !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button[class*="_menuButton_"] svg {
+    display: block !important;
+    flex-shrink: 0 !important;
+    position: static !important;
+    inset: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button[class*="_apiTag_"] {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 10px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class*="_menuWrapper_"] {
+    gap: 6px !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionPanel_"]:not([data-lg-exit-ghost]) {
+    width: calc(100vw - 20px) !important;
+    max-height: min(74dvh, 580px) !important;
+    border-radius: 20px !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="chat"][data-lg-chat-width] [data-chat-composer="true"],
+  html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] {
+    width: calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)) !important;
+    max-width: none !important;
+    margin: 0 auto max(6px, env(safe-area-inset-bottom)) !important;
+    border-radius: 22px !important;
+    backdrop-filter: blur(20px) saturate(1.8) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(1.8) !important;
+  }
+
+  /* Compact chat header by hiding the bulky inline "Open app" promo rail */
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class*="_railInline_"] {
+    display: none !important;
+  }
+
+  /* Prevent _panel_rum1c_ (min-width: 384px on desktop) from overflowing 375px iPhones
+   * and fill the full dynamic viewport height cleanly with no peeking gap at the bottom. */
+  html[data-lg-jai="on"][data-lg-route="chat"] :is(
+    [class*="_panel_rum1c_"],
+    [class*="_panel_"][class*="_docs_"],
+    [class*="_dockedPanel_"]
+  ) {
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    border-inline: 0 !important;
+    padding-top: env(safe-area-inset-top) !important;
+    padding-bottom: env(safe-area-inset-bottom) !important;
+  }
+
+  /* Keep chat modals & drawers within dynamic viewport height and safe-area */
+  html[data-lg-jai="on"][data-lg-route="chat"] :is(
+    [class*="_panel_rum1c_"],
+    [role="dialog"],
+    [role="menu"]
+  ) {
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Comfortable tap targets inside chat header and composer */
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button,
+  html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  /* Keep message controls compact on mobile so icons stay comfortably inside the glass card */
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageControls_"] button {
+    min-width: 28px !important;
+    min-height: 28px !important;
+  }
+}
+
+/* ── 6. Eliminate sticky :hover states on touch screens (iOS Safari) ──────── */
+@media (hover: none) {
+  html[data-lg-jai="on"] :is(
+    .pp-cc-wrapper,
+    [class*="_chatCard_1qat4_"],
+    .hp-plus-grid-card,
+    .lg-dock-trigger
+  ):hover {
+    transform: none !important;
+  }
+}
+
+/* ── 7. Mobile floating top header & floating bottom tab bar (iOS 26 Tahoe) ─ */
+@media (max-width: 768px) {
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header,
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header[class*="_headerWeb_"] {
+    top: max(8px, env(safe-area-inset-top)) !important;
+    width: calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)) !important;
+    margin: max(8px, env(safe-area-inset-top)) auto 6px !important;
+    padding: 4px 10px !important;
+    min-height: 46px !important;
+    border-radius: 9999px !important;
+    background: rgba(20, 24, 36, 0.62) !important;
+    backdrop-filter: blur(24px) saturate(1.9) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(1.9) !important;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      0 12px 32px rgba(0, 0, 0, 0.38) !important;
+  }
+
+  /* Strip nested inline backdrop-filter on inner bar (fixes iOS WebKit double-blur glitch) */
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header :is(
+    .pp-top-bar,
+    [class*="_barWeb_"]
+  ) {
+    background: transparent !important;
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header :is(
+    a[aria-label="Search"],
+    button[aria-label="Notifications"],
+    button[aria-label="More options"],
+    button[class*="_notificationsButton_"]
+  ) {
+    border-radius: 9999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 0 !important;
+  }
+
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header :is(
+    a[aria-label="Search"],
+    button[aria-label="Notifications"],
+    button[aria-label="More options"],
+    button[class*="_notificationsButton_"]
+  ) svg {
+    display: block !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    inset: auto !important;
+  }
+
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header .pp-top-bar-title,
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header .profile-top-bar-title {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.02em !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+  }
+
+  /* Strip hairline divider under _chatCard_ header on mobile so card looks unified */
+  html[data-lg-jai="on"] [class*="_chatCard_1qat4_"] [class*="_header_1qat4_"] {
+    border-bottom-color: transparent !important;
+  }
+
+  /* Floating iOS 26 Liquid Glass bottom tab bar */
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper,
+  html[data-lg-jai="on"] nav[class*="_navWeb_"] {
+    position: fixed !important;
+    left: max(12px, env(safe-area-inset-left)) !important;
+    right: max(12px, env(safe-area-inset-right)) !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    top: auto !important;
+    width: auto !important;
+    height: 56px !important;
+    padding: 5px !important;
+    border-radius: 9999px !important;
+    background: rgba(20, 24, 36, 0.68) !important;
+    backdrop-filter: blur(28px) saturate(1.95) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(1.95) !important;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+      0 14px 36px rgba(0, 0, 0, 0.44) !important;
+  }
+
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper .pp-mnb-container {
+    position: relative !important;
+    background: transparent !important;
+    gap: 2px !important;
+    height: 100% !important;
+    width: 100% !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper .pp-mnb-container > a {
+    flex: 1 1 0 !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper .pp-mnb-item {
+    border-radius: 9999px !important;
+    width: 100% !important;
+    height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: background-color 180ms ease !important;
+  }
+
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper a[aria-current="page"] .pp-mnb-item,
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper [class*="_itemWebSelected_"] {
+    background: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  }
+
+  /* Spring-animated sliding pill inside mobile bottom tab bar */
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper .pp-mnb-container > .lg-sliding-thumb,
+  html[data-lg-jai="on"] nav[class*="_navWeb_"] > .lg-sliding-thumb {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    border-radius: 9999px !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.26) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 4px 14px rgba(0, 0, 0, 0.22) !important;
+    transition:
+      transform 360ms cubic-bezier(0.28, 1.22, 0.36, 1),
+      width 300ms cubic-bezier(0.28, 1.22, 0.36, 1),
+      height 240ms ease,
+      opacity 160ms ease !important;
+    will-change: transform, width !important;
+  }
+
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper .pp-mnb-container[data-lg-slider-ready="true"] a[aria-current="page"] .pp-mnb-item,
+  html[data-lg-jai="on"] nav[class*="_navWeb_"][data-lg-slider-ready="true"] [class*="_itemWebSelected_"] {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper .pp-mnb-item-active,
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper [class*="_itemSplash_"] {
+    display: none !important;
+  }
+
+  /* Give page content clearance above the floating bottom tab bar */
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) main {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Keep catalog card tags lightweight (no per-tag blur) for 60fps mobile scroll */
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-cc-tags-item, .pp-cc-tags-custom, button[class*="_tag_fgxac_"]) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Ensure the tag-bar expand chevron on mobile has clean pill shape without right-edge sliver */
+  html[data-lg-jai="on"][data-lg-route="catalog"] .pp-fl-tags-filter {
+    padding-right: 4px !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_collapsedContainer_3343k_"] {
+    mask-image: linear-gradient(to right, #000 0%, #000 84%, transparent 100%) !important;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 84%, transparent 100%) !important;
+  }
+
+  /* Smooth touch scroll for catalog filter bar without visible scrollbar */
+  html[data-lg-jai="on"][data-lg-route="catalog"] .jn-filter-bar {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="catalog"] .jn-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Replace native purple active icon color with Apple System Blue (#0a84ff) */
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper a svg {
+    color: rgba(255, 255, 255, 0.72) !important;
+  }
+
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper a[aria-current="page"] svg,
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper a svg[style*="174, 153, 255"],
+  html[data-lg-jai="on"] nav.pp-mnb-wrapper a svg[color="#ae99ff" i] {
+    color: #0a84ff !important;
+  }
+}
+
+/* ── 8. Hero & auth buttons (Login / Register / Sign in) -> Tahoe Glass ───── */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
+  a[href*="/login"],
+  a[href*="/register"],
+  button[class*="login" i],
+  button[class*="register" i]
+) {
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 8px 24px rgba(0, 0, 0, 0.26) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) a[href*="/register"] {
+  background: rgba(10, 132, 255, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 8px 24px rgba(10, 132, 255, 0.36) !important;
+}
+
+/* Clean Liquid Glass styling for /login & /register pages (never touches Turnstile iframe) */
+html[data-lg-jai="on"][data-lg-route="auth"] input:not([type="checkbox"]):not([type="radio"]) {
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="auth"] button[type="submit"] {
+  border-radius: 9999px !important;
+  background: #0a84ff !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 10px 26px rgba(10, 132, 255, 0.38) !important;
+}

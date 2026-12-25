@@ -1,0 +1,12 @@
+{
+  "addons": {
+    "liquid-glass@janitorai.local": {
+      "updates": [
+        {
+          "version": "0.1.0",
+          "update_link": "https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/janitorai-liquid-glass-firefox.xpi"
+        }
+      ]
+    }
+  }
+}

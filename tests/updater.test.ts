@@ -1,0 +1,69 @@
+import { describe, expect, it, vi } from 'vitest';
+import {
+  checkForUpdate,
+  compareVersions,
+  extractUserscriptVersion,
+} from '@/storage/updater';
+
+describe('updater', () => {
+  it('compares dotted versions accurately', () => {
+    expect(compareVersions('0.1.0.25910', '0.1.0.25901')).toBe(1);
+    expect(compareVersions('0.1.0.25901', '0.1.0.25910')).toBe(-1);
+    expect(compareVersions('0.1.0', '0.1.0')).toBe(0);
+    expect(compareVersions('0.2.0', '0.1.9.99999')).toBe(1);
+    expect(compareVersions('v0.1.1', '0.1.0')).toBe(1);
+  });
+
+  it('extracts userscript @version header', () => {
+    const src = '// ==UserScript==\n// @name Test\n// @version      0.1.0.42\n// ==/UserScript==';
+    expect(extractUserscriptVersion(src)).toBe('0.1.0.42');
+    expect(extractUserscriptVersion('// no header')).toBeNull();
+  });
+
+  it('detects available update from JSON manifest', async () => {
+    const fakeFetch = vi.fn(async () =>
+      new Response(
+        JSON.stringify({
+          version: '0.1.0.999',
+          userscriptUrl: 'https://example.com/lg.user.js',
+        }),
+        { headers: { 'content-type': 'application/json' } },
+      ),
+    ) as unknown as typeof fetch;
+
+    const res = await checkForUpdate(
+      'https://example.com/version.json',
+      '0.1.0.100',
+      'userscript',
+      fakeFetch,
+    );
+    expect(res).toEqual({
+      status: 'update_available',
+      currentVersion: '0.1.0.100',
+      latestVersion: '0.1.0.999',
+      downloadUrl: 'https://example.com/lg.user.js',
+      notes: undefined,
+    });
+  });
+
+  it('reports up_to_date when versions match', async () => {
+    const fakeFetch = vi.fn(async () =>
+      new Response('// ==UserScript==\n// @version 0.1.0\n// ==/UserScript==', {
+        headers: { 'content-type': 'text/javascript' },
+      }),
+    ) as unknown as typeof fetch;
+
+    const res = await checkForUpdate(
+      'https://example.com/lg.user.js',
+      '0.1.0',
+      'userscript',
+      fakeFetch,
+    );
+    expect(res.status).toBe('up_to_date');
+  });
+
+  it('returns unconfigured when update URL is empty', async () => {
+    const res = await checkForUpdate('', '0.1.0', 'chrome');
+    expect(res.status).toBe('unconfigured');
+  });
+});

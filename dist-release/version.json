@@ -1,0 +1,7 @@
+{
+  "version": "0.1.0",
+  "userscriptUrl": "https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/janitorai-liquid-glass.user.js",
+  "firefoxUrl": "https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/janitorai-liquid-glass-firefox.zip",
+  "chromeUrl": "https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/janitorai-liquid-glass-chrome.zip",
+  "notes": "Release v0.1.0"
+}

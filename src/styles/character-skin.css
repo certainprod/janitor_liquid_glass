@@ -1,0 +1,1354 @@
+/*
+ * Adaptive Liquid Glass CSS skin for JanitorAI Character Detail pages
+ * (`/characters/<slug>`).
+ *
+ * Scoped strictly to:
+ *   html[data-lg-jai="on"][data-lg-route="character"]
+ *
+ * Intentionally leaves the page root background untouched (no Art backdrop
+ * on character pages — Art backdrop stays exclusive to chat pages).
+ * Also preserves creator custom HTML/CSS inside `[class*="_description_"]`.
+ */
+
+html[data-lg-jai="on"][data-lg-route="character"] {
+  color-scheme: dark;
+  --lg-char-font: "SF Pro Text", "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --lg-char-display: "SF Pro Rounded", "SF Pro Display", "Segoe UI Variable Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  --lg-char-surface: rgba(255, 255, 255, 0.08);
+  --lg-char-surface-strong: rgba(255, 255, 255, 0.12);
+  --lg-char-surface-hover: rgba(255, 255, 255, 0.14);
+  --lg-char-border: rgba(255, 255, 255, 0.22);
+  --lg-char-border-strong: rgba(255, 255, 255, 0.34);
+  --lg-char-highlight: rgba(255, 255, 255, 0.3);
+  --lg-char-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.26),
+    0 2px 10px rgba(0, 0, 0, 0.14);
+  --lg-char-blur: 22px;
+}
+
+/* Material: Tinted gives deeper, more opaque smoked glass across character pages */
+html[data-lg-jai="on"][data-lg-route="character"][data-lg-material="tinted"] {
+  --lg-char-surface: rgba(16, 18, 26, 0.62);
+  --lg-char-surface-strong: rgba(12, 14, 22, 0.74);
+  --lg-char-surface-hover: rgba(24, 27, 38, 0.72);
+  --lg-char-border: rgba(255, 255, 255, 0.18);
+  --lg-char-border-strong: rgba(255, 255, 255, 0.28);
+}
+
+/* ============================================================================
+ * 0. Clean Typography across character page UI chrome
+ *    Replaces JanitorAI's pixelated/monospace UI labels (`2 comments`,
+ *    `Leave a comment...`, `proxy allowed`, accordions, modals) while
+ *    leaving creator custom HTML inside `[class*="_description_"]` untouched.
+ * ============================================================================ */
+
+html[data-lg-jai="on"][data-lg-route="character"] header[class*="_header_1vqwy_"] *,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionWrapper_"] *,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_formControl_1fzes_"] *,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] *,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="comment" i] *,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="count" i] *,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="badge" i] *,
+html[data-lg-jai="on"][data-lg-route="character"] .chakra-modal__content *,
+html[data-lg-jai="on"][data-lg-route="character"] [role="dialog"] *,
+html[data-lg-jai="on"][data-lg-route="character"] [role="menu"] *,
+html[data-lg-jai="on"][data-lg-route="character"] [role="tooltip"] *,
+html[data-lg-jai="on"][data-lg-route="character"] :is(div, p, span, a, label, button, strong, b, em, small, time, li, input, textarea):not([class*="_description_"]):not([class*="_description_"] *):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *) {
+  font-family: var(--lg-char-font) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] h1:not([class*="_description_"] *),
+html[data-lg-jai="on"][data-lg-route="character"] h2:not([class*="_description_"] *),
+html[data-lg-jai="on"][data-lg-route="character"] h3:not([class*="_description_"] *),
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_header_13utz_"] {
+  font-family: var(--lg-char-display) !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* ============================================================================
+ * 1. Floating Island Top Navigation Bar (`_header_1vqwy_` / `.pp-top-bar-outer`)
+ *    macOS Tahoe unified floating pill toolbar matching site-skin.css
+ * ============================================================================ */
+
+html[data-lg-jai="on"][data-lg-route="character"] header[class*="_header_1vqwy_"],
+html[data-lg-jai="on"][data-lg-route="character"] header.profile-top-bar-flex-outer,
+html[data-lg-jai="on"][data-lg-route="character"] header.pp-top-bar-outer {
+  top: 12px !important;
+  width: calc(100% - 28px) !important;
+  max-width: 1380px !important;
+  margin: 12px auto 0 !important;
+  padding: 0 10px !important;
+  border-radius: 9999px !important;
+  background: rgba(24, 28, 40, 0.44) !important;
+  backdrop-filter: blur(28px) saturate(1.95) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 44px rgba(0, 0, 0, 0.42),
+    0 2px 10px rgba(0, 0, 0, 0.22) !important;
+}
+
+@media (max-width: 768px) {
+  html[data-lg-jai="on"][data-lg-route="character"] header[class*="_header_1vqwy_"],
+  html[data-lg-jai="on"][data-lg-route="character"] header.profile-top-bar-flex-outer,
+  html[data-lg-jai="on"][data-lg-route="character"] header.pp-top-bar-outer {
+    top: 8px !important;
+    width: calc(100% - 16px) !important;
+    margin: 8px auto 0 !important;
+    padding: 0 6px !important;
+    border-radius: 22px !important;
+  }
+}
+
+/* Strip opaque native bar background (`rgb(49, 51, 56)`) so frosted glass shows cleanly */
+html[data-lg-jai="on"][data-lg-route="character"] header [class*="_bar_1vqwy_"],
+html[data-lg-jai="on"][data-lg-route="character"] header .pp-top-bar {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Header sliding thumb support on character pages so prepended thumb never shifts flex layout */
+html[data-lg-jai="on"][data-lg-route="character"] [data-lg-slider-host="true"] {
+  position: relative !important;
+  isolation: isolate;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [data-lg-slider-host="true"] > :not(.lg-sliding-thumb) {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] .lg-sliding-thumb {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 4px 14px rgba(0, 0, 0, 0.22) !important;
+  transition:
+    transform 360ms cubic-bezier(0.28, 1.22, 0.36, 1),
+    width 320ms cubic-bezier(0.28, 1.22, 0.36, 1),
+    height 240ms ease,
+    opacity 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [data-lg-slider-ready="true"] a[class*="_tabActive_85eqn_"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Segmented nav tabs ("Home", "For you") */
+html[data-lg-jai="on"][data-lg-route="character"] header nav[class*="_nav_85eqn_"],
+html[data-lg-jai="on"][data-lg-route="character"] header .pp-top-bar-tabs {
+  padding: 3px !important;
+  gap: 2px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 9999px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] header span[class*="_pill_85eqn_"] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] header nav a[class*="_tab_85eqn_"],
+html[data-lg-jai="on"][data-lg-route="character"] header nav a,
+html[data-lg-jai="on"][data-lg-route="character"] header a[href="/"],
+html[data-lg-jai="on"][data-lg-route="character"] header a[href*="/for-you"] {
+  position: relative !important;
+  z-index: 1 !important;
+  border-radius: 9999px !important;
+  padding: 5px 12px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] header nav a:hover,
+html[data-lg-jai="on"][data-lg-route="character"] header a[href="/"]:hover,
+html[data-lg-jai="on"][data-lg-route="character"] header a[href*="/for-you"]:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] header a[class*="_tabActive_85eqn_"] {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Search bar: style the OUTER pill container, keep the inner <input> transparent */
+html[data-lg-jai="on"][data-lg-route="character"] header [class*="_inputContainer_d8bkw_"],
+html[data-lg-jai="on"][data-lg-route="character"] header .pp-top-bar-search,
+html[data-lg-jai="on"][data-lg-route="character"] header :is(div, form, label):has(> input[type="search"]),
+html[data-lg-jai="on"][data-lg-route="character"] header :is(div, form, label):has(> input[placeholder*="Search" i]) {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 14px rgba(0, 0, 0, 0.16) !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] header [class*="_inputContainer_d8bkw_"]:focus-within,
+html[data-lg-jai="on"][data-lg-route="character"] header .pp-top-bar-search:focus-within,
+html[data-lg-jai="on"][data-lg-route="character"] header :is(div, form, label):has(> input[type="search"]):focus-within,
+html[data-lg-jai="on"][data-lg-route="character"] header :is(div, form, label):has(> input[placeholder*="Search" i]):focus-within {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(10, 132, 255, 0.85) !important;
+  box-shadow:
+    0 0 0 3.5px rgba(10, 132, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] header [class*="_inputContainer_d8bkw_"] input,
+html[data-lg-jai="on"][data-lg-route="character"] header .pp-top-bar-search input,
+html[data-lg-jai="on"][data-lg-route="character"] header input[type="search"],
+html[data-lg-jai="on"][data-lg-route="character"] header input[placeholder*="Search" i] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+}
+
+/* Header user avatar: match rounded geometry of + and notifications buttons */
+html[data-lg-jai="on"][data-lg-route="character"] header [class*="_avatarImg_1g0km_"],
+html[data-lg-jai="on"][data-lg-route="character"] header .chakra-avatar {
+  border-radius: 12px !important;
+}
+
+/* Header actions (`Create a Character`, bell, filter) */
+html[data-lg-jai="on"][data-lg-route="character"] header a[class*="_createButton_"],
+html[data-lg-jai="on"][data-lg-route="character"] header button[class*="_notificationsButton_"],
+html[data-lg-jai="on"][data-lg-route="character"] header button[class*="_filterButton_"],
+html[data-lg-jai="on"][data-lg-route="character"] header button {
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] header a[class*="_createButton_"],
+html[data-lg-jai="on"][data-lg-route="character"] header a.pp-top-bar-create-char {
+  border-radius: 9999px !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  padding-inline: 14px !important;
+  letter-spacing: -0.01em !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  white-space: nowrap !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] header a[class*="_createButton_"]:hover,
+html[data-lg-jai="on"][data-lg-route="character"] header button[class*="_notificationsButton_"]:hover,
+html[data-lg-jai="on"][data-lg-route="character"] header button[class*="_filterButton_"]:hover,
+html[data-lg-jai="on"][data-lg-route="character"] header button:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  transform: translateY(-1px);
+}
+
+/* Strip native neon purple-pink glow-on-hover border from Create button */
+html[data-lg-jai="on"][data-lg-route="character"] header :is(a[class*="_createButton_"], .glow-on-hover)::before,
+html[data-lg-jai="on"][data-lg-route="character"] header :is(a[class*="_createButton_"], .glow-on-hover)::after {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+  background: none !important;
+}
+
+/* ============================================================================
+ * 2. Profile Dropdown (`janitor+`), Notifications Popover, Persona Modal & Tooltips
+ * ============================================================================ */
+
+/* Profile & generic dropdown menus — refined Apple Liquid Glass sheet */
+html[data-lg-jai="on"][data-lg-route="character"] .chakra-menu__menu-list,
+html[data-lg-jai="on"][data-lg-route="character"] [role="menu"] {
+  min-width: 228px !important;
+  padding: 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  background: rgba(20, 22, 30, 0.4) !important;
+  backdrop-filter: blur(28px) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 64px rgba(0, 0, 0, 0.46),
+    0 4px 16px rgba(0, 0, 0, 0.24) !important;
+  overflow: hidden;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"][data-lg-material="tinted"] .chakra-menu__menu-list,
+html[data-lg-jai="on"][data-lg-route="character"][data-lg-material="tinted"] [role="menu"] {
+  background: rgba(10, 12, 18, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Notifications popover & Persona modal */
+html[data-lg-jai="on"][data-lg-route="character"] .chakra-popover__content,
+html[data-lg-jai="on"][data-lg-route="character"] .chakra-modal__content,
+html[data-lg-jai="on"][data-lg-route="character"] [role="dialog"]:not([data-glass-popup]) {
+  background: rgba(24, 26, 36, 0.46) !important;
+  backdrop-filter: blur(26px) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 24px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 24px 60px rgba(0, 0, 0, 0.42) !important;
+  overflow: hidden;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"][data-lg-material="tinted"] .chakra-popover__content,
+html[data-lg-jai="on"][data-lg-route="character"][data-lg-material="tinted"] .chakra-modal__content {
+  background: rgba(10, 12, 18, 0.8) !important;
+}
+
+/* Brand header (`janitor+`) & group dividers inside dropdown menu */
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :first-child:not([role="menuitem"]):not(a):not(button) {
+  padding: 10px 14px 10px !important;
+  margin-bottom: 4px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) :is(.chakra-menu__divider, hr, [role="separator"]) {
+  height: 1px !important;
+  margin: 5px 10px !important;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  opacity: 1 !important;
+}
+
+/* Clean pill rows (removes heavy table-like borders between items) */
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menuitem, [role="menuitem"]) {
+  min-height: 38px !important;
+  padding: 8px 12px !important;
+  gap: 11px !important;
+  border: none !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: var(--lg-char-font) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  transition:
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms ease,
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  animation: lg-menu-item-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):not(:first-child) svg {
+  width: 17px !important;
+  height: 17px !important;
+  opacity: 0.82;
+  transition: opacity 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Preserve natural size of the `janitor+` brand logo SVG in the menu header */
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :first-child svg {
+  width: auto !important;
+  height: auto !important;
+  max-height: 26px !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menuitem, [role="menuitem"]):hover,
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menuitem, [role="menuitem"])[data-focus],
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menuitem, [role="menuitem"]):focus-visible {
+  background: rgba(255, 255, 255, 0.13) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+  outline: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menuitem, [role="menuitem"]):hover svg,
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menuitem, [role="menuitem"])[data-focus] svg {
+  opacity: 1;
+  transform: translateX(1.5px);
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menuitem, [role="menuitem"]):active {
+  transform: scale(0.975) !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Destructive last row (`Log out`) gets subtle red glass pill on hover */
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):last-of-type {
+  margin-top: 2px !important;
+  color: rgba(255, 118, 128, 0.94) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):last-of-type:hover,
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):last-of-type[data-focus] {
+  background: rgba(255, 78, 96, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 148, 158, 0.26) !important;
+  color: #ff9aa3 !important;
+}
+
+/* Staggered item arrival matching GlassDropdownMenu */
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):nth-child(1) { animation-delay: 15ms; }
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):nth-child(2) { animation-delay: 30ms; }
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):nth-child(3) { animation-delay: 45ms; }
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):nth-child(4) { animation-delay: 60ms; }
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):nth-child(5) { animation-delay: 75ms; }
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):nth-child(6) { animation-delay: 90ms; }
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):nth-child(7) { animation-delay: 105ms; }
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):nth-child(8) { animation-delay: 120ms; }
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):nth-child(n+9) { animation-delay: 135ms; }
+
+@keyframes lg-menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Persona Picker Modal (`Search personas...`, persona rows, `+ New persona`, `Done`) */
+html[data-lg-jai="on"][data-lg-route="character"] .chakra-modal__overlay {
+  background: rgba(8, 10, 16, 0.56) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] {
+  background: rgba(18, 22, 34, 0.72) !important;
+  backdrop-filter: blur(28px) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 26px 26px 0 0 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 24px 64px rgba(0, 0, 0, 0.52) !important;
+  font-family: var(--lg-char-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_handle_4i2wy_"] {
+  background: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Primary pink-magenta buttons (`+ New persona`, `Done`) -> Apple System Blue (#0A84FF) */
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] :is(button[class*="_createBtn_y5n6g_"], button[class*="_saveButton_1l5g1_"], button[class*="_btnPrimary_1fl1d_"]) {
+  background: #0a84ff !important;
+  background-image: none !important;
+  border: 1px solid rgba(120, 186, 255, 0.5) !important;
+  border-radius: 9999px !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 6px 18px rgba(10, 132, 255, 0.34) !important;
+  transition: background-color 160ms ease, transform 140ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] :is(button[class*="_createBtn_y5n6g_"], button[class*="_saveButton_1l5g1_"], button[class*="_btnPrimary_1fl1d_"]):hover {
+  background: #2e96ff !important;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 22px rgba(10, 132, 255, 0.44) !important;
+}
+
+/* Persona rows & active selection */
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_row_1l5g1_"] {
+  border-radius: 16px !important;
+  border: 1px solid transparent !important;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_row_1l5g1_"]:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_rowSelected_1l5g1_"],
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_pickerRowActive_y5n6g_"] {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_rowAvatar_1l5g1_"] {
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] :is([class*="_rowDefaultBadge_1l5g1_"], [class*="_rowPronouns_1l5g1_"]) {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  padding: 1px 8px !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_createRow_y5n6g_"] {
+  border-radius: 14px !important;
+  border: 1px solid transparent !important;
+  transition: background-color 160ms ease, border-color 160ms ease !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_createRow_y5n6g_"]:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_footer_4i2wy_"] {
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Persona Picker Modal (`Search personas...` — style OUTER wrapper, keep inner input transparent) */
+html[data-lg-jai="on"][data-lg-route="character"] [role="dialog"]:not([data-glass-popup]) :is(div, form, label):has(> input[placeholder*="Search" i]) {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 9999px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [role="dialog"]:not([data-glass-popup]) :is(div, form, label):has(> input[placeholder*="Search" i]):focus-within {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(50, 145, 255, 0.8) !important;
+  box-shadow: 0 0 0 3px rgba(50, 145, 255, 0.22) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [role="dialog"]:not([data-glass-popup]) input[placeholder*="Search" i] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [role="dialog"]:not([data-glass-popup]) button {
+  border-radius: 9999px !important;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [role="dialog"]:not([data-glass-popup]) button:hover {
+  transform: translateY(-1px);
+}
+
+/* Hover description tooltip on Similar characters */
+html[data-lg-jai="on"][data-lg-route="character"] [role="tooltip"],
+html[data-lg-jai="on"][data-lg-route="character"] .chakra-tooltip {
+  background: rgba(62, 66, 80, 0.56) !important;
+  backdrop-filter: blur(22px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  border-radius: 18px !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 44px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* ============================================================================
+ * 3. Left Character Hero Card, Author/Like Row & Tag Pills
+ *    Preserves creator custom HTML inside `[class*="_description_"]`
+ * ============================================================================ */
+
+html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: lg-char-rise 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] img.avatar-image {
+  border-radius: 18px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* Author pill (`by: @real_mashiro`) -> translucent frosted glass instead of flat gold/black box */
+html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) :is(div, a, span):has(> a[href*="/profiles/"]),
+html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) a[href*="/profiles/"] {
+  border-radius: 9999px !important;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) :is(div, span):has(> a[href*="/profiles/"]) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: blur(14px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.6) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 14px rgba(0, 0, 0, 0.2) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) :is(div, span):has(> a[href*="/profiles/"]):hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  transform: translateY(-1px);
+}
+
+/* Like/Favorite counter & heart button next to author pill */
+html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) button:has(svg) {
+  border-radius: 9999px !important;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) button:has(svg):hover {
+  transform: scale(1.06);
+}
+
+/* Tag pills (`Limitless`, `Female`, `OC`, `#everlastingsummer`, etc.) — unified Tahoe Liquid Glass */
+html[data-lg-jai="on"][data-lg-route="character"] :is(
+  a[href*="/tags/"],
+  a[href*="tag="],
+  a[href*="tag_id="],
+  a[href*="custom_tags="]
+):not([class*="_description_"] *) {
+  display: inline-flex !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(
+  .pp-cc-tags-item:not(.pp-cc-tags-custom),
+  .pp-cc-tags-regular,
+  span[class*="_tagLg_"]:not(.pp-cc-tags-custom),
+  span[class*="_limitlessLg_"],
+  a[href*="/tags/"] > span:not(.pp-cc-tags-custom),
+  a[href*="tag_id="] > span:not(.pp-cc-tags-custom),
+  .box:has(img.avatar-image) [class*="tag" i]:not(.pp-cc-tags-custom):not([class*="_description_"] *),
+  .box:has(img.avatar-image) .chakra-tag:not(.pp-cc-tags-custom):not([class*="_description_"] *)
+):not([class*="_description_"] *) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 9999px !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  padding: 4px 12px !important;
+  font-family: var(--lg-char-font) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  backdrop-filter: blur(12px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.5) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 8px rgba(0, 0, 0, 0.16) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(
+  span[class*="_limitlessLg_"],
+  .pp-tag-limitless
+):not([class*="_description_"] *) {
+  background: rgba(255, 96, 140, 0.15) !important;
+  border-color: rgba(255, 132, 168, 0.34) !important;
+  color: rgba(255, 222, 232, 0.96) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(
+  .pp-cc-tags-item,
+  span[class*="_tagLg_"],
+  span[class*="_limitlessLg_"],
+  a[href*="/tags/"] > span,
+  a[href*="tag_id="] > span,
+  a[href*="custom_tags="] > span
+):not([class*="_description_"] *):hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Custom tags on character page (hero + Similar Characters) — Tahoe Tinted Glass preset */
+html[data-lg-jai="on"][data-lg-route="character"] :is(
+  .pp-cc-tags-custom,
+  a[href*="custom_tags="] > span
+):not([class*="_description_"] *) {
+  border-radius: 9999px !important;
+  padding: 4px 12px !important;
+  font-family: var(--lg-char-font) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  background: color-mix(in srgb, var(--tag-accent, currentColor) 14%, rgba(255, 255, 255, 0.06)) !important;
+  background-image: none !important;
+  border: 1px solid color-mix(in srgb, var(--tag-accent, currentColor) 34%, rgba(255, 255, 255, 0.12)) !important;
+  color: color-mix(in srgb, var(--tag-accent, #ffffff) 68%, #ffffff) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(
+  .pp-cc-tags-custom,
+  a[href*="custom_tags="] > span
+):not([class*="_description_"] *):hover {
+  background: color-mix(in srgb, var(--tag-accent, currentColor) 24%, rgba(255, 255, 255, 0.1)) !important;
+  border-color: color-mix(in srgb, var(--tag-accent, currentColor) 50%, rgba(255, 255, 255, 0.2)) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+ * 4. Right Column: Lorebook cards & Character Definition 4 Accordions
+ * ============================================================================ */
+
+html[data-lg-jai="on"][data-lg-route="character"] a[href*="/lorebooks/"] {
+  background: var(--lg-char-surface) !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  border: 1px solid var(--lg-char-border) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 24px rgba(0, 0, 0, 0.24) !important;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] a[href*="/lorebooks/"]:hover {
+  background: var(--lg-char-surface-hover) !important;
+  border-color: var(--lg-char-border-strong) !important;
+  transform: translateY(-2px);
+}
+
+/* Character Definition 4 Accordions — single clean glass frame (no inner double border) */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionWrapper_"] {
+  gap: 10px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] {
+  background: var(--lg-char-surface) !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  border: 1px solid var(--lg-char-border) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 24px rgba(0, 0, 0, 0.22) !important;
+  overflow: hidden !important;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"]:hover {
+  background: var(--lg-char-surface-hover) !important;
+  border-color: var(--lg-char-border-strong) !important;
+}
+
+/* Strip ALL native inner borders/fills/gradients/pseudo-elements inside accordion headers */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] *:not([role="region"]):not([role="region"] *):not(.chakra-collapse):not(.chakra-collapse *):not([class*="panel" i]):not([class*="panel" i] *):not([class*="content" i]):not([class*="content" i] *):not([class*="body" i]):not([class*="body" i] *):not(pre):not(pre *):not(code):not(code *):not(svg):not(svg *) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] *:not([role="region"]):not([role="region"] *):not(.chakra-collapse):not(.chakra-collapse *)::before,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] *:not([role="region"]):not([role="region"] *):not(.chakra-collapse):not(.chakra-collapse *)::after {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] button:focus-visible {
+  outline: 2px solid #3291FF !important;
+  outline-offset: -2px !important;
+}
+
+/* Refined typography on accordion headers (clean medium-semibold, not chunky heavy uppercase) */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] button,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] button * {
+  font-family: var(--lg-char-display) !important;
+  font-weight: 500 !important;
+  font-size: 13.5px !important;
+  letter-spacing: 0.04em !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] button svg {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Smooth fade+unblur reveal matching GlassAccordion (`ANSWER`) */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] [role="region"] > *,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] .chakra-collapse > * {
+  transition:
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================================
+ * 5. Comments Section (textarea, badges, pinned & regular comments)
+ * ============================================================================ */
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_formControl_1fzes_"] textarea,
+html[data-lg-jai="on"][data-lg-route="character"] textarea {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  border: 1px solid var(--lg-char-border) !important;
+  border-radius: 18px !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 6px 20px rgba(0, 0, 0, 0.16) !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_formControl_1fzes_"] textarea:focus,
+html[data-lg-jai="on"][data-lg-route="character"] textarea:focus {
+  background: rgba(255, 255, 255, 0.13) !important;
+  border-color: rgba(50, 145, 255, 0.8) !important;
+  box-shadow:
+    0 0 0 3px rgba(50, 145, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  outline: none !important;
+}
+
+/* Neutralize native purple gradient backdrop & overlay layers behind the main character hero card */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_background_gj1jh_"],
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_overlay_gj1jh_"],
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_baseOverlay_gj1jh_"] {
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Main character hero card outer shell (`_card_isbad_`) — clean neutral macOS Tahoe Liquid Glass */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_isbad_"] {
+  background: rgba(16, 19, 28, 0.54) !important;
+  backdrop-filter: blur(22px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 18px 44px rgba(0, 0, 0, 0.34) !important;
+  overflow: hidden !important;
+}
+
+/* Keep the GlassSelect ("Likes") crystal-clear transparent glass over the backdrop.
+ * Alpha < 0.99 is critical: glass-popup.tsx uses alpha as `cover` instead of defaulting to 0.6. */
+html[data-lg-jai="on"][data-lg-route="character"] [data-lg-portal-slot="char-sort-select"] [data-glass-host] {
+  --glass-tint: rgba(255, 255, 255, 0.06) !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [data-lg-portal-slot="char-sort-select"] [data-glass-host][data-glass-ready] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Comment input (`Write something` — native contenteditable div `_editor_nrq6h_`) */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_editor_nrq6h_"] {
+  background: rgba(255, 255, 255, 0.07) !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 18px !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 20px rgba(0, 0, 0, 0.18) !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_editor_nrq6h_"]:focus-within,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_editor_nrq6h_"]:focus {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: rgba(10, 132, 255, 0.85) !important;
+  box-shadow:
+    0 0 0 3px rgba(10, 132, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  outline: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_editor_nrq6h_"]::before,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_editor_nrq6h_"] :is(p, span)::before,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_editor_nrq6h_"]::placeholder,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_editor_nrq6h_"] [data-placeholder]::before {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* Give the blue "Chat with ..." GlassActionButton + droplet breathing room inside _card_isbad_ */
+html[data-lg-jai="on"][data-lg-route="character"] [data-lg-portal-slot="char-chat-cta"] {
+  width: 100% !important;
+  padding-inline: 16px !important;
+  box-sizing: border-box !important;
+}
+
+/* Default light-grey Chakra buttons inside character hero card ("Click to see more") -> Tahoe glass pill */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_isbad_"] button.chakra-button:not([data-lg-portal-slot] *) {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-family: var(--lg-char-font) !important;
+  font-weight: 500 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_isbad_"] button.chakra-button:not([data-lg-portal-slot] *):hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  color: #ffffff !important;
+}
+
+/* Remove gold/purple border from creator badge & make it neutral frosted glass */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_isbad_"] a[href*="/profiles/"] {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Main character hero card title & author (replace native pink/purple text) */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_title_isbad_"] {
+  color: rgba(255, 255, 255, 0.96) !important;
+  font-family: var(--lg-char-display) !important;
+  letter-spacing: -0.02em !important;
+  padding-inline: 18px !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  overflow-wrap: break-word !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_isbad_"] a[href*="/profiles/"],
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_isbad_"] a[href*="/profiles/"] span,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_heading_13utz_"],
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_heading_kkcf6_"] {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-family: var(--lg-char-display) !important;
+  letter-spacing: -0.015em !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoHeader_ud3oo_"]::before,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoHeader_ud3oo_"]::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+
+/* Bio backdrop (`_description_isbad_`): clean neutral frosted glass + SF Pro base font
+ * while preserving any custom creator HTML/inline styles inside the bio. */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_description_isbad_"] {
+  background: rgba(16, 19, 28, 0.56) !important;
+  background-image: none !important;
+  backdrop-filter: blur(18px) saturate(1.55) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 30px rgba(0, 0, 0, 0.28) !important;
+  font-family: var(--lg-char-font) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Replace native purple chat-count ribbon badge on hero card & all cards with neutral frosted pill */
+html[data-lg-jai="on"][data-lg-route="character"] .pp-cc-ribbon {
+  right: 8px !important;
+  top: 8px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  overflow: visible !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] .pp-cc-ribbon-wrap {
+  padding: 3px 9px !important;
+  border-radius: 9999px !important;
+  clip-path: none !important;
+  background: rgba(14, 16, 24, 0.62) !important;
+  backdrop-filter: blur(14px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-variant-numeric: tabular-nums !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 12px rgba(0, 0, 0, 0.32) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(.pp-cc-ribbon, .pp-cc-ribbon-wrap)::before,
+html[data-lg-jai="on"][data-lg-route="character"] :is(.pp-cc-ribbon, .pp-cc-ribbon-wrap)::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Pinned comment border & label: Tahoe System Blue instead of purple */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_itemPinned_1ww5p_"] {
+  border-color: rgba(10, 132, 255, 0.42) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 1px rgba(10, 132, 255, 0.16) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is([class*="_pinnedLabel_1ww5p_"], [class*="_pinnedText_1ww5p_"], [class*="_pinnedLabel_1ww5p_"] svg) {
+  color: #409cff !important;
+}
+
+/* ============================================================================
+ * 6. Similar Characters Section (`_section_13utz_`)
+ *    Exact same clean neutral Liquid Glass card design as home page (site-skin.css)
+ * ============================================================================ */
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper {
+  position: relative !important;
+  background: rgba(16, 19, 28, 0.5) !important;
+  backdrop-filter: blur(14px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 26px rgba(0, 0, 0, 0.28) !important;
+  padding-bottom: 4px !important;
+  overflow: hidden !important;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease, box-shadow 240ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper:hover {
+  background: rgba(24, 28, 40, 0.64) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 18px 38px rgba(0, 0, 0, 0.36) !important;
+  transform: translateY(-4px);
+}
+
+/* Remove extra inner card border on the link wrapper inside .pp-cc-wrapper */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .profile-character-card-stack-link-component {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Strip native purple/magenta gradient backdrop layers inside cards */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper :is(.pp-cc-gradient-1, .pp-cc-gradient-2, .pp-cc-gradient-3) {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Rounded artwork frame with subtle specular rim & smooth hover zoom */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper [class*="_avatarRatio_"] {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-avatar {
+  border-radius: 13px !important;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper:hover .pp-cc-avatar {
+  transform: scale(1.03);
+}
+
+/* Crisp neutral Apple-style card typography */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-name {
+  color: rgba(255, 255, 255, 0.96) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+  font-family: var(--lg-char-display) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(
+  [role="tooltip"],
+  [role="tooltip"] *,
+  .chakra-tooltip,
+  .chakra-tooltip *,
+  [class*="_tooltip"],
+  [class*="_tooltip"] *,
+  .pp-cc-ribbon-wrap,
+  .pp-cc-ribbon-wrap *,
+  .pp-cc-chats,
+  .pp-cc-chats *,
+  .pp-cc-tokens-count
+) {
+  font-weight: 500 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-creator-name {
+  color: rgba(255, 255, 255, 0.56) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  transition: color 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-creator-name:hover {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-description {
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+/* Subtle glass hairline divider (replace purple line + sparkle image) */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-star-line {
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-star {
+  display: none !important;
+}
+
+/* Unified frosted capsule tag pills */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-tags-item:not(.pp-cc-tags-custom) {
+  border-radius: 9999px !important;
+  padding: 2px 8px !important;
+  background: rgba(255, 255, 255, 0.065) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: rgba(255, 255, 255, 0.84) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-tags-custom {
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-tags-item:not(.pp-cc-tags-custom):hover {
+  background: rgba(255, 255, 255, 0.13) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-tag-limitless {
+  background: rgba(255, 96, 140, 0.14) !important;
+  border-color: rgba(255, 128, 164, 0.3) !important;
+  color: rgba(255, 214, 226, 0.96) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-tokens-count {
+  color: rgba(255, 255, 255, 0.48) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper [class*="_tags_1lzk6_"] {
+  padding-bottom: 22px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper [class*="_tokensBox_"] {
+  bottom: 6px !important;
+  padding-bottom: 2px !important;
+}
+
+/* P2: Neutralize remaining purple accents on character page (Limitless badge, creator links, comment borders, replies) */
+html[data-lg-jai="on"][data-lg-route="character"] span[class*="_limitlessMd_"] {
+  background: rgba(255, 255, 255, 0.09) !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Native fallbacks for Firefox / Lite mode when CharacterControlsBridge portals are inactive */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_actions_kkcf6_"] [class*="_blockAction_"] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 9999px !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  font-family: var(--lg-char-font) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_actions_kkcf6_"] button[class*="_buttonRed_"] {
+  background: rgba(255, 69, 58, 0.18) !important;
+  border: 1px solid rgba(255, 99, 91, 0.42) !important;
+  border-radius: 9999px !important;
+  color: #ff9c96 !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  font-family: var(--lg-char-font) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_formControl_1fzes_"] button {
+  background: rgba(10, 132, 255, 0.85) !important;
+  border: 1px solid rgba(120, 186, 255, 0.5) !important;
+  border-radius: 9999px !important;
+  color: #ffffff !important;
+  font-family: var(--lg-char-font) !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 6px 18px rgba(10, 132, 255, 0.32) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_formControl_1fzes_"] button:disabled {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.48) !important;
+  box-shadow: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] .react-select__control {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 9999px !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  font-family: var(--lg-char-font) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] .react-select__indicator-separator {
+  display: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] .react-select__menu {
+  background: rgba(14, 18, 28, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 16px !important;
+  backdrop-filter: blur(22px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.8) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] a.profile-character-card-creator-name-link {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] a.profile-character-card-creator-name-link:hover {
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] li[class*="_item_1ww5p_"] {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] :is(button[class*="_repliesToggle_"], p[class*="_repliesLabel_"]) {
+  color: #409cff !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoMarkdownContent_"] {
+  background: rgba(8, 12, 22, 0.34) !important;
+  background-image: none !important;
+  border: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0 0 18px 18px !important;
+  box-shadow: none !important;
+  padding: 14px 16px !important;
+  font-family: var(--lg-char-font) !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] [class*="panel" i] {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+/* Published chats cards (`_card_lixs0_`) on character pages -> macOS Tahoe Liquid Glass */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_lixs0_"] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(20px) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.17) !important;
+  border-radius: 20px !important;
+  font-family: var(--lg-char-font, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 14px 36px rgba(0, 0, 0, 0.34),
+    0 2px 8px rgba(0, 0, 0, 0.18) !important;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_lixs0_"]:hover {
+  background: rgba(255, 255, 255, 0.13) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-2px);
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_lixs0_"] :is(
+  [class*="_charPrefix_lixs0_"],
+  [class*="_charName_lixs0_"],
+  [class*="_description_lixs0_"],
+  [class*="_stat_lixs0_"]
+) {
+  font-family: var(--lg-char-font, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif) !important;
+}
+
+/* ============================================================================
+ * 7. Entry Motion
+ * ============================================================================ */
+
+@keyframes lg-char-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-lg-jai="on"][data-lg-route="character"] * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

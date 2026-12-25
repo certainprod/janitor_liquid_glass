@@ -1,5 +1,6 @@
 import { describe, expect, it, beforeEach, vi } from 'vitest';
 import {
+  findChatBotAvatarUrl,
   focusComposer,
   scrollToBottom,
   toggleNativeSidebar,
@@ -53,5 +54,38 @@ describe('dom-bridge', () => {
     Object.defineProperty(log, 'scrollHeight', { value: 1200, configurable: true });
     expect(scrollToBottom(document)).toBe(true);
     expect(log.scrollTop).toBe(1200);
+  });
+
+  it('prefers bot avatar inside active chat layout container over stale outside cards', () => {
+    document.body.innerHTML = `
+      <div class="stale-card">
+        <img src="https://ella.janitorai.com/bot-avatars/artemis-stale.webp" alt="Artemis" />
+      </div>
+      <div class="_chatLayoutContainer_r55xs_12">
+        <div class="_messageDisplayWrapper_1">
+          <img src="https://ella.janitorai.com/bot-avatars/eva-active.webp?width=1200" alt="Eva" />
+        </div>
+      </div>
+    `;
+    expect(findChatBotAvatarUrl(document)).toBe(
+      'https://ella.janitorai.com/bot-avatars/eva-active.webp?width=1200',
+    );
+  });
+
+  it('skips user avatars and emojis in chat fallback lookup', () => {
+    document.body.innerHTML = `
+      <div class="_chatLayoutContainer_r55xs_12">
+        <div class="_headerContainer_1">
+          <img src="https://ella.janitorai.com/emojis/blush.png" alt="emoji" />
+          <img src="https://ella.janitorai.com/avatars/user-persona.webp" alt="User" />
+        </div>
+        <div class="_peekWrapper_1">
+          <img src="https://ella.janitorai.com/bot-avatars/eva-peek.webp" alt="Eva" />
+        </div>
+      </div>
+    `;
+    expect(findChatBotAvatarUrl(document)).toBe(
+      'https://ella.janitorai.com/bot-avatars/eva-peek.webp',
+    );
   });
 });

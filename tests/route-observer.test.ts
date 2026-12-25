@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { classifyRoute, observeRouteChanges } from '@/adapters/route-observer';
+import { classifyRoute, isSiteSkinRoute, observeRouteChanges } from '@/adapters/route-observer';
 
 describe('classifyRoute', () => {
   it('classifies chat routes', () => {
@@ -11,10 +11,42 @@ describe('classifyRoute', () => {
     expect(classifyRoute('/profiles/abc')).toBe('profile');
   });
 
+  it('classifies character detail routes', () => {
+    expect(classifyRoute('/characters/bot-1')).toBe('character');
+    expect(
+      classifyRoute(
+        '/characters/48461e49-4005-4368-9462-8e8d4ecfffaa_character-artemis-the-summer',
+      ),
+    ).toBe('character');
+  });
+
   it('classifies catalog routes', () => {
     expect(classifyRoute('/')).toBe('catalog');
-    expect(classifyRoute('/characters/bot-1')).toBe('catalog');
+    expect(classifyRoute('/characters')).toBe('catalog');
     expect(classifyRoute('/search')).toBe('catalog');
+    expect(classifyRoute('/discover')).toBe('catalog');
+    expect(classifyRoute('/for-you')).toBe('catalog');
+    expect(classifyRoute('/foru/27c3af40-e1d7-46a3-ae62-505dde7b1e4f')).toBe('catalog');
+  });
+
+  it('classifies workspace and account routes', () => {
+    expect(classifyRoute('/my_chats')).toBe('my_chats');
+    expect(classifyRoute('/my_characters')).toBe('my_characters');
+    expect(classifyRoute('/my_personas')).toBe('my_personas');
+    expect(classifyRoute('/create_character')).toBe('create_character');
+    expect(classifyRoute('/characters/new')).toBe('create_character');
+    expect(classifyRoute('/characters/create')).toBe('create_character');
+    expect(classifyRoute('/scripts')).toBe('scripts');
+    expect(classifyRoute('/profile-settings')).toBe('settings');
+    expect(classifyRoute('/billing')).toBe('settings');
+    expect(classifyRoute('/media-library')).toBe('media');
+    expect(classifyRoute('/plus')).toBe('plus');
+    expect(classifyRoute('/notifications')).toBe('notifications');
+    expect(isSiteSkinRoute('notifications')).toBe(true);
+    expect(classifyRoute('/analytics')).toBe('analytics');
+    expect(isSiteSkinRoute('analytics')).toBe(true);
+    expect(isSiteSkinRoute('catalog')).toBe(true);
+    expect(isSiteSkinRoute('other')).toBe(false);
   });
 
   it('classifies other routes', () => {

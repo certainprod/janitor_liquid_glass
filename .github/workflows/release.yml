@@ -1,0 +1,81 @@
+name: Release (Firefox, Chrome, Userscript)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 0.1.1)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Determine release version
+        id: ver
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            RAW="${{ inputs.version }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            RAW="${GITHUB_REF#refs/tags/v}"
+          else
+            RAW="$(node -p "require('./package.json').version")"
+          fi
+          echo "version=${RAW#v}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${RAW#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & Unit tests
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Build all targets with release update URLs
+        env:
+          LG_BUILD_VERSION: ${{ steps.ver.outputs.version }}
+          LG_UPDATE_URL: https://github.com/${{ github.repository }}/releases/latest/download/version.json
+          LG_FIREFOX_UPDATE_URL: https://github.com/${{ github.repository }}/releases/latest/download/updates.json
+        run: npm run build:all
+
+      - name: Package browser archives & update manifests
+        env:
+          LG_BUILD_VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          mkdir -p dist-release
+          cp .output/userscript/janitorai-liquid-glass.user.js dist-release/
+          (cd .output/firefox-mv2 && zip -qry ../../dist-release/janitorai-liquid-glass-firefox.zip .)
+          (cd .output/chrome-mv3 && zip -qry ../../dist-release/janitorai-liquid-glass-chrome.zip .)
+          node scripts/generate-release-manifests.mjs
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: JanitorAI Liquid Glass ${{ steps.ver.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            dist-release/janitorai-liquid-glass.user.js
+            dist-release/janitorai-liquid-glass-firefox.zip
+            dist-release/janitorai-liquid-glass-chrome.zip
+            dist-release/version.json
+            dist-release/updates.json

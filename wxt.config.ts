@@ -4,19 +4,28 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const BUILD_VERSION = process.env.LG_BUILD_VERSION || '0.1.0';
+const DEFAULT_UPDATE_URL =
+  'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/version.json';
+const UPDATE_URL = process.env.LG_UPDATE_URL || DEFAULT_UPDATE_URL;
+const FIREFOX_UPDATE_URL = process.env.LG_FIREFOX_UPDATE_URL || '';
 
 export default defineConfig({
   srcDir: 'src',
   modules: ['@wxt-dev/module-react'],
   manifest: {
     name: 'JanitorAI Liquid Glass',
-    description: 'Liquid Glass UI overlay and adaptive chat skin for JanitorAI (Zen Browser / Firefox).',
-    version: '0.1.0',
+    description: 'Liquid Glass UI overlay and adaptive macOS Tahoe skin for JanitorAI (Chrome, Firefox, Zen Browser).',
+    version: BUILD_VERSION.split('.').slice(0, 3).join('.'),
     permissions: ['storage'],
-    host_permissions: ['https://janitorai.com/*'],
+    host_permissions: ['https://janitorai.com/*', 'https://*.janitorai.com/*'],
     browser_specific_settings: {
       gecko: {
         id: 'liquid-glass@janitorai.local',
+        strict_min_version: '128.0',
+        ...(FIREFOX_UPDATE_URL ? { update_url: FIREFOX_UPDATE_URL } : {}),
+      },
+      gecko_android: {
         strict_min_version: '128.0',
       },
     },
@@ -24,6 +33,10 @@ export default defineConfig({
   vite: () => ({
     // @tailwindcss/vite resolves against root vite types while wxt@0.19 bundles its own vite types
     plugins: [tailwindcss() as any],
+    define: {
+      __LG_BUILD_VERSION__: JSON.stringify(BUILD_VERSION),
+      __LG_UPDATE_URL__: JSON.stringify(UPDATE_URL),
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),

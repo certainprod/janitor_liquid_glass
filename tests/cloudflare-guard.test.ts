@@ -18,9 +18,9 @@ describe('isCloudflareChallenge', () => {
     expect(isCloudflareChallenge(document)).toBe(true);
   });
 
-  it('detects challenge iframe', () => {
-    document.body.innerHTML = '<iframe src="https://challenges.cloudflare.com/cdn-cgi/challenge-platform"></iframe>';
-    expect(isCloudflareChallenge(document)).toBe(true);
+  it('does not block normal pages with an embedded Turnstile iframe (e.g. /login)', () => {
+    document.body.innerHTML = '<form><iframe src="https://challenges.cloudflare.com/cdn-cgi/challenge-platform"></iframe></form>';
+    expect(isCloudflareChallenge(document)).toBe(false);
   });
 
   it('detects challenge document title', () => {

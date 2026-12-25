@@ -1,7 +1,12 @@
+import { isTouchMobile } from '@/adapters/mobile-env';
+
 export type RenderMode = 'webgl' | 'lite';
 export type GlassMaterial = 'clear' | 'tinted';
 export type DockPosition = 'bottom' | 'top';
-export type ChatBackdrop = 'art' | 'grid' | 'dots' | 'plain';
+export type ChatBackdrop = 'art' | 'tahoe' | 'grid' | 'dots' | 'plain';
+export type ChatWidth = 'compact' | 'standard' | 'wide';
+export type GlassBlurPreset = 'soft' | 'standard' | 'deep';
+export type SiteBackdrop = 'tahoe';
 
 export interface ExtensionSettings {
   schemaVersion: 1;
@@ -11,6 +16,11 @@ export interface ExtensionSettings {
   chatBubbleGlass: boolean;
   dockPosition: DockPosition;
   chatBackdrop: ChatBackdrop;
+  chatWidth: ChatWidth;
+  glassBlur: GlassBlurPreset;
+  artBlur: number;
+  artBrightness: number;
+  siteBackdrop: SiteBackdrop;
 }
 
 export const STORAGE_KEY = 'lg_jai_settings';
@@ -23,7 +33,17 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
   chatBubbleGlass: true,
   dockPosition: 'bottom',
   chatBackdrop: 'art',
+  chatWidth: 'standard',
+  glassBlur: 'standard',
+  artBlur: 14,
+  artBrightness: 66,
+  siteBackdrop: 'tahoe',
 };
+
+function clampNumber(value: unknown, min: number, max: number, fallback: number): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(value)));
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -51,11 +71,27 @@ export function migrateSettings(raw: unknown): ExtensionSettings {
       : DEFAULT_SETTINGS.dockPosition,
     chatBackdrop:
       raw.chatBackdrop === 'art' ||
+      raw.chatBackdrop === 'tahoe' ||
       raw.chatBackdrop === 'grid' ||
       raw.chatBackdrop === 'dots' ||
       raw.chatBackdrop === 'plain'
         ? raw.chatBackdrop
         : DEFAULT_SETTINGS.chatBackdrop,
+    chatWidth:
+      raw.chatWidth === 'compact' ||
+      raw.chatWidth === 'standard' ||
+      raw.chatWidth === 'wide'
+        ? raw.chatWidth
+        : DEFAULT_SETTINGS.chatWidth,
+    glassBlur:
+      raw.glassBlur === 'soft' ||
+      raw.glassBlur === 'standard' ||
+      raw.glassBlur === 'deep'
+        ? raw.glassBlur
+        : DEFAULT_SETTINGS.glassBlur,
+    artBlur: clampNumber(raw.artBlur, 0, 32, DEFAULT_SETTINGS.artBlur),
+    artBrightness: clampNumber(raw.artBrightness, 30, 100, DEFAULT_SETTINGS.artBrightness),
+    siteBackdrop: 'tahoe',
   };
 }
 
@@ -73,6 +109,8 @@ interface StorageEventLike {
   removeListener(callback: (changes: Record<string, StorageChangeLike>, areaName: string) => void): void;
 }
 
+const LOCAL_CHANGE_EVENT = 'lg-jai-settings-change';
+
 function getStorageApi(): { local: StorageAreaLike; onChanged?: StorageEventLike } | null {
   const g = globalThis as {
     browser?: { storage?: { local?: StorageAreaLike; onChanged?: StorageEventLike } };
@@ -83,11 +121,42 @@ function getStorageApi(): { local: StorageAreaLike; onChanged?: StorageEventLike
   return { local: api.local, onChanged: api.onChanged };
 }
 
+function readLocalFallback(): unknown {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return undefined;
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function writeLocalFallback(next: ExtensionSettings): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage?.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Ignore private-mode / quota errors gracefully
+  }
+  window.dispatchEvent(new CustomEvent<ExtensionSettings>(LOCAL_CHANGE_EVENT, { detail: next }));
+}
+
+function defaultForCurrentDevice(): ExtensionSettings {
+  return {
+    ...DEFAULT_SETTINGS,
+    renderMode: isTouchMobile() ? 'lite' : DEFAULT_SETTINGS.renderMode,
+  };
+}
+
 export async function loadSettings(): Promise<ExtensionSettings> {
   const storage = getStorageApi();
-  if (!storage) return { ...DEFAULT_SETTINGS };
-  const result = await storage.local.get(STORAGE_KEY);
-  return migrateSettings(result[STORAGE_KEY]);
+  if (storage) {
+    const result = await storage.local.get(STORAGE_KEY);
+    const raw = result[STORAGE_KEY];
+    return raw === undefined ? defaultForCurrentDevice() : migrateSettings(raw);
+  }
+  const fallbackRaw = readLocalFallback();
+  return fallbackRaw === undefined ? defaultForCurrentDevice() : migrateSettings(fallbackRaw);
 }
 
 /**
@@ -107,33 +176,63 @@ export function saveSettings(patch: Partial<Omit<ExtensionSettings, 'schemaVersi
   return enqueueWrite(async () => {
     const current = await loadSettings();
     const next: ExtensionSettings = migrateSettings({ ...current, ...patch, schemaVersion: 1 });
-    await getStorageApi()?.local.set({ [STORAGE_KEY]: next });
+    const storage = getStorageApi();
+    if (storage) {
+      await storage.local.set({ [STORAGE_KEY]: next });
+    } else {
+      writeLocalFallback(next);
+    }
     return next;
   });
 }
 
 export function resetSettings(): Promise<ExtensionSettings> {
   return enqueueWrite(async () => {
-    const next: ExtensionSettings = { ...DEFAULT_SETTINGS };
-    await getStorageApi()?.local.set({ [STORAGE_KEY]: next });
+    const next: ExtensionSettings = defaultForCurrentDevice();
+    const storage = getStorageApi();
+    if (storage) {
+      await storage.local.set({ [STORAGE_KEY]: next });
+    } else {
+      writeLocalFallback(next);
+    }
     return next;
   });
 }
 
 export function subscribeSettings(onChange: (settings: ExtensionSettings) => void): () => void {
   const storage = getStorageApi();
-  if (!storage?.onChanged) {
-    return () => {};
+  if (storage?.onChanged) {
+    const listener = (changes: Record<string, StorageChangeLike>, areaName: string) => {
+      if (areaName !== 'local') return;
+      if (!(STORAGE_KEY in changes)) return;
+      onChange(migrateSettings(changes[STORAGE_KEY]?.newValue));
+    };
+
+    storage.onChanged.addListener(listener);
+    return () => {
+      storage.onChanged?.removeListener(listener);
+    };
   }
 
-  const listener = (changes: Record<string, StorageChangeLike>, areaName: string) => {
-    if (areaName !== 'local') return;
-    if (!(STORAGE_KEY in changes)) return;
-    onChange(migrateSettings(changes[STORAGE_KEY]?.newValue));
+  if (typeof window === 'undefined') return () => {};
+
+  const onLocalEvent = (event: Event) => {
+    const detail = (event as CustomEvent<unknown>).detail;
+    onChange(migrateSettings(detail));
+  };
+  const onStorageEvent = (event: StorageEvent) => {
+    if (event.key !== STORAGE_KEY || !event.newValue) return;
+    try {
+      onChange(migrateSettings(JSON.parse(event.newValue)));
+    } catch {
+      // Ignore malformed JSON from external scripts
+    }
   };
 
-  storage.onChanged.addListener(listener);
+  window.addEventListener(LOCAL_CHANGE_EVENT, onLocalEvent);
+  window.addEventListener('storage', onStorageEvent);
   return () => {
-    storage.onChanged?.removeListener(listener);
+    window.removeEventListener(LOCAL_CHANGE_EVENT, onLocalEvent);
+    window.removeEventListener('storage', onStorageEvent);
   };
 }

@@ -5,6 +5,7 @@ import {
   loadSettings,
   resetSettings,
   saveSettings,
+  subscribeSettings,
 } from '@/storage/settings';
 
 export function App() {
@@ -12,20 +13,42 @@ export function App() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    void loadSettings().then((s) => {
-      setSettings(s);
-      setLoaded(true);
+    let cancelled = false;
+    const unsubscribe = subscribeSettings((next) => {
+      if (!cancelled) {
+        setSettings(next);
+        setLoaded(true);
+      }
     });
+
+    loadSettings()
+      .then((s) => {
+        if (!cancelled) {
+          setSettings(s);
+          setLoaded(true);
+        }
+      })
+      .catch((error: unknown) => {
+        console.warn('[JanitorAI Liquid Glass] Failed to load settings in popup:', error);
+        if (!cancelled) setLoaded(true);
+      });
+
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
   }, []);
 
-  const update = async (patch: Partial<Omit<ExtensionSettings, 'schemaVersion'>>) => {
-    const next = await saveSettings(patch);
-    setSettings(next);
+  const update = (patch: Partial<Omit<ExtensionSettings, 'schemaVersion'>>) => {
+    saveSettings(patch).then(setSettings, (error: unknown) => {
+      console.warn('[JanitorAI Liquid Glass] Failed to save settings in popup:', error);
+    });
   };
 
-  const handleReset = async () => {
-    const next = await resetSettings();
-    setSettings(next);
+  const handleReset = () => {
+    resetSettings().then(setSettings, (error: unknown) => {
+      console.warn('[JanitorAI Liquid Glass] Failed to reset settings in popup:', error);
+    });
   };
 
   return (
@@ -33,7 +56,7 @@ export function App() {
       <header className="flex items-center justify-between border-b border-white/10 pb-3">
         <div>
           <h1 className="text-sm font-semibold tracking-tight">JanitorAI Liquid Glass</h1>
-          <p className="text-xs text-neutral-400">Chat MVP · Zen / Firefox</p>
+          <p className="text-xs text-neutral-400">macOS Tahoe · Liquid Glass</p>
         </div>
         <span
           className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${

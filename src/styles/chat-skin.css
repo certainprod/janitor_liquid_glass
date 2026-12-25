@@ -7,42 +7,172 @@
  *   html[data-lg-jai="on"][data-lg-route="chat"]
  */
 
+html[data-lg-jai="on"] {
+  --lg-apple-font: "SF Pro Text", "SF Pro Display", "SF Pro", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --lg-apple-display: "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --lg-apple-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --chakra-fonts-body: var(--lg-apple-font);
+  --chakra-fonts-heading: var(--lg-apple-display);
+  --chakra-fonts-mono: var(--lg-apple-mono);
+  --font-sans: var(--lg-apple-font);
+  --font-mono: var(--lg-apple-mono);
+  font-family: var(--lg-apple-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html[data-lg-jai="on"] body,
+html[data-lg-jai="on"] button,
+html[data-lg-jai="on"] input,
+html[data-lg-jai="on"] textarea,
+html[data-lg-jai="on"] select,
+html[data-lg-jai="on"] [class*="_headerContainer_"],
+html[data-lg-jai="on"] [class*="_panel_rum1c_"] :not([style*="font-family"]):not(code):not(pre),
+html[data-lg-jai="on"] [class*="_panel_"][class*="_docs_"] :not([style*="font-family"]):not(code):not(pre),
+html[data-lg-jai="on"] [class*="_panel_rum1c_"] .custom-select__single-value,
+html[data-lg-jai="on"] [class*="_panel_rum1c_"] .custom-select__option,
+html[data-lg-jai="on"] [class*="_panel_rum1c_"] .custom-select__placeholder,
+html[data-lg-jai="on"] [class*="_panelSliderLabel_"],
+html[data-lg-jai="on"] [class*="_formFieldLabel_"],
+html[data-lg-jai="on"] [class*="_priceChip_13y95_"],
+html[data-lg-jai="on"] [class*="_tagline_13y95_"] {
+  font-family: var(--lg-apple-font) !important;
+}
+html[data-lg-jai="on"] [class*="_menuList_"],
+html[data-lg-jai="on"] [class*="_accordionPanel_"],
+html[data-lg-jai="on"] [role="dialog"],
+html[data-lg-jai="on"] [role="menu"] {
+  font-family: var(--lg-apple-font) !important;
+}
+
+html[data-lg-jai="on"] h1,
+html[data-lg-jai="on"] h2,
+html[data-lg-jai="on"] h3,
+html[data-lg-jai="on"] h4 {
+  font-family: var(--lg-apple-display) !important;
+  letter-spacing: -0.014em;
+}
+
+html[data-lg-jai="on"] code,
+html[data-lg-jai="on"] pre {
+  font-family: var(--lg-apple-mono) !important;
+}
+
+html[data-lg-jai="on"] kbd {
+  font-family: var(--lg-apple-font) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Search bar shortcut badge: display "Ctrl + K" in SF Pro */
+html[data-lg-jai="on"] header kbd {
+  font-size: 0 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+}
+
+html[data-lg-jai="on"] header kbd::after {
+  content: "Ctrl + K";
+  font-family: var(--lg-apple-font) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1 !important;
+}
+
+/* Apply Apple font to chat message prose by default without overriding an explicit custom font choice */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"]:not([style*="font-family"]),
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_chatLayoutContainer_"] {
+  font-family: var(--lg-apple-font);
+}
+
 html[data-lg-jai="on"][data-lg-route="chat"] {
-  --lg-jai-surface: color-mix(in srgb, rgb(28, 30, 38) 46%, transparent);
-  --lg-jai-surface-strong: color-mix(in srgb, rgb(24, 26, 34) 62%, transparent);
-  --lg-jai-border: rgba(255, 255, 255, 0.2);
-  --lg-jai-border-strong: rgba(255, 255, 255, 0.34);
-  --lg-jai-highlight: rgba(255, 255, 255, 0.22);
+  color-scheme: dark;
+  --lg-jai-surface: rgba(16, 19, 28, 0.54);
+  --lg-jai-surface-strong: rgba(20, 24, 36, 0.68);
+  --lg-chrome-surface: rgba(24, 28, 40, 0.56);
+  --lg-card-surface: rgba(16, 19, 28, 0.5);
+  --lg-card-surface-hover: rgba(24, 28, 40, 0.64);
+  --lg-apple-blue: #0a84ff;
+  --lg-apple-blue-hover: #2e96ff;
+  --lg-apple-blue-text: #409cff;
+  --lg-apple-blue-glow: rgba(10, 132, 255, 0.32);
+  --lg-jai-border: rgba(255, 255, 255, 0.17);
+  --lg-jai-border-strong: rgba(255, 255, 255, 0.3);
+  --lg-jai-highlight: rgba(255, 255, 255, 0.26);
   --lg-jai-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.28),
-    0 2px 8px rgba(0, 0, 0, 0.16);
-  --lg-jai-blur: 18px;
+    0 14px 38px rgba(0, 0, 0, 0.38),
+    0 2px 10px rgba(0, 0, 0, 0.2);
+  --lg-jai-blur: 20px;
 }
 
 @media (prefers-color-scheme: dark) {
   html[data-lg-jai="on"][data-lg-route="chat"] {
-    --lg-jai-surface: color-mix(in srgb, rgb(20, 22, 29) 44%, transparent);
-    --lg-jai-surface-strong: color-mix(in srgb, rgb(18, 20, 26) 60%, transparent);
-    --lg-jai-border: rgba(255, 255, 255, 0.19);
-    --lg-jai-border-strong: rgba(255, 255, 255, 0.32);
-    --lg-jai-highlight: rgba(255, 255, 255, 0.2);
+    --lg-jai-surface: rgba(16, 19, 28, 0.54);
+    --lg-jai-surface-strong: rgba(20, 24, 36, 0.68);
+    --lg-chrome-surface: rgba(24, 28, 40, 0.56);
+    --lg-card-surface: rgba(16, 19, 28, 0.5);
+    --lg-card-surface-hover: rgba(24, 28, 40, 0.64);
+    --lg-jai-border: rgba(255, 255, 255, 0.17);
+    --lg-jai-border-strong: rgba(255, 255, 255, 0.3);
+    --lg-jai-highlight: rgba(255, 255, 255, 0.26);
     --lg-jai-shadow:
-      0 14px 44px rgba(0, 0, 0, 0.42),
+      0 18px 44px rgba(0, 0, 0, 0.44),
       0 2px 10px rgba(0, 0, 0, 0.22);
   }
 }
 
-/* Material: Tinted gives deeper, more opaque smoked glass across the chat skin */
+/* Material: Tinted gives deeper, richer Tahoe smoked glass across the chat skin */
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] {
-  --lg-jai-surface: color-mix(in srgb, rgb(14, 16, 22) 74%, transparent);
-  --lg-jai-surface-strong: color-mix(in srgb, rgb(12, 13, 19) 84%, transparent);
-  --lg-jai-border: rgba(255, 255, 255, 0.24);
-  --lg-jai-border-strong: rgba(255, 255, 255, 0.36);
+  --lg-jai-surface: rgba(10, 13, 22, 0.78);
+  --lg-jai-surface-strong: rgba(10, 12, 20, 0.86);
+  --lg-chrome-surface: rgba(12, 15, 24, 0.8);
+  --lg-card-surface: rgba(12, 14, 22, 0.76);
+  --lg-card-surface-hover: rgba(20, 23, 34, 0.84);
+  --lg-jai-border: rgba(255, 255, 255, 0.2);
+  --lg-jai-border-strong: rgba(255, 255, 255, 0.32);
+}
+
+/* Glass intensity presets — adjust both blur radius and subtle frost opacity
+ * so Soft / Standard / Deep are clearly distinguishable on every backdrop. */
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-blur="soft"] {
+  --lg-jai-blur: 6px;
+  --lg-card-surface: rgba(16, 19, 28, 0.34);
+  --lg-chrome-surface: rgba(24, 28, 40, 0.42);
+  --lg-jai-surface: rgba(16, 19, 28, 0.38);
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-blur="deep"] {
+  --lg-jai-blur: 36px;
+  --lg-card-surface: rgba(16, 19, 28, 0.68);
+  --lg-chrome-surface: rgba(24, 28, 40, 0.72);
+  --lg-jai-surface: rgba(16, 19, 28, 0.7);
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"][data-lg-blur="soft"] {
+  --lg-card-surface: rgba(12, 14, 22, 0.62);
+  --lg-chrome-surface: rgba(12, 15, 24, 0.68);
+  --lg-jai-surface: rgba(10, 13, 22, 0.66);
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"][data-lg-blur="deep"] {
+  --lg-card-surface: rgba(12, 14, 22, 0.88);
+  --lg-chrome-surface: rgba(12, 15, 24, 0.9);
+  --lg-jai-surface: rgba(10, 13, 22, 0.9);
 }
 
 /* Lite mode fallback: lighter blur for lower GPU cost */
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-mode="lite"] {
   --lg-jai-blur: 10px;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-mode="lite"][data-lg-blur="soft"] {
+  --lg-jai-blur: 4px;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-mode="lite"][data-lg-blur="deep"] {
+  --lg-jai-blur: 22px;
 }
 
 /* Chat layout container: adaptive backdrop modes without fake linear gradients */
@@ -71,8 +201,19 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionPanel_"] {
   z-index: 35 !important;
 }
 
+/* Collapse the ~50px empty vertical reservation inside the closed header accordion
+ * while keeping overflow visible so the Artemis pill is never clipped. */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionContainer_"] {
+  min-height: 0 !important;
+  height: auto !important;
+  padding-block: 0 !important;
+  margin-block: 0 !important;
+  overflow: visible !important;
+}
+
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_chatInputContainer_"] {
   position: relative !important;
+  flex-shrink: 0 !important;
   z-index: 20 !important;
 }
 
@@ -81,28 +222,65 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_scroller_"] {
   z-index: 1 !important;
 }
 
-/* Art / BackgroundImage mode: blurred real bot avatar via pure CSS (zero canvas CORS taint) */
+/* Collapse JanitorAI's empty 160px trailing spacer div after the virtualized list
+ * (does not touch _scroller_ or LI._messageDisplayWrapper_ row heights). */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_scroller_"] > div:last-child:not(:first-child):empty {
+  height: 10px !important;
+  min-height: 0 !important;
+}
+
+/* Dynamic scroll-aware edge fade mask: softens scrolled-up messages above the composer
+ * while turning off at the very bottom so the last message card's 1px border stays crisp. */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_scroller_"][data-lg-fade-top="on"][data-lg-fade-bottom="on"] {
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18px, #000 calc(100% - 28px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18px, #000 calc(100% - 28px), transparent 100%);
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_scroller_"][data-lg-fade-top="on"][data-lg-fade-bottom="off"] {
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18px, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18px, #000 100%);
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_scroller_"][data-lg-fade-top="off"][data-lg-fade-bottom="on"] {
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 28px), transparent 100%);
+}
+
+/* Art / BackgroundImage mode: cool Tahoe deep navy scrim over softly blurred bot avatar */
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="art"] [class*="_chatLayoutContainer_"] {
-  background-color: rgba(12, 13, 19, 0.72) !important;
+  background-color: rgba(6, 10, 20, 0.48) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="art"] [class*="_chatLayoutContainer_"]::before {
   content: "";
   position: absolute;
-  inset: -48px;
+  inset: -24px;
   z-index: 0;
   pointer-events: none;
   background-image: var(--lg-jai-art-url, none);
   background-size: cover;
   background-position: center;
-  filter: blur(54px) saturate(1.6) brightness(0.62);
-  opacity: 0.78;
-  transform: scale(1.08);
+  filter: blur(var(--lg-jai-art-blur, 14px)) saturate(1.22) brightness(var(--lg-jai-art-brightness, 0.66));
+  opacity: 0.85;
+  transform: scale(1.04);
+}
+
+/* Tahoe live silk wallpaper mode: reveal SiteBackdropLayer canvas behind transparent html/body/chat wrappers */
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="tahoe"] {
+  background-color: #040812 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="tahoe"] body,
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="tahoe"] #root,
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="tahoe"] [class*="_chatLayoutWrapper_"],
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="tahoe"] [class*="_chatLayoutContainer_"] {
+  background: transparent !important;
+  background-color: transparent !important;
 }
 
 /* Hairline architectural grid (1px crisp lines fading toward edges) */
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="grid"] [class*="_chatLayoutContainer_"] {
-  background-color: rgba(14, 16, 22, 0.56) !important;
+  background-color: rgba(8, 12, 22, 0.56) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="grid"] [class*="_chatLayoutContainer_"]::before {
@@ -121,7 +299,7 @@ html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="grid"] [class*="_
 
 /* Subtle dot matrix fading toward edges */
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="dots"] [class*="_chatLayoutContainer_"] {
-  background-color: rgba(14, 16, 22, 0.56) !important;
+  background-color: rgba(8, 12, 22, 0.56) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="dots"] [class*="_chatLayoutContainer_"]::before {
@@ -154,23 +332,76 @@ html[data-lg-jai="on"][data-lg-route="chat"] aside {
     0 6px 24px rgba(0, 0, 0, 0.22);
 }
 
-/* Main chat header card: cohesive Liquid Glass panel with subtle bottom curve */
+/* Main chat header card: macOS Tahoe floating island pill toolbar (matches main page header) */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] {
-  background-color: color-mix(in srgb, #282828 52%, transparent) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  border-top: 0 !important;
-  border-radius: 0 0 22px 22px !important;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.55) !important;
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.55) !important;
+  position: relative !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  width: calc(100% - 28px) !important;
+  max-width: 1120px !important;
+  margin: 12px auto 6px !important;
+  padding: 6px 12px !important;
+  min-height: 52px !important;
+  max-height: none !important;
+  height: auto !important;
+  border-radius: 9999px !important;
+  background: var(--lg-chrome-surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.95) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.95) !important;
   box-shadow:
-    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
-    0 10px 30px rgba(0, 0, 0, 0.28) !important;
-  padding-bottom: 8px;
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 44px rgba(0, 0, 0, 0.42),
+    0 2px 10px rgba(0, 0, 0, 0.22) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  overflow: visible !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerGrid_"] {
+  width: 100% !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  padding-inline: 4px !important;
+  margin-inline: 0 !important;
+  align-items: center !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerGrid_"] > * {
+  width: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [class*="_headerContainer_"] {
-  background-color: color-mix(in srgb, rgb(12, 13, 19) 82%, transparent) !important;
-  border-color: rgba(255, 255, 255, 0.24) !important;
+  background: rgba(12, 15, 24, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Keep _accordionContainer_ anchored cleanly under the floating pill header */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class*="_accordionContainer_"] {
+  position: absolute !important;
+  top: calc(100% + 4px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  pointer-events: none;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class*="_accordionPanel_"] {
+  pointer-events: auto;
 }
 
 /* Header buttons (Back, using janitor, menu): unified Liquid Glass pills at rest */
@@ -187,7 +418,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button
     0 2px 8px rgba(0, 0, 0, 0.16);
   padding: 6px 12px !important;
   min-height: 34px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+  font-family: var(--lg-apple-font) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   letter-spacing: -0.01em !important;
@@ -204,56 +435,102 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button
     0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
-/* Header character badge ("Artemis") and divider line */
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDivider_"] {
-  padding-inline: 12px;
-  gap: 8px;
+/* Header character badge ("Artemis") centered cleanly inside the floating pill toolbar */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class*="_customDivider_"] {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+  z-index: 2 !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerLine_"] {
-  background: rgba(255, 255, 255, 0.12) !important;
-  height: 1px !important;
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class*="_customDividerLine_"] {
+  display: none !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"] {
   position: relative;
   z-index: 1;
+  pointer-events: auto !important;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 16px !important;
   border-radius: 9999px !important;
-  background-color: rgba(255, 255, 255, 0.055) !important;
-  border: 1px solid rgba(255, 255, 255, 0.32) !important;
-  backdrop-filter: blur(16px) saturate(1.85) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(1.85) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   box-shadow:
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0.5px rgba(255, 255, 255, 0.14),
-    inset 0 0 12px rgba(255, 255, 255, 0.06),
-    0 6px 18px rgba(0, 0, 0, 0.22) !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.01em !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 2px 10px rgba(0, 0, 0, 0.16) !important;
+  font-family: var(--lg-apple-display) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
   color: rgba(255, 255, 255, 0.96) !important;
   transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"]:hover {
-  background-color: rgba(255, 255, 255, 0.11) !important;
-  border-color: rgba(255, 255, 255, 0.42) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
   transform: translateY(-0.5px);
   box-shadow:
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.52),
-    inset 0 -1px 0.5px rgba(255, 255, 255, 0.18),
-    inset 0 0 16px rgba(255, 255, 255, 0.1),
-    0 8px 22px rgba(0, 0, 0, 0.28) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 4px 14px rgba(0, 0, 0, 0.24) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [class*="_customDividerText_"] {
-  background-color: rgba(18, 22, 32, 0.58) !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+@media (max-width: 640px) {
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] {
+    width: calc(100% - 16px) !important;
+    margin: 8px auto 4px !important;
+    padding: 6px 10px !important;
+    min-height: 50px !important;
+    border-radius: 9999px !important;
+    gap: 0 !important;
+  }
+
+  /* Keep the bot title pill centered inside the single-row mobile capsule */
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class*="_customDivider_"] {
+    position: absolute !important;
+    top: 50% !important;
+    left: 52px !important;
+    right: auto !important;
+    transform: translateY(-50%) !important;
+    width: calc(100% - 196px) !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    display: flex !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="chat"][data-lg-has-dock="top"] [class*="_headerContainer_"] [class*="_customDivider_"] {
+    left: 92px !important;
+    width: calc(100% - 236px) !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"] {
+    max-width: 100% !important;
+    padding: 5px 12px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
 }
 
 /* Strip any inner pill/background/border/underline inside _customDividerText_.
@@ -277,51 +554,63 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"] * {
   transform: none !important;
 }
 
-/* Header expandable accordion panel (deeper smoked glass so chat text doesn't bleed through) */
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionPanel_"] {
-  background-color: color-mix(in srgb, rgb(14, 16, 22) 84%, transparent) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  border-radius: 20px !important;
-  backdrop-filter: blur(22px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 16px 40px rgba(0, 0, 0, 0.36) !important;
+/* Header expandable accordion panel: float below the header so it never stretches
+ * _headerContainer_ into a giant half-screen curtain. Entry & exit animations are
+ * driven by Web Animations API in exit-animator.ts so both mount and in-place toggles animate. */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionPanel_"]:not([data-lg-exit-ghost]) {
+  position: absolute !important;
+  top: 8px !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(0) scale(1);
+  width: min(680px, calc(100vw - 32px)) !important;
+  max-height: min(72vh, 620px) !important;
+  overflow-y: auto !important;
+  z-index: 35 !important;
+  transform-origin: top center !important;
 }
 
-/* Composer OUTER wrapper: authentic dark Liquid Glass card (from glass-card.tsx)
- * with the kit's signature #3291FF focus accent (from glass-popover.tsx). */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionPanel_"] {
+  background-color: color-mix(in srgb, rgb(14, 18, 28) 84%, transparent) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 22px !important;
+  backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.65) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.65) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 20px 48px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* Composer OUTER wrapper: macOS Tahoe floating Liquid Glass pill dock */
 html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] {
   border-radius: 26px !important;
-  border: 1px solid rgba(255, 255, 255, 0.42) !important;
-  outline: 1px solid rgba(0, 0, 0, 0.22) !important;
-  outline-offset: 0 !important;
-  background-color: color-mix(in srgb, #282828 62%, transparent) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  outline: 0 !important;
+  background: var(--lg-chrome-surface) !important;
   background-clip: padding-box !important;
   overflow: clip !important;
   isolation: isolate;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.5) !important;
+  backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.9) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
     inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 16px 36px rgba(0, 0, 0, 0.28),
-    0 26px 56px rgba(0, 0, 0, 0.18) !important;
+    0 18px 42px rgba(0, 0, 0, 0.38),
+    0 2px 10px rgba(0, 0, 0, 0.2) !important;
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [data-chat-composer="true"] {
-  background-color: color-mix(in srgb, rgb(14, 16, 22) 84%, transparent) !important;
-  border-color: rgba(255, 255, 255, 0.36) !important;
+  background: rgba(12, 15, 24, 0.84) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"]:focus-within {
-  border-color: rgba(50, 145, 255, 0.82) !important;
+  border-color: rgba(10, 132, 255, 0.72) !important;
   box-shadow:
-    0 0 0 3px rgba(50, 145, 255, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(50, 145, 255, 0.18),
-    0 18px 44px rgba(0, 0, 0, 0.38) !important;
+    0 0 0 3px rgba(10, 132, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(10, 132, 255, 0.14),
+    0 20px 46px rgba(0, 0, 0, 0.42) !important;
 }
 
 /* Inner composer wrapper stays transparent only when it is NOT itself the [data-chat-composer] card. */
@@ -343,7 +632,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] textare
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  font-family: var(--lg-apple-font);
 }
 
 /* Glass treatment for controls inside the composer bar (persona "Alex", Thinking, Send) */
@@ -356,7 +645,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button 
   box-shadow:
     inset 0 1px 0 var(--lg-jai-highlight),
     0 2px 8px rgba(0, 0, 0, 0.16);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+  font-family: var(--lg-apple-font) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   letter-spacing: -0.01em !important;
@@ -369,6 +658,20 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button:
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+/* Active Send button: Apple Messages System Blue (#0A84FF) */
+html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button[class*="_sendButton_"]:not(:disabled) {
+  background-color: #0a84ff !important;
+  border-color: rgba(120, 186, 255, 0.65) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 4px 14px rgba(10, 132, 255, 0.42) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button[class*="_sendButton_"]:not(:disabled):hover {
+  background-color: #2e96ff !important;
 }
 
 @keyframes lg-jai-menu-pop {
@@ -393,21 +696,159 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button:
   }
 }
 
-/* Native floating menus, popovers, persona/slash command lists.
- * Excludes our own overlay and portaled liquid-glass popups so they are not repainted with a flat background. */
+/* Native floating menus, popovers, persona/slash command lists & Thinking level popover.
+ * Matched 1:1 to GlassSelect popup tokens (`glass-select.tsx` + `overlay.css`).
+ * Excludes our own overlay and portaled liquid-glass popups so they are not repainted. */
 html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
 html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
 html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
-  border-radius: 22px !important;
-  border: 1px solid var(--lg-jai-border) !important;
-  background-color: var(--lg-jai-surface-strong) !important;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.75);
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.75);
+  border-radius: 24px !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background-color: rgba(14, 18, 28, 0.78) !important;
+  backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
   box-shadow:
-    inset 0 1px 0 var(--lg-jai-highlight),
-    var(--lg-jai-shadow) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 20px 52px rgba(0, 0, 0, 0.48) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-family: var(--lg-apple-font) !important;
   transform-origin: bottom left !important;
   animation: lg-jai-menu-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* Match GlassSelect's p-1.5 inner inset strictly on list/menu containers (never squish dialog padding) */
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+  padding: 6px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+  background-color: rgba(10, 13, 22, 0.9) !important;
+}
+
+/* Menu / listbox options & composer persona/command menu items (`.captured-menu-label`)
+ * matched 1:1 to GlassSelect items (`rounded-2xl h-10 px-3.5`, soft white/14 hover). */
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menuitem"]:not([data-lg-overlay-root] *):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [role="option"]:not([data-lg-overlay-root] *):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask button:has(.captured-menu-label),
+html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask > div > button {
+  border-radius: 16px !important;
+  border: 0 !important;
+  outline: none !important;
+  min-height: 38px;
+  padding-inline: 14px !important;
+  font-family: var(--lg-apple-font) !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menuitem"]:not([data-lg-overlay-root] *):not([data-glass-popup] *):hover,
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menuitem"]:not([data-lg-overlay-root] *):not([data-glass-popup] *):focus-visible,
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menuitem"]:not([data-lg-overlay-root] *):not([data-glass-popup] *)[data-highlighted],
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menuitem"]:not([data-lg-overlay-root] *):not([data-glass-popup] *)[data-active],
+html[data-lg-jai="on"][data-lg-route="chat"] [role="option"]:not([data-lg-overlay-root] *):not([data-glass-popup] *):hover,
+html[data-lg-jai="on"][data-lg-route="chat"] [role="option"]:not([data-lg-overlay-root] *):not([data-glass-popup] *)[data-highlighted],
+html[data-lg-jai="on"][data-lg-route="chat"] [role="option"]:not([data-lg-overlay-root] *):not([data-glass-popup] *)[data-focus],
+html[data-lg-jai="on"][data-lg-route="chat"] [role="option"]:not([data-lg-overlay-root] *):not([data-glass-popup] *)[aria-selected="true"],
+html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask button:has(.captured-menu-label):hover,
+html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask button:has(.captured-menu-label):focus,
+html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask button:has(.captured-menu-label):focus-visible,
+html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask button:has(.captured-menu-label)[data-highlighted],
+html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask > div > button:hover,
+html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask > div > button:focus,
+html[data-lg-jai="on"][data-lg-route="chat"] .vertical-scroll-fade-mask > div > button:focus-visible {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Composer persona/command menu outer container (always mounted, toggles visibility via Popper).
+ * Style ONLY the outer popper card, never the inner scroll wrapper around `.vertical-scroll-fade-mask`,
+ * so there is no double border and "+ Create Persona" footer stays inside the glass card. */
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] > div:has(.vertical-scroll-fade-mask):not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper > div:has(.vertical-scroll-fade-mask):not([data-lg-overlay-root] *):not([data-glass-popup]) {
+  border-radius: 24px !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background-color: rgba(14, 18, 28, 0.78) !important;
+  backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 20px 52px rgba(0, 0, 0, 0.48) !important;
+  padding: 6px !important;
+  transform-origin: bottom left !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [data-popper-placement] > div:has(.vertical-scroll-fade-mask):not([data-lg-overlay-root] *):not([data-glass-popup]),
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] .chakra-popover__popper > div:has(.vertical-scroll-fade-mask):not([data-lg-overlay-root] *):not([data-glass-popup]) {
+  background-color: rgba(10, 13, 22, 0.9) !important;
+}
+
+/* Thinking level popover (`_popover_cmayf_1`) — matched 1:1 to GlassSelect.
+ * Disable CSS `lg-jai-menu-pop` here so WAAPI in exit-animator.ts is the single source of truth
+ * for both entry & exit (prevents double-animation ghosting). */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_popover_cmayf_"] {
+  border-radius: 24px !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background-color: rgba(14, 18, 28, 0.78) !important;
+  backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 20px 52px rgba(0, 0, 0, 0.48) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  transform-origin: bottom center !important;
+  animation: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [class*="_popover_cmayf_"] {
+  background-color: rgba(10, 13, 22, 0.9) !important;
+}
+
+/* Glass polish for the Thinking level slider thumb/track inside `_popover_cmayf_` & popovers */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_popover_cmayf_"] [role="slider"],
+html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="dialog"] [role="slider"],
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="dialog"] [role="slider"],
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper [role="dialog"] [role="slider"] {
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 10px rgba(0, 0, 0, 0.36) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_popover_cmayf_"] [role="slider"]:focus-visible,
+html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="dialog"] [role="slider"]:focus-visible,
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="dialog"] [role="slider"]:focus-visible,
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper [role="dialog"] [role="slider"]:focus-visible {
+  outline: none !important;
+  box-shadow:
+    0 0 0 3px rgba(50, 145, 255, 0.38),
+    0 2px 10px rgba(0, 0, 0, 0.36) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_popover_cmayf_"] input[type="range"]::-moz-range-track,
+html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="dialog"] input[type="range"]::-moz-range-track,
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="dialog"] input[type="range"]::-moz-range-track,
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper [role="dialog"] input[type="range"]::-moz-range-track {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_popover_cmayf_"] input[type="range"]::-moz-range-thumb,
+html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="dialog"] input[type="range"]::-moz-range-thumb,
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="dialog"] input[type="range"]::-moz-range-thumb,
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper [role="dialog"] input[type="range"]::-moz-range-thumb {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background-color: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 10px rgba(0, 0, 0, 0.36);
 }
 
 /* Chakra / Popper floating containers stay mounted in DOM and toggle `visibility: hidden` <-> `visible`.
@@ -467,113 +908,245 @@ html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"][data-state="closed
   pointer-events: none !important;
 }
 
-/* Custom JanitorAI floating menus (header hamburger menu & message "..." menu) — true Clear Liquid Glass */
+@keyframes lg-jai-menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Custom JanitorAI floating menus (header hamburger menu & message "..." menu) — matched 1:1 to GlassSelect */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuList_"] {
-  border-radius: 22px !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
-  background-color: rgba(26, 28, 36, 0.34) !important;
-  backdrop-filter: blur(22px) saturate(1.9) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.9) !important;
+  border-radius: 24px !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background-color: rgba(14, 18, 28, 0.78) !important;
+  backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
   box-shadow:
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.38),
-    inset 0 -1px 0.5px rgba(255, 255, 255, 0.12),
-    inset 0 0 18px rgba(255, 255, 255, 0.04),
-    0 18px 44px rgba(0, 0, 0, 0.38) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 20px 52px rgba(0, 0, 0, 0.48) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
   padding: 6px !important;
   transform-origin: top right;
   transition:
-    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 200ms linear !important;
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 220ms linear !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [class*="_menuList_"] {
-  background-color: rgba(14, 16, 22, 0.72) !important;
-  border-color: rgba(255, 255, 255, 0.26) !important;
+  background-color: rgba(10, 13, 22, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuList_"]:not([class*="_open_"]) {
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuList_"]:not([class*="_open_"]):not([data-lg-exit-ghost]) {
   opacity: 0 !important;
-  transform: translateY(-6px) scale(0.95) !important;
+  transform: translateY(-14px) scale(0.92) !important;
+  pointer-events: none !important;
+  transition:
+    opacity 180ms ease-in,
+    transform 210ms cubic-bezier(0.4, 0, 1, 1),
+    visibility 210ms linear !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuList_"][class*="_open_"] {
-  opacity: 1 !important;
-  transform: translateY(0) scale(1) !important;
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuList_"][class*="_open_"]:not([data-lg-exit-ghost]) {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto !important;
+  animation: lg-jai-menu-drop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuItem_"] {
-  border-radius: 12px !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
-  font-size: 13.5px !important;
+  border-radius: 16px !important;
+  min-height: 40px;
+  padding-inline: 14px !important;
+  font-family: var(--lg-apple-font) !important;
+  font-size: 14.5px !important;
   font-weight: 500 !important;
-  transition: background-color 140ms ease, color 140ms ease !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  border: 0 !important;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuItem_"]:hover {
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuItem_"]:hover,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuItem_"]:focus-visible {
   background-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
-/* Floating Settings / Memory / Customize panel (_panel_rum1c_ / _docs_rum1c_) — true Clear Liquid Glass */
+/* Floating Settings / Memory / Customize / Glass panel (_panel_rum1c_) — macOS Tahoe full redesign */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] {
-  border-radius: 26px !important;
-  border: 1px solid rgba(255, 255, 255, 0.32) !important;
-  background-color: rgba(24, 26, 34, 0.4) !important;
-  backdrop-filter: blur(26px) saturate(1.9) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(1.9) !important;
+  border-radius: 24px !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background: rgba(14, 18, 28, 0.78) !important;
+  backdrop-filter: blur(calc(var(--lg-jai-blur) + 8px)) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 8px)) saturate(1.9) !important;
   box-shadow:
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.4),
-    inset 0 -1px 0.5px rgba(255, 255, 255, 0.12),
-    inset 0 0 24px rgba(255, 255, 255, 0.04),
-    0 22px 56px rgba(0, 0, 0, 0.44) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 64px rgba(0, 0, 0, 0.54),
+    0 4px 16px rgba(0, 0, 0, 0.28) !important;
   overflow: hidden !important;
-  animation: lg-jai-menu-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top right;
+  min-width: 384px;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  /* Entry/exit driven solely by WAAPI in exit-animator.ts (no double animation jitter) */
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [class*="_panel_rum1c_"],
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [class*="_panel_"][class*="_docs_"] {
-  background-color: rgba(12, 13, 19, 0.78) !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
+  background: rgba(10, 13, 22, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
 }
 
-/* Soften opaque inner cards/sections inside Settings / Memory / Customize so they read as glass layers */
+/* Panel toolbar header: non-overlapping Close/Collapse circle buttons + compact tab pill.
+ * Scoped away from `_header_13y95_` (janitor+ promo card) so promo header stays borderless. */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_header_rum1c_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] > [class*="_header_"]:not([class*="_header_13y95_"]) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 10px 12px !important;
+  min-height: 52px !important;
+  height: auto !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_headerLeft_rum1c_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_headerLeft_"] {
+  position: static !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_iconButton_rum1c_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_iconButton_"] {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_iconButton_rum1c_"]:hover,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_iconButton_"]:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_headerCenter_rum1c_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_headerCenter_"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Soften inner sections inside Settings / Memory / Customize — One-Layer Rule matching main page.
+ * Intentionally NO backdrop-filter on inner cards so dropdowns never get trapped.
+ * Excludes `_card_13y95_` (janitor+ promo banner) which gets its own clean standalone card styling below. */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_section_"],
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_card_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_card_"]:not([class*="_card_13y95_"]),
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_group_"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_docsSetupGroup_"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_docsZone_"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] .custom-select__control,
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_section_"],
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_card_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_card_"]:not([class*="_card_13y95_"]),
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_group_"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_docsSetupGroup_"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_docsZone_"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] .custom-select__control {
-  background-color: rgba(255, 255, 255, 0.055) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  border-radius: 16px !important;
-  backdrop-filter: blur(12px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(1.5) !important;
+  background-color: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+}
+
+/* Primary Save pill button in panel footer */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_footer_"] button[class*="_save"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_footer_"] button[class*="_primary"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_footer_"] button:not(:disabled) {
+  border-radius: 9999px !important;
+  border: 1px solid rgba(120, 186, 255, 0.45) !important;
+  background-color: #0a84ff !important;
+  color: #ffffff !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 4px 14px rgba(10, 132, 255, 0.34) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_footer_"] button:disabled {
+  border-radius: 9999px !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: rgba(255, 255, 255, 0.48) !important;
+  box-shadow: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_footer_"] button:disabled [class*="_saveDot_"] {
+  display: none !important;
+}
+
+/* Keep any active section/card with an open select dropdown strictly above sibling sections */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_section_"]:focus-within,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_card_"]:focus-within,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_section_"]:focus-within,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_card_"]:focus-within {
+  position: relative;
+  z-index: 20;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] .custom-select__menu,
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] .custom-select__menu {
-  background-color: rgba(20, 22, 30, 0.72) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  z-index: 50 !important;
+  background-color: rgba(12, 16, 26, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
   border-radius: 14px !important;
-  backdrop-filter: blur(20px) saturate(1.8) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(1.8) !important;
+  overflow: hidden !important;
+  backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.8) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 14px 34px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* Avoid double overlapping border/background inside react-select's inner menu-list */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] .custom-select__menu-list,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] .custom-select__menu-list {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
 }
 
 /* Soften Save footer / sticky bar inside Settings */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_footer_"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_footer_"] {
-  background-color: rgba(18, 20, 28, 0.36) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background-color: rgba(255, 255, 255, 0.025) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+  padding: 10px 14px !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] textarea,
@@ -595,30 +1168,189 @@ html[data-lg-jai="on"][data-lg-route="chat"] .chakra-tooltip {
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
   background-color: color-mix(in srgb, rgb(16, 18, 24) 84%, transparent) !important;
   color: rgba(255, 255, 255, 0.94) !important;
-  backdrop-filter: blur(16px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(1.6) !important;
+  backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.6) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     0 8px 24px rgba(0, 0, 0, 0.34) !important;
   padding: 6px 12px !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+  font-family: var(--lg-apple-font) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
 }
 
-/* Frosted Liquid Glass cards for chat messages.
- * Visual-only properties: NEVER override padding/margin on a virtualized list item,
- * or the chat virtualizer will miscompute row heights and clip/scroll messages. */
+/* Liquid Glass Card styling for chat messages (matched to glass-card.tsx DARK optics).
+ * The visual card is painted on ::before with `inset: 7px 0` so there is a clean 14px
+ * visual gap between adjacent cards WITHOUT overriding padding/margin/overflow/clip-path
+ * on the virtualized <li> item (which would break JanitorAI's row height measurements). */
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_messageDisplayWrapper_"] {
-  border-radius: 22px !important;
-  border: 1px solid var(--lg-jai-border) !important;
-  background-color: var(--lg-jai-surface) !important;
-  background-clip: padding-box !important;
-  backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.65);
-  -webkit-backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.65);
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_messageDisplayWrapper_"]::before {
+  content: "";
+  position: absolute;
+  inset: 6px 2px 2px 2px;
+  z-index: -1;
+  pointer-events: none;
+  box-sizing: border-box;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  outline: 0;
+  overflow: hidden;
+  background-color: var(--lg-card-surface);
+  backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.75);
+  -webkit-backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.75);
+  /* No outer drop shadow: _botChoicesContainer_ clips overflow and turns outer shadows
+   * into hard rectangular bands between message cards. */
   box-shadow:
-    inset 0 1px 0 var(--lg-jai-highlight),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.05) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"][data-lg-material="tinted"] [class*="_messageDisplayWrapper_"]::before {
+  background-color: rgba(10, 13, 22, 0.78);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Message bubble inner spacing: pull corner controls, footer stars/"..."/"⏩",
+ * and swipe arrows comfortably inside the 22px glass frame on every viewport width
+ * without modifying LI._messageDisplayWrapper_ box metrics (keeps virtualizer exact). */
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_messageControls_"] {
+  top: 12px !important;
+  right: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_messageControls_"] button {
+  min-width: 28px !important;
+  min-height: 28px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_messageAvatarContainer_"] {
+  margin-top: 6px !important;
+  margin-left: 8px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_messageContent_"] {
+  padding-right: 16px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_messageFooter_"] {
+  bottom: -24px !important;
+  left: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 24px !important;
+  line-height: 1 !important;
+  max-width: calc(100% - 56px) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_botMessageControlWrapper_"][class*="_right_"] {
+  bottom: 12px !important;
+  right: 14px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_botMessageControlWrapper_"][class*="_left_"] {
+  bottom: 12px !important;
+  left: 14px !important;
+}
+
+/* Message avatar & action buttons: macOS Tahoe polish matching catalog cards */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageAvatarImage_"] {
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_nameText_"] {
+  font-family: var(--lg-apple-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_controlPanelButton_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_footerActionButton_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_botChoiceButton_"] {
+  border-radius: 9999px !important;
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_controlPanelButton_"]:hover,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_footerActionButton_"]:hover,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_botChoiceButton_"]:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+/* Liquid Glass styling for Customize Background image dropzone & slider value pills */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] .image-input-dropzone,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] .image-input-dropzone,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_dropzone_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_dropzone_"] {
+  border-radius: 18px !important;
+  border: 1.5px dashed rgba(255, 255, 255, 0.28) !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 24px rgba(255, 255, 255, 0.03) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] .image-input-dropzone p,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] .image-input-dropzone span,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] .image-input-dropzone p,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] .image-input-dropzone span {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] .image-input-dropzone:hover,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] .image-input-dropzone:hover,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_dropzone_"]:hover,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_dropzone_"]:hover {
+  border-color: rgba(50, 145, 255, 0.72) !important;
+  background-color: rgba(50, 145, 255, 0.08) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 0 0 3px rgba(50, 145, 255, 0.14) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] .image-input-dropzone svg,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] .image-input-dropzone svg {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_panelSliderValue_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_panelSliderValue_"] {
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+/* Ensure RangeSlider WebGL2 glass lens is never clipped by slider row wrappers */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_panelSlider_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_panelSlider_"] {
+  overflow: visible !important;
+}
+
+/* Character card <details> smooth disclosure visual polish */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionPanel_"] details > summary {
+  cursor: pointer;
 }
 
 /* Subtle scrollbar styling for chat */
@@ -647,6 +1379,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] ::-webkit-scrollbar-track {
   html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
   html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement],
   html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper,
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionPanel_"],
   html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuList_"],
   html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuItem_"],
   html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"],
@@ -666,4 +1399,518 @@ html[data-lg-jai="on"][data-lg-route="chat"] ::-webkit-scrollbar-track {
 
 [data-lg-overlay-root] [data-lg-interactive] {
   pointer-events: auto;
+}
+
+/* Chat width presets: widen both _messagesMain_ (which clamps the virtualized list)
+ * and the composer dock together so cards and input always align. */
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-chat-width="compact"] [class*="_messagesMain_"],
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-chat-width="compact"] [class*="_messageDisplayWrapper_"],
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-chat-width="compact"] [data-chat-composer="true"] {
+  max-width: 620px !important;
+  margin-inline: auto !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-chat-width="wide"] [class*="_messagesMain_"],
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-chat-width="wide"] [class*="_messageDisplayWrapper_"],
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-chat-width="wide"] [data-chat-composer="true"] {
+  width: 100% !important;
+  max-width: 960px !important;
+  margin-inline: auto !important;
+}
+
+/* Rebuild janitor+ promo banner inside Settings completely from scratch (One-Layer Rule, no nested boxes) */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_card_13y95_"] {
+  position: relative !important;
+  overflow: hidden !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 20px !important;
+  padding: 0 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 26px rgba(0, 0, 0, 0.24) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_card_13y95_"] [class*="_nebula_"] {
+  opacity: 0.18 !important;
+  filter: blur(2px) saturate(0.75) !important;
+  mask-image: linear-gradient(to left, #000 0%, transparent 78%) !important;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 78%) !important;
+  pointer-events: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_card_13y95_"] [class*="_girl_"] {
+  display: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_card_13y95_"] [class*="_body_13y95_"] {
+  position: relative !important;
+  z-index: 2 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 16px !important;
+  gap: 10px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_card_13y95_"] [class*="_header_13y95_"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_card_13y95_"] [class*="_priceChip_13y95_"] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 9999px !important;
+  padding: 3px 10px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_card_13y95_"] [class*="_tagline_13y95_"] {
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-size: 12.5px !important;
+  line-height: 1.42 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_cta_13y95_"] {
+  background: #0a84ff !important;
+  border: 1px solid rgba(120, 186, 255, 0.45) !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 6px 18px rgba(10, 132, 255, 0.34) !important;
+  transition: background-color 160ms ease, transform 140ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_cta_13y95_"]:hover {
+  background: #2e96ff !important;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 8px 22px rgba(10, 132, 255, 0.44) !important;
+}
+
+/* Keep GlassTabs highlight crisp & evenly inset inside our Glass settings section */
+html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] [data-glass-host] {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+  padding: 3px !important;
+  gap: 2px !important;
+  height: 34px !important;
+  border-radius: 9999px !important;
+  align-items: center !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] [data-glass-highlight] {
+  background-color: #0a84ff !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 2px 10px rgba(10, 132, 255, 0.38) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] [data-glass-host] button {
+  color: rgba(255, 255, 255, 0.72);
+  height: 26px !important;
+  border-radius: 9999px !important;
+  line-height: 1 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] [data-glass-host] button[aria-checked="true"],
+html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] [data-glass-host] button[data-checked] {
+  color: #ffffff !important;
+}
+
+/* Tahoe System Blue (#0A84FF) accents for native switches, sliders, and tabs in Lite mode */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] button[class*="_genToggleOn_"] {
+  background-color: #0a84ff !important;
+  border-color: rgba(120, 186, 255, 0.55) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] input[type="range"][class*="_panelSliderInput_"] {
+  accent-color: #0a84ff;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_docsSectionSwitch_"] {
+  position: relative !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 9999px !important;
+  padding: 2px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_docsSectionSwitch_"] > button {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  border-radius: 9999px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_docsSectionSwitch_"] > .lg-sliding-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: #0a84ff;
+  border: 1px solid rgba(120, 186, 255, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 2px 10px rgba(10, 132, 255, 0.38);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease;
+}
+
+/* Sliding #0A84FF pill inside the chat Liquid Glass settings tab */
+html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] [role="radiogroup"] {
+  position: relative;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] [role="radiogroup"] > .lg-sliding-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: #0a84ff;
+  border: 1px solid rgba(120, 186, 255, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 2px 10px rgba(10, 132, 255, 0.35);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] [role="radiogroup"] > button[role="radio"] {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] [role="radiogroup"][data-lg-slider-ready="true"] > button[role="radio"][aria-checked="true"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Hide native panel body children & Save footer while the Liquid Glass tab is active */
+html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-hidden="true"] {
+  display: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-active="true"] [class*="_footer_rum1c_"] {
+  display: none !important;
+}
+
+/* Clean macOS-style range slider used in Liquid Glass settings */
+.lg-chat-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+}
+
+.lg-chat-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 132, 255, 0.55);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.lg-chat-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 132, 255, 0.55);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+/* ============================================================
+ * Public Chats (/chats/public/*) — macOS Tahoe Liquid Glass
+ * ============================================================ */
+
+/* Prevent center divider title pill from overlapping VIEW CHARACTER in header */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"]:has([class*="_publicCreatorBtn_"]) [class*="_customDivider_"] {
+  display: none !important;
+}
+
+/* Header VIEW CHARACTER button — replace purple with Apple System Blue glass pill */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] :is(
+  a[class*="_publicCreatorBtn_"],
+  button[class*="_publicToolBtn_"],
+  button[class*="_reportBtn_"],
+  button[class*="_publicCommentsBtn_"]
+) {
+  height: 34px !important;
+  min-height: 34px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 9999px !important;
+  padding-block: 0 !important;
+  box-sizing: border-box !important;
+  font-family: var(--lg-apple-font) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] :is(
+  button[class*="_publicToolBtn_"],
+  button[class*="_publicCommentsBtn_"]
+) {
+  width: 34px !important;
+  min-width: 34px !important;
+  padding-inline: 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button[class*="_reportBtn_"] {
+  padding-inline: 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_publicCreatorBtn_"] {
+  background: rgba(10, 132, 255, 0.18) !important;
+  border: 1px solid rgba(10, 132, 255, 0.44) !important;
+  border-radius: 9999px !important;
+  color: #70b5ff !important;
+  font-family: var(--lg-apple-font) !important;
+  font-weight: 600 !important;
+  padding-inline: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease !important;
+}
+
+@media (max-width: 640px) {
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] a[class*="_publicCreatorBtn_"] {
+    width: 34px !important;
+    min-width: 34px !important;
+    padding-inline: 0 !important;
+  }
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_publicCreatorBtn_"]:hover {
+  background: rgba(10, 132, 255, 0.28) !important;
+  border-color: rgba(120, 186, 255, 0.65) !important;
+  color: #ffffff !important;
+}
+
+/* Header COMMENTS button — neutral crisp white instead of purple */
+html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_publicCommentsBtn_"] {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-family: var(--lg-apple-font) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_publicCommentsBtn_"]:hover {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Public chat bottom floating peek bar (_peekWrapper_) — replace flat grey with Tahoe Glass */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_peekWrapper_"] {
+  left: max(8px, env(safe-area-inset-left)) !important;
+  right: max(8px, env(safe-area-inset-right)) !important;
+  bottom: max(8px, env(safe-area-inset-bottom)) !important;
+  width: auto !important;
+  border-radius: 24px !important;
+  background: var(--lg-chrome-surface) !important;
+  backdrop-filter: blur(26px) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 44px rgba(0, 0, 0, 0.46) !important;
+  overflow: hidden !important;
+  font-family: var(--lg-apple-font) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [class*="_peekWrapper_"] {
+  background: rgba(10, 13, 22, 0.88) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_peekWrapper_"] [class*="_peekHandle_"] {
+  background: rgba(255, 255, 255, 0.28) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_peekWrapper_"] [class*="_peekAvatar_"] {
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_peekWrapper_"] [class*="_peekTitle_"] {
+  font-family: var(--lg-apple-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_peekWrapper_"] [class*="_peekCreator_"] {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_peekWrapper_"] :is([class*="_peekPersonaTag_"], [class*="_peekStat_"]) {
+  color: rgba(255, 255, 255, 0.58) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_peekWrapper_"] button[class*="_peekDismissBtn_"] {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* Give scroller bottom clearance above the floating peek card */
+html[data-lg-jai="on"][data-lg-route="chat"]:has([class*="_peekWrapper_"]) [class*="_scroller_"] {
+  padding-bottom: calc(132px + env(safe-area-inset-bottom)) !important;
+}
+
+/* Emoji reaction chips — unified Liquid Glass capsules */
+html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_reactionChip_"] {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  font-family: var(--lg-apple-font) !important;
+  font-variant-numeric: tabular-nums !important;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_reactionChip_"]:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_reactionChip_"][aria-pressed="true"],
+html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_reactionChip_"][class*="active" i] {
+  background: rgba(10, 132, 255, 0.28) !important;
+  border-color: rgba(10, 132, 255, 0.7) !important;
+  color: #ffffff !important;
+}
+
+/* Expanded public chat info & comments sheet (_dockedPanel_1kaif_) — remove purple accents & polish controls */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] :is([class*="_infoCharName_"], [class*="_infoMetaUser_"]) {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-family: var(--lg-apple-font) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] [class*="_infoAvatar_"] {
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] [class*="_infoMeta_"] button {
+  border-radius: 9999px !important;
+  background: rgba(10, 132, 255, 0.22) !important;
+  border: 1px solid rgba(10, 132, 255, 0.48) !important;
+  color: #70b5ff !important;
+  font-weight: 600 !important;
+  padding: 2px 11px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] button[type="submit"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] [class*="post" i][class*="btn" i] {
+  border-radius: 9999px !important;
+  background: #0a84ff !important;
+  border: 1px solid rgba(120, 186, 255, 0.5) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 4px 14px rgba(10, 132, 255, 0.34) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] a[href*="/characters/"] {
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] textarea {
+  border-radius: 18px !important;
+}
+
+/* Fix remaining Jura font leak on public chat "summoned" counter */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_counter_3g6pk_"] {
+  font-family: var(--lg-apple-font) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Published chat summary card (_card_lixs0_) — frosted Tahoe glass */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_card_lixs0_"] {
+  background: var(--lg-card-surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 22px !important;
+  backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.75) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 44px rgba(0, 0, 0, 0.42) !important;
+  font-family: var(--lg-apple-font) !important;
+}
+
+/* Bottom action pills: favorite · N and summon the janitor */
+html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_heartBtn_"],
+html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_trigger_3g6pk_"] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 9999px !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.75) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 10px 26px rgba(0, 0, 0, 0.34) !important;
+  font-family: var(--lg-apple-font) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_heartBtn_"]:hover,
+html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_trigger_3g6pk_"]:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-1px);
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_heartBtn_"] *,
+html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_trigger_3g6pk_"] * {
+  font-family: var(--lg-apple-font) !important;
+  font-variant-numeric: tabular-nums !important;
 }

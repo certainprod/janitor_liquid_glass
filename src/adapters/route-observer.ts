@@ -1,14 +1,103 @@
-export type JanitorRoute = 'chat' | 'catalog' | 'profile' | 'other';
+export type JanitorRoute =
+  | 'chat'
+  | 'character'
+  | 'catalog'
+  | 'my_chats'
+  | 'my_characters'
+  | 'my_personas'
+  | 'create_character'
+  | 'scripts'
+  | 'profile'
+  | 'settings'
+  | 'media'
+  | 'plus'
+  | 'notifications'
+  | 'analytics'
+  | 'auth'
+  | 'other';
+
+export function isSiteSkinRoute(route: JanitorRoute): boolean {
+  return route !== 'other';
+}
+
+const LOCALE_PREFIX_RE = /^\/[a-z]{2}(?:-[a-z]{2,4})?(?=\/|$)/;
+
+function stripLocalePrefix(pathname: string): string {
+  const stripped = pathname.replace(LOCALE_PREFIX_RE, '');
+  return stripped || '/';
+}
 
 export function classifyRoute(pathname: string): JanitorRoute {
-  const normalized = pathname.toLowerCase();
+  const normalized = stripLocalePrefix(pathname.toLowerCase());
   if (normalized.startsWith('/chats/') || normalized === '/chats') {
     return 'chat';
+  }
+  if (normalized.startsWith('/my_chats')) {
+    return 'my_chats';
+  }
+  if (normalized.startsWith('/my_characters')) {
+    return 'my_characters';
+  }
+  if (normalized.startsWith('/my_personas')) {
+    return 'my_personas';
+  }
+  if (
+    normalized.startsWith('/create_character') ||
+    normalized.startsWith('/characters/new') ||
+    normalized.startsWith('/characters/create')
+  ) {
+    return 'create_character';
+  }
+  if (normalized.startsWith('/scripts')) {
+    return 'scripts';
+  }
+  if (
+    normalized.startsWith('/profile-settings') ||
+    normalized.startsWith('/billing')
+  ) {
+    return 'settings';
+  }
+  if (normalized.startsWith('/media-library')) {
+    return 'media';
+  }
+  if (normalized.startsWith('/plus')) {
+    return 'plus';
+  }
+  if (normalized.startsWith('/notifications')) {
+    return 'notifications';
+  }
+  if (normalized.startsWith('/analytics')) {
+    return 'analytics';
+  }
+  if (
+    normalized === '/login' ||
+    normalized.startsWith('/login/') ||
+    normalized === '/register' ||
+    normalized.startsWith('/register/') ||
+    normalized === '/signup' ||
+    normalized.startsWith('/signup/') ||
+    normalized.startsWith('/forgot-password') ||
+    normalized.startsWith('/reset-password')
+  ) {
+    return 'auth';
   }
   if (normalized.startsWith('/profiles/') || normalized === '/profiles') {
     return 'profile';
   }
-  if (normalized === '/' || normalized.startsWith('/characters') || normalized.startsWith('/search')) {
+  if (
+    normalized.startsWith('/characters/') &&
+    normalized.length > '/characters/'.length
+  ) {
+    return 'character';
+  }
+  if (
+    normalized === '/' ||
+    normalized === '/characters' ||
+    normalized.startsWith('/search') ||
+    normalized.startsWith('/discover') ||
+    normalized.startsWith('/for-you') ||
+    normalized.startsWith('/foru')
+  ) {
     return 'catalog';
   }
   return 'other';
