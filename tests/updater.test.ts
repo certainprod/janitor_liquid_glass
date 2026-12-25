@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   checkForUpdate,
   compareVersions,
+  deriveGithubApiUrl,
   extractUserscriptVersion,
 } from '@/storage/updater';
 
@@ -65,5 +66,91 @@ describe('updater', () => {
   it('returns unconfigured when update URL is empty', async () => {
     const res = await checkForUpdate('', '0.1.0', 'chrome');
     expect(res.status).toBe('unconfigured');
+  });
+
+  it('derives GitHub API latest release URL from download URL', () => {
+    expect(
+      deriveGithubApiUrl(
+        'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/version.json',
+      ),
+    ).toBe('https://api.github.com/repos/certainprod/janitor_liquid_glass/releases/latest');
+    expect(deriveGithubApiUrl('https://example.com/version.json')).toBeNull();
+  });
+
+  it('prefers CORS-safe GitHub API for userscript target and parses release assets', async () => {
+    const calls: string[] = [];
+    const fakeFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      calls.push(url);
+      return new Response(
+        JSON.stringify({
+          tag_name: 'v0.1.2',
+          body: 'Fix Safari CORS update check',
+          assets: [
+            {
+              name: 'janitorai-liquid-glass.user.js',
+              browser_download_url:
+                'https://github.com/certainprod/janitor_liquid_glass/releases/download/v0.1.2/janitorai-liquid-glass.user.js',
+            },
+          ],
+        }),
+        { headers: { 'content-type': 'application/json' } },
+      );
+    }) as unknown as typeof fetch;
+
+    const res = await checkForUpdate(
+      'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/version.json',
+      '0.1.0',
+      'userscript',
+      fakeFetch,
+    );
+
+    expect(calls[0]).toBe(
+      'https://api.github.com/repos/certainprod/janitor_liquid_glass/releases/latest',
+    );
+    expect(res).toEqual({
+      status: 'update_available',
+      currentVersion: '0.1.0',
+      latestVersion: '0.1.2',
+      downloadUrl:
+        'https://github.com/certainprod/janitor_liquid_glass/releases/download/v0.1.2/janitorai-liquid-glass.user.js',
+      notes: 'Fix Safari CORS update check',
+    });
+  });
+
+  it('falls back to GitHub API when version.json fetch throws CORS Load failed', async () => {
+    const fakeFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/releases/latest/download/version.json')) {
+        throw new TypeError('Load failed');
+      }
+      return new Response(
+        JSON.stringify({
+          tag_name: 'v0.1.1',
+          assets: [
+            {
+              name: 'janitorai-liquid-glass-chrome.zip',
+              browser_download_url: 'https://example.com/chrome.zip',
+            },
+          ],
+        }),
+        { headers: { 'content-type': 'application/json' } },
+      );
+    }) as unknown as typeof fetch;
+
+    const res = await checkForUpdate(
+      'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/version.json',
+      '0.1.0',
+      'chrome',
+      fakeFetch,
+    );
+
+    expect(res).toEqual({
+      status: 'update_available',
+      currentVersion: '0.1.0',
+      latestVersion: '0.1.1',
+      downloadUrl: 'https://example.com/chrome.zip',
+      notes: undefined,
+    });
   });
 });

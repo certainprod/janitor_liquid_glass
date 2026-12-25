@@ -97,6 +97,79 @@ function pickDownloadUrl(
   return manifest.url || fallbackUrl;
 }
 
+export function deriveGithubApiUrl(updateUrl: string): string | null {
+  const match = updateUrl.match(
+    /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\/latest\/download\//i,
+  );
+  if (!match) return null;
+  return `https://api.github.com/repos/${match[1]}/${match[2]}/releases/latest`;
+}
+
+function pickGithubAssetUrl(
+  assets: unknown,
+  fallbackUrl: string,
+  target: PlatformTarget,
+): string {
+  if (!Array.isArray(assets)) return fallbackUrl;
+  const matcher = (name: string): boolean => {
+    const lower = name.toLowerCase();
+    if (target === 'userscript') return lower.endsWith('.user.js');
+    if (target === 'firefox') return lower.includes('firefox') && (lower.endsWith('.zip') || lower.endsWith('.xpi'));
+    return lower.includes('chrome') && lower.endsWith('.zip');
+  };
+  for (const item of assets) {
+    if (!item || typeof item !== 'object') continue;
+    const rec = item as { name?: unknown; browser_download_url?: unknown };
+    if (
+      typeof rec.name === 'string' &&
+      matcher(rec.name) &&
+      typeof rec.browser_download_url === 'string' &&
+      rec.browser_download_url.trim()
+    ) {
+      return rec.browser_download_url.trim();
+    }
+  }
+  return fallbackUrl;
+}
+
+function parseUpdatePayload(
+  text: string,
+  contentType: string,
+  fallbackUrl: string,
+  target: PlatformTarget,
+): { version: string; downloadUrl: string; notes?: string } | null {
+  if (contentType.includes('json') || text.trimStart().startsWith('{')) {
+    const data = JSON.parse(text) as UpdateManifest & {
+      tag_name?: unknown;
+      assets?: unknown;
+      html_url?: unknown;
+      body?: unknown;
+    };
+    if (typeof data.version === 'string' && data.version.trim()) {
+      return {
+        version: data.version.trim(),
+        downloadUrl: pickDownloadUrl(data, fallbackUrl, target),
+        notes: typeof data.notes === 'string' ? data.notes : undefined,
+      };
+    }
+    if (typeof data.tag_name === 'string' && data.tag_name.trim()) {
+      const htmlFallback =
+        typeof data.html_url === 'string' && data.html_url.trim()
+          ? data.html_url.trim()
+          : fallbackUrl;
+      return {
+        version: data.tag_name.trim().replace(/^v/i, ''),
+        downloadUrl: pickGithubAssetUrl(data.assets, htmlFallback, target),
+        notes: typeof data.body === 'string' ? data.body : undefined,
+      };
+    }
+    return null;
+  }
+
+  const version = extractUserscriptVersion(text);
+  return version ? { version, downloadUrl: fallbackUrl } : null;
+}
+
 export async function checkForUpdate(
   updateUrl: string = getDefaultUpdateUrl(),
   currentVersion: string = getCurrentVersion(),
@@ -112,64 +185,63 @@ export async function checkForUpdate(
     };
   }
 
-  try {
-    const res = await fetchImpl(trimmed, { cache: 'no-store' });
-    if (!res.ok) {
-      return {
-        status: 'error',
-        currentVersion,
-        message: `HTTP ${res.status}`,
-      };
-    }
+  const githubApiUrl = deriveGithubApiUrl(trimmed);
+  const candidates = githubApiUrl
+    ? target === 'userscript'
+      ? [githubApiUrl, trimmed]
+      : [trimmed, githubApiUrl]
+    : [trimmed];
 
-    const contentType = res.headers.get('content-type') || '';
-    const text = await res.text();
+  let lastError = 'Network error';
 
-    let latestVersion: string | null = null;
-    let downloadUrl = trimmed;
-    let notes: string | undefined;
-
-    if (contentType.includes('json') || text.trimStart().startsWith('{')) {
-      const data = JSON.parse(text) as UpdateManifest;
-      if (typeof data.version === 'string' && data.version.trim()) {
-        latestVersion = data.version.trim();
-        downloadUrl = pickDownloadUrl(data, trimmed, target);
-        notes = typeof data.notes === 'string' ? data.notes : undefined;
+  for (const candidate of candidates) {
+    try {
+      const isGithubApi = candidate.startsWith('https://api.github.com/');
+      const res = await fetchImpl(
+        candidate,
+        isGithubApi
+          ? { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } }
+          : { cache: 'no-store' },
+      );
+      if (!res.ok) {
+        lastError = `HTTP ${res.status}`;
+        continue;
       }
-    } else {
-      latestVersion = extractUserscriptVersion(text);
-    }
 
-    if (!latestVersion) {
+      const contentType = res.headers.get('content-type') || '';
+      const text = await res.text();
+      const parsed = parseUpdatePayload(text, contentType, trimmed, target);
+
+      if (!parsed) {
+        lastError = 'Invalid update manifest';
+        continue;
+      }
+
+      if (compareVersions(parsed.version, currentVersion) > 0) {
+        return {
+          status: 'update_available',
+          currentVersion,
+          latestVersion: parsed.version,
+          downloadUrl: parsed.downloadUrl,
+          notes: parsed.notes,
+        };
+      }
+
       return {
-        status: 'error',
+        status: 'up_to_date',
         currentVersion,
-        message: 'Invalid update manifest',
+        latestVersion: parsed.version,
       };
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : 'Network error';
     }
-
-    if (compareVersions(latestVersion, currentVersion) > 0) {
-      return {
-        status: 'update_available',
-        currentVersion,
-        latestVersion,
-        downloadUrl,
-        notes,
-      };
-    }
-
-    return {
-      status: 'up_to_date',
-      currentVersion,
-      latestVersion,
-    };
-  } catch (err) {
-    return {
-      status: 'error',
-      currentVersion,
-      message: err instanceof Error ? err.message : 'Network error',
-    };
   }
+
+  return {
+    status: 'error',
+    currentVersion,
+    message: lastError,
+  };
 }
 
 export async function triggerManualUpdate(downloadUrl?: string): Promise<boolean> {

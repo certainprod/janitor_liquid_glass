@@ -10,8 +10,11 @@ const BUILD_VERSION = process.env.LG_BUILD_VERSION || pkg.version;
 const DEFAULT_UPDATE_URL =
   'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/version.json';
 const UPDATE_URL = process.env.LG_UPDATE_URL || DEFAULT_UPDATE_URL;
-const USERSCRIPT_META_URLS = UPDATE_URL
-  ? `// @updateURL    ${UPDATE_URL}\n// @downloadURL  ${UPDATE_URL}\n`
+const USERSCRIPT_DOWNLOAD_URL =
+  process.env.LG_USERSCRIPT_DOWNLOAD_URL ||
+  UPDATE_URL.replace(/\/version\.json$/i, '/janitorai-liquid-glass.user.js');
+const USERSCRIPT_META_URLS = USERSCRIPT_DOWNLOAD_URL
+  ? `// @updateURL    ${USERSCRIPT_DOWNLOAD_URL}\n// @downloadURL  ${USERSCRIPT_DOWNLOAD_URL}\n`
   : '';
 
 const USERSCRIPT_BANNER = `// ==UserScript==
