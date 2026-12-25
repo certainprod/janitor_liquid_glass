@@ -19,8 +19,6 @@ import {
 } from '@/storage/updater';
 import { SlidersIcon } from './Icons';
 
-declare const __LG_BUILD_VERSION__: string | undefined;
-
 interface SettingsPopoverProps {
   settings: ExtensionSettings;
   route: JanitorRoute;
@@ -359,7 +357,7 @@ export function SettingsPopover({ settings, route, onUpdate }: SettingsPopoverPr
   const isTop = settings.dockPosition === 'top';
   const isTinted = settings.material === 'tinted';
   const hasWebglControls = route === 'chat' || route === 'character';
-  const buildVer = typeof __LG_BUILD_VERSION__ !== 'undefined' ? __LG_BUILD_VERSION__ : '0.1.0';
+  const buildVer = getCurrentVersion();
 
   return (
     <div ref={rootRef} className="relative">
@@ -581,6 +579,7 @@ export function SettingsPopover({ settings, route, onUpdate }: SettingsPopoverPr
                     <div className="lg-ui-control">
                       <PopoverSegmented<RenderMode>
                         aria-label="Render mode"
+                        compact
                         value={settings.renderMode}
                         onValueChange={(value) => onUpdate({ renderMode: value })}
                         options={[

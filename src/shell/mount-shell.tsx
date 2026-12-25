@@ -330,7 +330,10 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
     );
   };
 
+  let disposed = false;
+
   const applySettings = (next: ExtensionSettings) => {
+    if (disposed) return;
     currentSettings = next;
     sync();
   };
@@ -342,6 +345,7 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
   }
 
   const stopRoute = observeRouteChanges((route, pathname) => {
+    if (disposed) return;
     currentRoute = route;
     currentPath = pathname;
     sync();
@@ -352,7 +356,7 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
   loadSettings().then(
     (initial) => {
       // A storage change may have arrived first; it is newer than this initial read.
-      if (currentSettings === null) applySettings(initial);
+      if (!disposed && currentSettings === null) applySettings(initial);
     },
     (error: unknown) => {
       console.warn(`${LOG_PREFIX} Failed to load settings:`, error);
@@ -360,6 +364,7 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
   );
 
   return () => {
+    disposed = true;
     stopRoute();
     stopSettings();
     clearDomFlags();

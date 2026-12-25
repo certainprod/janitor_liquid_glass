@@ -7,14 +7,14 @@
 
 ## Commands
 - `npm run typecheck` — `tsc --noEmit`
-- `npm test` — `vitest run` (10 files / 53 tests)
-- `npm run build:chrome` — builds `.output/chrome-mv3/manifest.json` (1.66 MB)
-- `npm run build:firefox` — builds `.output/firefox-mv2/manifest.json` (1.66 MB, `gecko.id: liquid-glass@janitorai.local`, `gecko_android >= 128.0`)
-- `npm run build:userscript` — builds single-file `.output/userscript/janitorai-liquid-glass.user.js` (1.22 MB, Safari iOS Userscripts/Stay)
+- `npm test` — `vitest run` (10 files / 59 tests)
+- `npm run build:chrome` — builds `.output/chrome-mv3/manifest.json` (1.65 MB)
+- `npm run build:firefox` — builds `.output/firefox-mv2/manifest.json` (1.65 MB, `gecko.id: liquid-glass@janitorai.local`, `gecko_android >= 128.0`)
+- `npm run build:userscript` — builds single-file `.output/userscript/janitorai-liquid-glass.user.js` (1.21 MB, Safari iOS Userscripts/Stay)
 - `npm run build:all` — builds Firefox, Chrome, and Userscript targets
 
 ## Architecture
-- `src/storage/settings.ts` & `src/storage/updater.ts` — versioned (`schemaVersion: 1`) settings (`enabled`, `renderMode`, `material`, `chatBubbleGlass`, `dockPosition`, `chatBackdrop`, `chatWidth`, `glassBlur`, `artBlur`, `artBrightness`, `siteBackdrop`) + GitHub Releases update checker.
+- `src/storage/settings.ts` & `src/storage/updater.ts` — versioned (`schemaVersion: 1`) settings + GitHub Releases updater (`GM.xmlHttpRequest` / `GM_xmlhttpRequest` to bypass `janitorai.com` CSP `connect-src`, plain `fetch` fallback without `cache-control` on `api.github.com`).
 - `src/entrypoints/popup/` & `public/icon/{16,32,48,96,128}.png` — Full macOS Tahoe Liquid Glass settings popup (all settings, gliding segmented capsules, smooth rAF sliders, Updates check, Reset defaults) + Tahoe droplet icons (`scripts/generate-icons.mjs`). WebExtension builds no longer inject settings into JanitorAI's DOM; `ChatFloatingDock` / `SettingsDrawer` is gated strictly on `showFloatingDock === true` (Safari iOS Userscript only).
 - `src/adapters/` — `card-spotlight.ts` (cached DOMRect, GPU `::after` layer, `0.11ms` avg pointermove), `segmented-slider.ts` (scoped/debounced horizontal + vertical gliding capsules), `exit-animator.ts` (no style-attr thrash), `scroll-fade.ts`, `panel-transitions.ts`, `details-animator.ts`, `tag-colors.ts`, `route-observer.ts` (incl. `analytics`), `mobile-env.ts`, `cloudflare-guard.ts`, `firefox-webgl-bridge.ts`, `dom-bridge.ts`.
 - `src/styles/` — `overlay.css`, `chat-skin.css` (2-line bot title, edit mode, assistant menu, zero hover bar, clean open-drawer header), `character-skin.css` (pinned comments, 0-token accordions, 4 confirmation dialogs, stats tooltips), `site-skin.css` (event palettes preserved on `:not([class*="_wrapperDefault_"])`, unclipped ribbon capsules, search/filter/subscriptions overhaul, tag chevron clearance), `mobile-skin.css`.
@@ -26,3 +26,4 @@
 ## Gotchas
 - **Chat virtualizer:** Never override `padding`/`margin`/`overflow`/`clip-path` on `LI._messageDisplayWrapper_` or `_scroller_`.
 - **Event cards (`_wrapperHalloween_`, etc.):** Keep gradient/star stripping scoped to `.pp-cc-wrapper[class*="_wrapperDefault_"]`, while keeping `.pp-cc-ribbon` / `.pp-cc-ribbon-wrap` glass capsule styling on all `.pp-cc-wrapper` cards so stats badges never clip.
+- **Userscript CSP & Stay:** `janitorai.com` CSP `connect-src` blocks `api.github.com`/`github.com` under `@grant none`; keep `@grant GM_xmlhttpRequest`/`GM.xmlHttpRequest` + `@connect` headers in `vite.userscript.config.ts`. `scripts/serve-userscript.mjs` serves `BASE_VERSION.<seq>` from `package.json` and replaces existing `@updateURL`/`@downloadURL`.

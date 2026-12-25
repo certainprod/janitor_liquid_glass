@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BUILD_VERSION = process.env.LG_BUILD_VERSION || '0.1.3';
+const BUILD_VERSION = process.env.LG_BUILD_VERSION || '0.1.4';
 const DEFAULT_UPDATE_URL =
   'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/version.json';
 const UPDATE_URL = process.env.LG_UPDATE_URL || DEFAULT_UPDATE_URL;

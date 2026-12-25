@@ -40,7 +40,7 @@ export function getCurrentVersion(): string {
   if (typeof __LG_BUILD_VERSION__ !== 'undefined' && __LG_BUILD_VERSION__) {
     return __LG_BUILD_VERSION__;
   }
-  return '0.1.3';
+  return '0.1.4';
 }
 
 export function getDefaultUpdateUrl(): string {
@@ -170,11 +170,112 @@ function parseUpdatePayload(
   return version ? { version, downloadUrl: fallbackUrl } : null;
 }
 
+interface GmXhrResponse {
+  status: number;
+  responseText?: string;
+  responseHeaders?: string;
+}
+
+interface GmXhrDetails {
+  method: 'GET';
+  url: string;
+  responseType?: 'text';
+  timeout?: number;
+  onload?: (res: GmXhrResponse) => void;
+  onerror?: (err: unknown) => void;
+  ontimeout?: () => void;
+}
+
+type GmXhrFn = (details: GmXhrDetails) => unknown;
+
+function getGmXmlHttpRequest(): GmXhrFn | null {
+  const g = globalThis as {
+    GM?: { xmlHttpRequest?: GmXhrFn };
+    GM_xmlhttpRequest?: GmXhrFn;
+  };
+  if (typeof g.GM?.xmlHttpRequest === 'function') {
+    return g.GM.xmlHttpRequest.bind(g.GM);
+  }
+  if (typeof g.GM_xmlhttpRequest === 'function') {
+    return g.GM_xmlhttpRequest;
+  }
+  return null;
+}
+
+function readHeaderValue(rawHeaders: string | undefined, name: string): string {
+  if (!rawHeaders) return '';
+  const target = name.toLowerCase();
+  for (const line of rawHeaders.split(/\r?\n/)) {
+    const idx = line.indexOf(':');
+    if (idx === -1) continue;
+    if (line.slice(0, idx).trim().toLowerCase() === target) {
+      return line.slice(idx + 1).trim();
+    }
+  }
+  return '';
+}
+
+interface HttpTextResponse {
+  ok: boolean;
+  status: number;
+  contentType: string;
+  text: string;
+}
+
+function gmGetText(gmXhr: GmXhrFn, url: string): Promise<HttpTextResponse> {
+  return new Promise((resolve, reject) => {
+    try {
+      gmXhr({
+        method: 'GET',
+        url,
+        responseType: 'text',
+        timeout: 15000,
+        onload: (res) => {
+          const status = Number(res.status) || 0;
+          resolve({
+            ok: status >= 200 && status < 300,
+            status,
+            contentType: readHeaderValue(res.responseHeaders, 'content-type'),
+            text: typeof res.responseText === 'string' ? res.responseText : '',
+          });
+        },
+        onerror: (err) => {
+          if (err instanceof Error) {
+            reject(err);
+          } else {
+            const msg =
+              err && typeof err === 'object' && 'error' in err && typeof (err as { error?: unknown }).error === 'string'
+                ? (err as { error: string }).error
+                : 'Network error';
+            reject(new Error(msg));
+          }
+        },
+        ontimeout: () => reject(new Error('Request timed out')),
+      });
+    } catch (err) {
+      reject(err instanceof Error ? err : new Error('Network error'));
+    }
+  });
+}
+
+async function fetchGetText(fetchImpl: typeof fetch, url: string): Promise<HttpTextResponse> {
+  const isGithubApi = url.startsWith('https://api.github.com/');
+  // Avoid `cache: 'no-store'` and custom `Accept` on api.github.com so CORS
+  // preflight does not fail (`cache-control` is not in Access-Control-Allow-Headers).
+  const res = isGithubApi ? await fetchImpl(url) : await fetchImpl(url, { cache: 'no-store' });
+  return {
+    ok: res.ok,
+    status: res.status,
+    contentType: res.headers.get('content-type') || '',
+    text: await res.text(),
+  };
+}
+
 export async function checkForUpdate(
   updateUrl: string = getDefaultUpdateUrl(),
   currentVersion: string = getCurrentVersion(),
   target: PlatformTarget = detectPlatformTarget(),
-  fetchImpl: typeof fetch = fetch,
+  fetchImpl?: typeof fetch,
 ): Promise<UpdateCheckResult> {
   const trimmed = updateUrl.trim();
   if (!trimmed) {
@@ -192,25 +293,22 @@ export async function checkForUpdate(
       : [trimmed, githubApiUrl]
     : [trimmed];
 
+  const gmXhr = fetchImpl ? null : getGmXmlHttpRequest();
+  const activeFetch = fetchImpl ?? fetch;
+
   let lastError = 'Network error';
 
   for (const candidate of candidates) {
     try {
-      const isGithubApi = candidate.startsWith('https://api.github.com/');
-      const res = await fetchImpl(
-        candidate,
-        isGithubApi
-          ? { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } }
-          : { cache: 'no-store' },
-      );
+      const res = gmXhr
+        ? await gmGetText(gmXhr, candidate)
+        : await fetchGetText(activeFetch, candidate);
       if (!res.ok) {
         lastError = `HTTP ${res.status}`;
         continue;
       }
 
-      const contentType = res.headers.get('content-type') || '';
-      const text = await res.text();
-      const parsed = parseUpdatePayload(text, contentType, trimmed, target);
+      const parsed = parseUpdatePayload(res.text, res.contentType, trimmed, target);
 
       if (!parsed) {
         lastError = 'Invalid update manifest';

@@ -24,7 +24,12 @@ const USERSCRIPT_BANNER = `// ==UserScript==
 // @description  macOS Tahoe / iOS Liquid Glass UI skin for JanitorAI (Safari iOS via Userscripts/Stay & Android).
 // @match        https://janitorai.com/*
 ${USERSCRIPT_META_URLS}// @run-at       document-idle
-// @grant        none
+// @grant        GM_xmlhttpRequest
+// @grant        GM.xmlHttpRequest
+// @connect      api.github.com
+// @connect      github.com
+// @connect      objects.githubusercontent.com
+// @connect      release-assets.githubusercontent.com
 // ==/UserScript==
 `;
 

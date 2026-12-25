@@ -153,4 +153,107 @@ describe('updater', () => {
       notes: undefined,
     });
   });
+
+  it('omits cache-control and custom headers when fetching GitHub API', async () => {
+    const fakeFetch = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      expect(init).toBeUndefined();
+      return new Response(
+        JSON.stringify({
+          tag_name: 'v0.1.4',
+          assets: [
+            {
+              name: 'janitorai-liquid-glass.user.js',
+              browser_download_url: 'https://example.com/lg.user.js',
+            },
+          ],
+        }),
+        { headers: { 'content-type': 'application/json' } },
+      );
+    }) as unknown as typeof fetch;
+
+    const res = await checkForUpdate(
+      'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/version.json',
+      '0.1.3',
+      'userscript',
+      fakeFetch,
+    );
+
+    expect(fakeFetch).toHaveBeenCalledTimes(1);
+    expect(res.status).toBe('update_available');
+  });
+
+  it('uses GM.xmlHttpRequest when available to bypass page CSP', async () => {
+    const g = globalThis as { GM?: { xmlHttpRequest?: unknown }; GM_xmlhttpRequest?: unknown };
+    const origGm = g.GM;
+    const origGmXhr = g.GM_xmlhttpRequest;
+    const gmXhr = vi.fn((details: { url: string; onload?: (r: unknown) => void }) => {
+      details.onload?.({
+        status: 200,
+        responseHeaders: 'content-type: application/json; charset=utf-8\r\n',
+        responseText: JSON.stringify({
+          tag_name: 'v0.1.4',
+          assets: [
+            {
+              name: 'janitorai-liquid-glass.user.js',
+              browser_download_url: 'https://example.com/lg.user.js',
+            },
+          ],
+        }),
+      });
+    });
+    g.GM = { xmlHttpRequest: gmXhr };
+    g.GM_xmlhttpRequest = undefined;
+
+    try {
+      const res = await checkForUpdate(
+        'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/version.json',
+        '0.1.3',
+        'userscript',
+      );
+      expect(gmXhr).toHaveBeenCalledWith(
+        expect.objectContaining({
+          method: 'GET',
+          url: 'https://api.github.com/repos/certainprod/janitor_liquid_glass/releases/latest',
+        }),
+      );
+      expect(res).toEqual({
+        status: 'update_available',
+        currentVersion: '0.1.3',
+        latestVersion: '0.1.4',
+        downloadUrl: 'https://example.com/lg.user.js',
+        notes: undefined,
+      });
+    } finally {
+      g.GM = origGm;
+      g.GM_xmlhttpRequest = origGmXhr;
+    }
+  });
+
+  it('falls back to legacy GM_xmlhttpRequest when GM namespace is absent', async () => {
+    const g = globalThis as { GM?: { xmlHttpRequest?: unknown }; GM_xmlhttpRequest?: unknown };
+    const origGm = g.GM;
+    const origGmXhr = g.GM_xmlhttpRequest;
+    const gmXhr = vi.fn((details: { onload?: (r: unknown) => void }) => {
+      details.onload?.({
+        status: 200,
+        responseHeaders: 'Content-Type: application/json',
+        responseText: JSON.stringify({ version: '0.1.4' }),
+      });
+    });
+    g.GM = undefined;
+    g.GM_xmlhttpRequest = gmXhr;
+
+    try {
+      const res = await checkForUpdate('https://example.com/version.json', '0.1.4', 'userscript');
+      expect(gmXhr).toHaveBeenCalledTimes(1);
+      expect(res).toEqual({
+        status: 'up_to_date',
+        currentVersion: '0.1.4',
+        latestVersion: '0.1.4',
+      });
+    } finally {
+      g.GM = origGm;
+      g.GM_xmlhttpRequest = origGmXhr;
+    }
+  });
 });

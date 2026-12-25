@@ -29,7 +29,7 @@ const scriptUrl = `${serverBaseUrl}/janitorai-liquid-glass.user.js`;
 const debugScriptUrl = `${serverBaseUrl}/ios-debug.user.js`;
 
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-const BASE_VERSION = String(PKG.version || '0.1.3').replace(/^v/i, '');
+const BASE_VERSION = String(PKG.version || '0.1.4').replace(/^v/i, '');
 let buildSeq = Math.floor(Date.now() / 1000) % 100000;
 let currentVersion = `${BASE_VERSION}.${buildSeq}`;
 let isBuilding = false;
@@ -71,7 +71,7 @@ function buildOnce() {
 function getBundleVersion() {
   try {
     const mtimeSeq = Math.floor(fs.statSync(BUNDLE_PATH).mtimeMs / 1000) % 100000;
-    return `0.1.0.${Math.max(buildSeq, mtimeSeq)}`;
+    return `${BASE_VERSION}.${Math.max(buildSeq, mtimeSeq)}`;
   } catch {
     return currentVersion;
   }
@@ -79,15 +79,17 @@ function getBundleVersion() {
 
 function injectUpdateHeaders(code, targetUrl = scriptUrl) {
   const version = getBundleVersion();
-  const withVersion = code.replace(
-    /^(\/\/\s*@version\s+).*$/m,
-    `$1${version}`,
-  );
+  const stripped = code
+    .replace(/^(\/\/\s*@version\s+).*$/m, `$1${version}`)
+    .replace(/^\/\/\s*@(?:updateURL|downloadURL)\s+.*\r?\n/gm, '');
+  const escapedIp = ip.replace(/\./g, '\\.');
+  const hasConnect = new RegExp(`^//\\s*@connect\\s+${escapedIp}\\s*$`, 'm').test(stripped);
   const lines = [
     `// @updateURL    ${targetUrl}`,
     `// @downloadURL  ${targetUrl}`,
+    ...(hasConnect ? [] : [`// @connect      ${ip}`]),
   ].join('\n');
-  return withVersion.replace('// ==/UserScript==', `${lines}\n// ==/UserScript==`);
+  return stripped.replace('// ==/UserScript==', `${lines}\n// ==/UserScript==`);
 }
 
 function readJsonBody(req, limitBytes = 256 * 1024) {
