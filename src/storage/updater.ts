@@ -40,7 +40,7 @@ export function getCurrentVersion(): string {
   if (typeof __LG_BUILD_VERSION__ !== 'undefined' && __LG_BUILD_VERSION__) {
     return __LG_BUILD_VERSION__;
   }
-  return '0.1.0';
+  return '0.1.3';
 }
 
 export function getDefaultUpdateUrl(): string {

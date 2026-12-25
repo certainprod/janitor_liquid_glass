@@ -28,8 +28,10 @@ const serverBaseUrl = `http://${ip}:${PORT}`;
 const scriptUrl = `${serverBaseUrl}/janitorai-liquid-glass.user.js`;
 const debugScriptUrl = `${serverBaseUrl}/ios-debug.user.js`;
 
+const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+const BASE_VERSION = String(PKG.version || '0.1.3').replace(/^v/i, '');
 let buildSeq = Math.floor(Date.now() / 1000) % 100000;
-let currentVersion = `0.1.0.${buildSeq}`;
+let currentVersion = `${BASE_VERSION}.${buildSeq}`;
 let isBuilding = false;
 let pendingRebuild = false;
 
@@ -40,7 +42,7 @@ function buildOnce() {
   }
   isBuilding = true;
   const nextSeq = buildSeq + 1;
-  const nextVersion = `0.1.0.${nextSeq}`;
+  const nextVersion = `${BASE_VERSION}.${nextSeq}`;
   try {
     console.log(`[userscript] building v${nextVersion}...`);
     execSync('npm run build:userscript', {
