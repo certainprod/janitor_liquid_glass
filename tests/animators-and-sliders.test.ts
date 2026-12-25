@@ -1,8 +1,11 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { installCardSpotlight } from '@/adapters/card-spotlight';
 import { installDetailsAnimator } from '@/adapters/details-animator';
 import { installPopupExitAnimator } from '@/adapters/exit-animator';
+import { installScrollFadeObserver } from '@/adapters/scroll-fade';
 import { installSegmentedSliders } from '@/adapters/segmented-slider';
+import { installTagColorBridge } from '@/adapters/tag-colors';
 
 afterEach(() => {
   document.body.innerHTML = '';
@@ -151,5 +154,236 @@ describe('installPopupExitAnimator', () => {
     stop();
 
     expect(cancelSpy).toHaveBeenCalled();
+  });
+});
+
+describe('installCardSpotlight', () => {
+  it('caches getBoundingClientRect across pointermoves, invalidates on scroll, and clears on pointerout', () => {
+    const rafCallbacks: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafCallbacks.push(cb);
+      return rafCallbacks.length;
+    });
+    vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
+      matches: query === '(hover: hover)',
+      media: query,
+      onchange: null,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      dispatchEvent: () => false,
+    }));
+
+    const card = document.createElement('div');
+    card.className = 'pp-cc-wrapper';
+    const child = document.createElement('span');
+    card.appendChild(child);
+    document.body.appendChild(card);
+
+    const rectSpy = vi.fn(() => ({
+      left: 100,
+      top: 50,
+      width: 240,
+      height: 320,
+      right: 340,
+      bottom: 370,
+      x: 100,
+      y: 50,
+      toJSON: () => ({}),
+    }));
+    card.getBoundingClientRect = rectSpy;
+
+    const stop = installCardSpotlight();
+
+    // First pointermove -> reads rect once
+    child.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 150, clientY: 90 }));
+    rafCallbacks.shift()?.(16);
+    expect(rectSpy).toHaveBeenCalledTimes(1);
+    expect(card.getAttribute('data-lg-hover')).toBe('true');
+    expect(card.style.getPropertyValue('--lg-mx')).toBe('50px');
+    expect(card.style.getPropertyValue('--lg-my')).toBe('40px');
+
+    // Second pointermove on same card -> uses cached rect (no extra layout read)
+    child.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 180, clientY: 110 }));
+    rafCallbacks.shift()?.(32);
+    expect(rectSpy).toHaveBeenCalledTimes(1);
+    expect(card.style.getPropertyValue('--lg-mx')).toBe('80px');
+    expect(card.style.getPropertyValue('--lg-my')).toBe('60px');
+
+    // Scroll invalidates cached rect -> next pointermove re-reads rect once
+    window.dispatchEvent(new Event('scroll'));
+    child.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 190, clientY: 120 }));
+    rafCallbacks.shift()?.(48);
+    expect(rectSpy).toHaveBeenCalledTimes(2);
+
+    // Leaving card clears data-lg-hover immediately
+    card.dispatchEvent(new MouseEvent('pointerout', { bubbles: true, relatedTarget: document.body }));
+    expect(card.hasAttribute('data-lg-hover')).toBe(false);
+
+    stop();
+  });
+
+  it('respects prefers-reduced-motion: reduce', () => {
+    vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
+      matches: query === '(hover: hover)' || query === '(prefers-reduced-motion: reduce)',
+      media: query,
+      onchange: null,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      dispatchEvent: () => false,
+    }));
+
+    const card = document.createElement('div');
+    card.className = 'pp-cc-wrapper';
+    document.body.appendChild(card);
+
+    const stop = installCardSpotlight();
+    card.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 120, clientY: 80 }));
+    expect(card.hasAttribute('data-lg-hover')).toBe(false);
+    stop();
+  });
+});
+
+describe('installSegmentedSliders vertical & perf filtering', () => {
+  it('supports vertical gliding capsule on workspace sidebar _navList_smz2k_ and skips outer _navWrapper_smz2k_', () => {
+    const wrapper = document.createElement('aside');
+    wrapper.className = '_navWrapper_smz2k_88';
+    const list = document.createElement('nav');
+    list.className = '_navList_smz2k_110';
+    const item1 = document.createElement('button');
+    item1.className = '_navLink_smz2k_123';
+    item1.textContent = 'Profile';
+    const item2 = document.createElement('button');
+    item2.className = '_navLink_smz2k_123 _navLinkActive_smz2k_162';
+    item2.textContent = 'Scripts';
+    list.append(item1, item2);
+    wrapper.appendChild(list);
+    document.body.appendChild(wrapper);
+
+    list.getBoundingClientRect = () =>
+      ({ left: 10, top: 100, width: 200, height: 120, right: 210, bottom: 220, x: 10, y: 100, toJSON: () => ({}) });
+    item2.getBoundingClientRect = () =>
+      ({ left: 14, top: 148, width: 192, height: 40, right: 206, bottom: 188, x: 14, y: 148, toJSON: () => ({}) });
+
+    const stop = installSegmentedSliders();
+
+    expect(list.getAttribute('data-lg-slider-host')).toBe('true');
+    expect(list.getAttribute('data-lg-slider-orientation')).toBe('vertical');
+    expect(wrapper.hasAttribute('data-lg-slider-host')).toBe(false);
+
+    const thumb = list.querySelector<HTMLSpanElement>(':scope > .lg-sliding-thumb');
+    expect(thumb).not.toBeNull();
+    expect(thumb!.style.transform).toBe('translate3d(4.0px, 48.0px, 0)');
+    expect(thumb!.style.height).toBe('40px');
+
+    stop();
+  });
+
+  it('glides radio filter via checked property fallback and ignores unrelated class mutations', async () => {
+    const rafCallbacks: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafCallbacks.push(cb);
+      return rafCallbacks.length;
+    });
+
+    const filter = document.createElement('div');
+    filter.className = 'jn-radio-filter';
+    const opt1 = document.createElement('label');
+    opt1.className = 'jn-radio-filter__option';
+    const radio1 = document.createElement('input');
+    radio1.type = 'radio';
+    radio1.checked = true;
+    const name1 = document.createElement('span');
+    name1.className = 'jn-radio-filter__name';
+    name1.textContent = 'All';
+    opt1.append(radio1, name1);
+    filter.appendChild(opt1);
+
+    const unrelatedCard = document.createElement('div');
+    unrelatedCard.className = 'pp-cc-wrapper';
+    document.body.append(filter, unrelatedCard);
+
+    const rectSpy = vi.fn(() => ({
+      left: 0,
+      top: 0,
+      width: 180,
+      height: 36,
+      right: 180,
+      bottom: 36,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    }));
+    filter.getBoundingClientRect = rectSpy;
+    name1.getBoundingClientRect = () =>
+      ({ left: 4, top: 4, width: 70, height: 28, right: 74, bottom: 32, x: 4, y: 4, toJSON: () => ({}) });
+
+    const stop = installSegmentedSliders();
+    expect(rectSpy).toHaveBeenCalledTimes(1);
+
+    // Mutating class on an unrelated card should NOT schedule a slider resync
+    unrelatedCard.classList.add('hovered');
+    await Promise.resolve();
+    expect(rafCallbacks).toHaveLength(0);
+    expect(rectSpy).toHaveBeenCalledTimes(1);
+
+    stop();
+  });
+});
+
+describe('installPopupExitAnimator perf guard', () => {
+  it('does not querySelectorAll on card subtree when style mutates during pointermove', async () => {
+    const card = document.createElement('div');
+    card.className = 'pp-cc-wrapper';
+    document.body.appendChild(card);
+
+    const qsaSpy = vi.spyOn(card, 'querySelectorAll');
+    const stop = installPopupExitAnimator();
+
+    card.style.setProperty('--lg-mx', '42px');
+    await Promise.resolve();
+
+    expect(qsaSpy).not.toHaveBeenCalled();
+    stop();
+  });
+});
+
+describe('installTagColorBridge & installScrollFadeObserver', () => {
+  it('extracts hex color on newly added tags without rescanning unrelated subtrees', async () => {
+    const rafCallbacks: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafCallbacks.push(cb);
+      return rafCallbacks.length;
+    });
+
+    const stop = installTagColorBridge();
+    const tag = document.createElement('span');
+    tag.className = 'pp-cc-tags-custom _smC71585_1sxu6_79';
+    document.body.appendChild(tag);
+
+    await Promise.resolve();
+    rafCallbacks.shift()?.(16);
+
+    expect(tag.style.getPropertyValue('--tag-accent')).toBe('#C71585');
+    stop();
+  });
+
+  it('does not run document.querySelector on unrelated mutations while scroller is connected', async () => {
+    const scroller = document.createElement('div');
+    scroller.className = '_scroller_test';
+    const other = document.createElement('div');
+    document.body.append(scroller, other);
+
+    const stop = installScrollFadeObserver();
+    const qsSpy = vi.spyOn(document, 'querySelector');
+
+    other.appendChild(document.createElement('span'));
+    await Promise.resolve();
+
+    expect(qsSpy).not.toHaveBeenCalled();
+    stop();
   });
 });

@@ -11,6 +11,25 @@
 import { LG_ANIM_ID } from './exit-animator';
 
 const PANEL_SELECTOR = '[class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]';
+const LEAF_SKIP_TAGS = new Set([
+  'SPAN',
+  'P',
+  'A',
+  'IMG',
+  'SVG',
+  'PATH',
+  'BR',
+  'HR',
+  'INPUT',
+  'LABEL',
+  'B',
+  'I',
+  'STRONG',
+  'EM',
+  'SMALL',
+  'CODE',
+  'BUTTON',
+]);
 
 /** True while the panel (or an ancestor) is still playing our own entry tween. */
 function isPanelEntering(panel: HTMLElement): boolean {
@@ -75,16 +94,26 @@ export function installPanelTransitions(): () => void {
     for (const mutation of mutations) {
       if (mutation.type !== 'childList' || mutation.addedNodes.length === 0) continue;
       if (!(mutation.target instanceof HTMLElement)) continue;
-
-      // Record freshly mounted panels so their initial content fill is not animated twice
-      mutation.addedNodes.forEach((node) => {
-        if (!(node instanceof HTMLElement)) return;
-        if (node.matches(PANEL_SELECTOR)) panelSeenAt.set(node, now);
-        node.querySelectorAll<HTMLElement>(PANEL_SELECTOR).forEach((p) => panelSeenAt.set(p, now));
-      });
+      if (
+        mutation.target.closest(
+          '[data-lg-overlay-root], [data-lg-exit-ghost], li[class*="_messageDisplayWrapper_"]',
+        )
+      ) {
+        continue;
+      }
 
       const panel = mutation.target.closest<HTMLElement>(PANEL_SELECTOR);
-      if (!panel) continue;
+
+      // Record freshly mounted panels so their initial content fill is not animated twice
+      if (!panel) {
+        mutation.addedNodes.forEach((node) => {
+          if (!(node instanceof HTMLElement) || LEAF_SKIP_TAGS.has(node.tagName)) return;
+          if (node.matches(PANEL_SELECTOR)) panelSeenAt.set(node, now);
+          node.querySelectorAll<HTMLElement>(PANEL_SELECTOR).forEach((p) => panelSeenAt.set(p, now));
+        });
+        continue;
+      }
+
       const seen = panelSeenAt.get(panel);
       if (seen === undefined) {
         panelSeenAt.set(panel, now);

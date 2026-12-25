@@ -352,12 +352,27 @@ function installCharacterAccordionAnimator(): () => void {
           cancelItem(item, panel);
         }
       } else if (rec.type === 'childList') {
+        if (rec.addedNodes.length === 0) continue;
         rec.addedNodes.forEach((node) => {
           if (!(node instanceof HTMLElement)) return;
+          if (
+            node.classList.contains('pp-cc-wrapper') ||
+            node.hasAttribute('data-lg-exit-ghost') ||
+            node.hasAttribute('data-lg-overlay-root') ||
+            node.closest('[data-lg-overlay-root], [data-lg-exit-ghost], .pp-cc-wrapper')
+          ) {
+            return;
+          }
           if (node.matches(CHAR_ACCORDION_ITEM_SELECTOR)) {
             const trigger = findAccordionTrigger(node);
             if (trigger) lastExpanded.set(node, trigger.getAttribute('aria-expanded') === 'true');
-          } else {
+          } else if (
+            node.tagName !== 'SPAN' &&
+            node.tagName !== 'P' &&
+            node.tagName !== 'A' &&
+            node.tagName !== 'IMG' &&
+            node.tagName !== 'SVG'
+          ) {
             node.querySelectorAll<HTMLElement>(CHAR_ACCORDION_ITEM_SELECTOR).forEach((item) => {
               const trigger = findAccordionTrigger(item);
               if (trigger) lastExpanded.set(item, trigger.getAttribute('aria-expanded') === 'true');

@@ -14,11 +14,13 @@ export function installScrollFadeObserver(): () => void {
   let activeScroller: HTMLElement | null = null;
   let resizeObserver: ResizeObserver | null = null;
   let rafId: number | null = null;
+  let attachRafId: number | null = null;
+  let disposed = false;
 
   const updateEdges = () => {
     rafId = null;
     const el = activeScroller;
-    if (!el || !el.isConnected) return;
+    if (disposed || !el || !el.isConnected) return;
 
     const maxScroll = el.scrollHeight - el.clientHeight;
     const fadeTop = maxScroll > EDGE_THRESHOLD_PX && el.scrollTop > EDGE_THRESHOLD_PX;
@@ -36,7 +38,7 @@ export function installScrollFadeObserver(): () => void {
   };
 
   const scheduleUpdate = () => {
-    if (rafId !== null) return;
+    if (disposed || rafId !== null) return;
     rafId = requestAnimationFrame(updateEdges);
   };
 
@@ -56,11 +58,14 @@ export function installScrollFadeObserver(): () => void {
   };
 
   const attachIfNeeded = () => {
-    const found = document.querySelector<HTMLElement>(SCROLLER_SELECTOR);
-    if (found === activeScroller) {
-      if (activeScroller) scheduleUpdate();
+    attachRafId = null;
+    if (disposed) return;
+    if (activeScroller && activeScroller.isConnected) {
+      scheduleUpdate();
       return;
     }
+    const found = document.querySelector<HTMLElement>(SCROLLER_SELECTOR);
+    if (found === activeScroller) return;
     detach();
     if (!found) return;
 
@@ -76,15 +81,36 @@ export function installScrollFadeObserver(): () => void {
     updateEdges();
   };
 
+  const scheduleAttach = () => {
+    if (disposed || attachRafId !== null) return;
+    attachRafId = requestAnimationFrame(attachIfNeeded);
+  };
+
   attachIfNeeded();
 
-  const mo = new MutationObserver(() => {
-    attachIfNeeded();
+  const mo = new MutationObserver((mutations) => {
+    if (disposed) return;
+    if (activeScroller && activeScroller.isConnected) {
+      // Scroller is already attached; only re-evaluate edges if nodes changed inside it.
+      for (const m of mutations) {
+        if (m.target instanceof Node && activeScroller.contains(m.target)) {
+          scheduleUpdate();
+          return;
+        }
+      }
+      return;
+    }
+    scheduleAttach();
   });
   mo.observe(document.body, { childList: true, subtree: true });
 
   return () => {
+    disposed = true;
     mo.disconnect();
+    if (attachRafId !== null) {
+      cancelAnimationFrame(attachRafId);
+      attachRafId = null;
+    }
     detach();
   };
 }

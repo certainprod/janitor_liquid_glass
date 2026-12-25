@@ -77,6 +77,25 @@ function getExitMotion(el: HTMLElement): { origin: string; slideY: number; cente
   return { origin: 'top right', slideY: -12, centeredX: false };
 }
 
+const LEAF_SKIP_TAGS = new Set([
+  'SPAN',
+  'P',
+  'A',
+  'IMG',
+  'SVG',
+  'PATH',
+  'BR',
+  'HR',
+  'INPUT',
+  'LABEL',
+  'B',
+  'I',
+  'STRONG',
+  'EM',
+  'SMALL',
+  'CODE',
+]);
+
 function isIgnoredElement(el: Element): boolean {
   return (
     el.hasAttribute(GHOST_ATTR) ||
@@ -292,12 +311,15 @@ export function installPopupExitAnimator(): () => void {
     if (node.matches(ANIMATED_POPUP_SELECTOR)) {
       registerElement(node, true);
     }
+    if (LEAF_SKIP_TAGS.has(node.tagName)) return;
+    if (node.classList.contains('pp-cc-wrapper') || node.closest('.pp-cc-wrapper')) return;
     node
       .querySelectorAll<HTMLElement>(ANIMATED_POPUP_SELECTOR)
       .forEach((el) => registerElement(el, true));
   };
 
   const refreshAll = () => {
+    if (tracked.size === 0) return;
     for (const el of Array.from(tracked.keys())) {
       if (!el.isConnected) {
         tracked.delete(el);
@@ -342,25 +364,48 @@ export function installPopupExitAnimator(): () => void {
         if (mutation.removedNodes.length > 0) {
           sawRemoval = true;
         }
-        if (mutation.target instanceof HTMLElement && !isIgnoredElement(mutation.target)) {
-          const ancestorPopup = mutation.target.closest<HTMLElement>(ANIMATED_POPUP_SELECTOR);
-          if (ancestorPopup) {
-            touchPopup(ancestorPopup, mutation.removedNodes);
+        if (
+          tracked.size > 0 &&
+          mutation.target instanceof HTMLElement &&
+          !isIgnoredElement(mutation.target)
+        ) {
+          for (const trackedEl of tracked.keys()) {
+            if (trackedEl.contains(mutation.target)) {
+              touchPopup(trackedEl, mutation.removedNodes);
+            }
           }
         }
       } else if (mutation.type === 'attributes' && mutation.target instanceof HTMLElement) {
         const target = mutation.target;
         if (isIgnoredElement(target)) continue;
-        if (target.matches(ANIMATED_POPUP_SELECTOR)) {
+
+        // `style` mutates on every pointermove frame (e.g. card spotlight CSS vars):
+        // only inspect already-tracked popups or their ancestor wrappers — never run
+        // selector matching or subtree queries on arbitrary elements.
+        if (mutation.attributeName === 'style') {
+          if (tracked.size === 0) continue;
+          if (tracked.has(target)) {
+            touchPopup(target);
+          } else {
+            for (const trackedEl of tracked.keys()) {
+              if (target.contains(trackedEl)) {
+                touchPopup(trackedEl);
+              }
+            }
+          }
+          continue;
+        }
+
+        if (tracked.has(target) || target.matches(ANIMATED_POPUP_SELECTOR)) {
           touchPopup(target);
         }
-        const ancestorPopup = target.closest<HTMLElement>(ANIMATED_POPUP_SELECTOR);
-        if (ancestorPopup && ancestorPopup !== target) {
-          touchPopup(ancestorPopup);
+        if (tracked.size > 0) {
+          for (const trackedEl of tracked.keys()) {
+            if (trackedEl !== target && (target.contains(trackedEl) || trackedEl.contains(target))) {
+              touchPopup(trackedEl);
+            }
+          }
         }
-        target
-          .querySelectorAll<HTMLElement>(ANIMATED_POPUP_SELECTOR)
-          .forEach((el) => touchPopup(el));
       }
     }
 
