@@ -489,6 +489,10 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
     0 3px 12px rgba(10, 132, 255, 0.36) !important;
 }
 
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [data-lg-slider-orientation="vertical"] > .lg-sliding-thumb {
+  border-radius: 14px !important;
+}
+
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_navWrapper_smz2k_"] .lg-sliding-thumb {
   border-radius: 14px !important;
   background: var(--lg-apple-blue-tint) !important;
@@ -496,6 +500,11 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.26),
     0 6px 18px rgba(10, 132, 255, 0.18) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-top-bar-app-menu-list[data-lg-slider-ready="true"] :is(.chakra-menu__menuitem, [role="menuitem"]):hover,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-top-bar-app-menu-list[data-lg-slider-ready="true"] :is(.chakra-menu__menuitem, [role="menuitem"])[data-focus] {
+  background: transparent !important;
 }
 
 /* Tactile Apple press feedback on segmented items */
@@ -2469,8 +2478,8 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   transform: scale(1.03);
 }
 
-/* Floating frosted glass stats capsule — remove native purple color & folded-corner clip-path on default cards */
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper[class*="_wrapperDefault_"] .pp-cc-ribbon {
+/* Floating frosted glass stats capsule — remove folded-corner clip-path on all cards (event cards keep their gradient/star palette) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-ribbon {
   right: 8px !important;
   top: 8px !important;
   padding: 0 !important;
@@ -2482,7 +2491,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   z-index: 5 !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper[class*="_wrapperDefault_"] .pp-cc-ribbon-wrap {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-ribbon-wrap {
   padding: 3px 9px !important;
   border-radius: 9999px !important;
   clip-path: none !important;
@@ -2497,8 +2506,8 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
     0 4px 12px rgba(0, 0, 0, 0.32) !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper[class*="_wrapperDefault_"] :is(.pp-cc-ribbon, .pp-cc-ribbon-wrap)::before,
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper[class*="_wrapperDefault_"] :is(.pp-cc-ribbon, .pp-cc-ribbon-wrap)::after {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-ribbon, .pp-cc-ribbon-wrap)::before,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-ribbon, .pp-cc-ribbon-wrap)::after {
   display: none !important;
   content: none !important;
 }
