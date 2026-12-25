@@ -4,11 +4,9 @@ import { GlassStyles } from '@/components/liquid-glass';
 import type { ExtensionSettings } from '@/storage/settings';
 import { CharacterControlsBridge } from './CharacterControlsBridge';
 import { ChatFloatingDock } from './ChatFloatingDock';
-import { ChatSettingsSection } from './ChatSettingsSection';
 import { ShellErrorBoundary } from './ErrorBoundary';
 import { NativeControlsBridge } from './NativeControlsBridge';
 import { SiteBackdropLayer } from './SiteBackdropLayer';
-import { SiteSettingsSection } from './SiteSettingsSection';
 import { SiteSwitchesBridge } from './SiteSwitchesBridge';
 
 interface GlassShellRootProps {
@@ -37,12 +35,6 @@ export function GlassShellRoot({
         chatBackdrop={settings.chatBackdrop}
         route={route}
       />
-      {route === 'chat' && (
-        <ChatSettingsSection settings={settings} onUpdate={onUpdate} />
-      )}
-      {route === 'settings' && (
-        <SiteSettingsSection settings={settings} onUpdate={onUpdate} />
-      )}
       {useSiteSwitches && <SiteSwitchesBridge />}
       {showFloatingDock && (
         <ChatFloatingDock

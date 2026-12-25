@@ -30,6 +30,30 @@ function hasCustomProfileBackground(): boolean {
  * On `profile`, preserves creator custom backgrounds and falls back to Tahoe
  * when the profile has no custom background.
  */
+const SITE_BACKDROP_STYLE: Record<SiteBackdrop, React.CSSProperties> = {
+  tahoe: {
+    backgroundColor: '#040812',
+  },
+  dark_stock: {
+    backgroundColor: '#0b0c10',
+  },
+  ti_black: {
+    backgroundColor: '#08090d',
+    backgroundImage:
+      'radial-gradient(110% 75% at 50% 0%, rgba(120, 130, 152, 0.09) 0%, rgba(8, 9, 13, 0) 68%)',
+  },
+  ti_blue: {
+    backgroundColor: '#070e1d',
+    backgroundImage:
+      'radial-gradient(100% 75% at 50% 0%, rgba(44, 112, 206, 0.18) 0%, rgba(7, 14, 29, 0) 70%)',
+  },
+  bb_gray: {
+    backgroundColor: '#14161d',
+    backgroundImage:
+      'radial-gradient(105% 70% at 50% 0%, rgba(154, 164, 184, 0.12) 0%, rgba(20, 22, 29, 0) 68%)',
+  },
+};
+
 export function SiteBackdropLayer({ backdrop, chatBackdrop, route }: SiteBackdropLayerProps) {
   const [profileUsesFallback, setProfileUsesFallback] = useState(false);
 
@@ -62,9 +86,13 @@ export function SiteBackdropLayer({ backdrop, chatBackdrop, route }: SiteBackdro
   if (route === 'profile' && !profileUsesFallback) return null;
   if (route === 'chat' && chatBackdrop !== 'tahoe') return null;
 
+  const showTahoeCanvas = route === 'chat' ? chatBackdrop === 'tahoe' : backdrop === 'tahoe';
+  const surfaceStyle = showTahoeCanvas ? SITE_BACKDROP_STYLE.tahoe : SITE_BACKDROP_STYLE[backdrop];
+
   return createPortal(
     <div
       data-lg-site-backdrop-layer=""
+      data-lg-backdrop-kind={showTahoeCanvas ? 'tahoe' : backdrop}
       aria-hidden="true"
       style={{
         position: 'fixed',
@@ -72,10 +100,10 @@ export function SiteBackdropLayer({ backdrop, chatBackdrop, route }: SiteBackdro
         zIndex: -1,
         pointerEvents: 'none',
         overflow: 'hidden',
-        backgroundColor: '#040812',
+        ...surfaceStyle,
       }}
     >
-      <TahoeSilkCanvas />
+      {showTahoeCanvas && <TahoeSilkCanvas />}
     </div>,
     document.body,
   );

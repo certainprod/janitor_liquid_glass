@@ -6,7 +6,7 @@ export type DockPosition = 'bottom' | 'top';
 export type ChatBackdrop = 'art' | 'tahoe' | 'grid' | 'dots' | 'plain';
 export type ChatWidth = 'compact' | 'standard' | 'wide';
 export type GlassBlurPreset = 'soft' | 'standard' | 'deep';
-export type SiteBackdrop = 'tahoe';
+export type SiteBackdrop = 'tahoe' | 'dark_stock' | 'ti_black' | 'ti_blue' | 'bb_gray';
 
 export interface ExtensionSettings {
   schemaVersion: 1;
@@ -91,7 +91,14 @@ export function migrateSettings(raw: unknown): ExtensionSettings {
         : DEFAULT_SETTINGS.glassBlur,
     artBlur: clampNumber(raw.artBlur, 0, 32, DEFAULT_SETTINGS.artBlur),
     artBrightness: clampNumber(raw.artBrightness, 30, 100, DEFAULT_SETTINGS.artBrightness),
-    siteBackdrop: 'tahoe',
+    siteBackdrop:
+      raw.siteBackdrop === 'tahoe' ||
+      raw.siteBackdrop === 'dark_stock' ||
+      raw.siteBackdrop === 'ti_black' ||
+      raw.siteBackdrop === 'ti_blue' ||
+      raw.siteBackdrop === 'bb_gray'
+        ? raw.siteBackdrop
+        : DEFAULT_SETTINGS.siteBackdrop,
   };
 }
 

@@ -48,6 +48,20 @@ function removeStaleOverlays() {
   document.querySelectorAll(`[${OVERLAY_ATTR}]`).forEach((el) => el.remove());
   document.querySelectorAll('[data-lg-portal-slot]').forEach((el) => el.remove());
   document
+    .querySelectorAll(
+      '[data-lg-chat-settings-tab-slot], [data-lg-chat-settings-panel-slot], [data-lg-chat-settings-menu-slot], [data-lg-settings-nav-slot], [data-lg-settings-panel-slot]',
+    )
+    .forEach((el) => el.remove());
+  document
+    .querySelectorAll(
+      '[data-lg-settings-hidden], [data-lg-chat-settings-hidden], [data-lg-chat-settings-active]',
+    )
+    .forEach((el) => {
+      el.removeAttribute('data-lg-settings-hidden');
+      el.removeAttribute('data-lg-chat-settings-hidden');
+      el.removeAttribute('data-lg-chat-settings-active');
+    });
+  document
     .querySelectorAll('[data-lg-replaced], [data-lg-replaced-select], [data-lg-replaced-switch]')
     .forEach((el) => {
       el.removeAttribute('data-lg-replaced');

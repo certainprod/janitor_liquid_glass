@@ -40,10 +40,10 @@ describe('migrateSettings', () => {
     expect(migrateSettings({ chatBackdrop: 'plain' }).chatBackdrop).toBe('plain');
     expect(migrateSettings({ chatBackdrop: 'art' }).chatBackdrop).toBe('art');
     expect(migrateSettings({ siteBackdrop: 'tahoe' }).siteBackdrop).toBe('tahoe');
-    expect(migrateSettings({ siteBackdrop: 'dark_stock' }).siteBackdrop).toBe('tahoe');
-    expect(migrateSettings({ siteBackdrop: 'ti_black' }).siteBackdrop).toBe('tahoe');
-    expect(migrateSettings({ siteBackdrop: 'ti_blue' }).siteBackdrop).toBe('tahoe');
-    expect(migrateSettings({ siteBackdrop: 'bb_gray' }).siteBackdrop).toBe('tahoe');
+    expect(migrateSettings({ siteBackdrop: 'dark_stock' }).siteBackdrop).toBe('dark_stock');
+    expect(migrateSettings({ siteBackdrop: 'ti_black' }).siteBackdrop).toBe('ti_black');
+    expect(migrateSettings({ siteBackdrop: 'ti_blue' }).siteBackdrop).toBe('ti_blue');
+    expect(migrateSettings({ siteBackdrop: 'bb_gray' }).siteBackdrop).toBe('bb_gray');
     expect(migrateSettings({ siteBackdrop: 'invalid' }).siteBackdrop).toBe('tahoe');
   });
 

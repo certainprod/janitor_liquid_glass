@@ -8,6 +8,7 @@ import type {
   GlassBlurPreset,
   GlassMaterial,
   RenderMode,
+  SiteBackdrop,
 } from '@/storage/settings';
 import {
   checkForUpdate,
@@ -96,7 +97,7 @@ function PopoverSegmented<T extends string>({
           opacity: thumb.ready ? 1 : 0,
         }}
       />
-      {options.map((opt) => {
+      {options.map((opt, idx) => {
         const active = opt.value === value;
         return (
           <button
@@ -107,8 +108,29 @@ function PopoverSegmented<T extends string>({
             type="button"
             role="radio"
             aria-checked={active}
+            tabIndex={active ? 0 : -1}
             onClick={() => {
               if (!active) onValueChange(opt.value);
+            }}
+            onKeyDown={(e) => {
+              let nextIdx: number | null = null;
+              if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                nextIdx = (idx + 1) % options.length;
+              } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                nextIdx = (idx - 1 + options.length) % options.length;
+              } else if (e.key === 'Home') {
+                nextIdx = 0;
+              } else if (e.key === 'End') {
+                nextIdx = options.length - 1;
+              }
+              if (nextIdx !== null) {
+                e.preventDefault();
+                const nextOpt = options[nextIdx];
+                if (nextOpt) {
+                  onValueChange(nextOpt.value);
+                  btnRefs.current[nextOpt.value]?.focus();
+                }
+              }
             }}
             className={`lg-ui-seg-btn ${compact ? 'lg-ui-seg-btn-compact' : ''}`}
           >
@@ -158,13 +180,62 @@ function PopoverSlider({
   unit: string;
   onChange: (value: number) => void;
 }) {
-  const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
+  const [draft, setDraft] = useState(value);
+  const draggingRef = useRef(false);
+  const rafRef = useRef<number | null>(null);
+  const pendingRef = useRef<number | null>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
+  useEffect(() => {
+    if (!draggingRef.current) {
+      setDraft(value);
+    }
+  }, [value]);
+
+  const flush = useCallback(() => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    if (pendingRef.current !== null) {
+      const next = pendingRef.current;
+      pendingRef.current = null;
+      onChangeRef.current(next);
+    }
+  }, []);
+
+  useEffect(() => () => {
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+  }, []);
+
+  const scheduleEmit = (next: number) => {
+    pendingRef.current = next;
+    if (rafRef.current === null) {
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null;
+        if (pendingRef.current !== null) {
+          const val = pendingRef.current;
+          pendingRef.current = null;
+          onChangeRef.current(val);
+        }
+      });
+    }
+  };
+
+  const endDrag = () => {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
+    flush();
+  };
+
+  const pct = max > min ? ((draft - min) / (max - min)) * 100 : 0;
   return (
     <div className="lg-ui-row-stack">
       <div className="lg-ui-row-head">
         <span className="lg-ui-label">{label}</span>
         <span className="lg-ui-value-pill">
-          {value}
+          {draft}
           {unit}
         </span>
       </div>
@@ -174,9 +245,25 @@ function PopoverSlider({
           min={min}
           max={max}
           step={1}
-          value={value}
+          value={draft}
           aria-label={label}
-          onChange={(e) => onChange(Number(e.target.value))}
+          aria-valuetext={`${draft}${unit}`}
+          onPointerDown={() => {
+            draggingRef.current = true;
+          }}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onBlur={endDrag}
+          onChange={(e) => {
+            const next = Number(e.target.value);
+            setDraft(next);
+            if (draggingRef.current) {
+              scheduleEmit(next);
+            } else {
+              pendingRef.current = next;
+              flush();
+            }
+          }}
           className="lg-ui-slider"
           style={{ '--lg-slider-pct': `${pct}%` } as React.CSSProperties}
         />
@@ -406,8 +493,27 @@ export function SettingsPopover({ settings, route, onUpdate }: SettingsPopoverPr
               {/* Group 2: Wallpaper / Backdrop */}
               <div className="lg-ui-group">
                 <div className="lg-ui-group-title">
-                  {route === 'chat' ? 'Backdrop' : 'Dock'}
+                  {route === 'chat' ? 'Backdrop' : 'Site & Dock'}
                 </div>
+
+                {route !== 'chat' && (
+                  <div className="lg-ui-row-stack">
+                    <span className="lg-ui-label">Site backdrop</span>
+                    <PopoverSegmented<SiteBackdrop>
+                      aria-label="Site backdrop"
+                      compact
+                      value={settings.siteBackdrop}
+                      onValueChange={(value) => onUpdate({ siteBackdrop: value })}
+                      options={[
+                        { value: 'tahoe', label: 'Tahoe' },
+                        { value: 'dark_stock', label: 'Dark Stock' },
+                        { value: 'ti_black', label: 'Ti Black' },
+                        { value: 'ti_blue', label: 'Ti Blue' },
+                        { value: 'bb_gray', label: 'BB Gray' },
+                      ]}
+                    />
+                  </div>
+                )}
 
                 {route === 'chat' && (
                   <>

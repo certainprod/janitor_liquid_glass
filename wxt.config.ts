@@ -12,11 +12,29 @@ const FIREFOX_UPDATE_URL = process.env.LG_FIREFOX_UPDATE_URL || '';
 
 export default defineConfig({
   srcDir: 'src',
+  publicDir: path.resolve(__dirname, './public'),
   modules: ['@wxt-dev/module-react'],
   manifest: {
     name: 'JanitorAI Liquid Glass',
     description: 'Liquid Glass UI overlay and adaptive macOS Tahoe skin for JanitorAI (Chrome, Firefox, Zen Browser).',
     version: BUILD_VERSION.split('.').slice(0, 3).join('.'),
+    icons: {
+      16: 'icon/16.png',
+      32: 'icon/32.png',
+      48: 'icon/48.png',
+      96: 'icon/96.png',
+      128: 'icon/128.png',
+    },
+    action: {
+      default_title: 'JanitorAI Liquid Glass',
+      default_icon: {
+        16: 'icon/16.png',
+        32: 'icon/32.png',
+        48: 'icon/48.png',
+        96: 'icon/96.png',
+        128: 'icon/128.png',
+      },
+    },
     permissions: ['storage'],
     host_permissions: ['https://janitorai.com/*', 'https://*.janitorai.com/*'],
     browser_specific_settings: {
