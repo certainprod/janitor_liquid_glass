@@ -7,19 +7,9 @@
  *   html[data-lg-jai="on"][data-lg-route="chat"]
  */
 
+/* Design tokens (`--lg-*`) are defined once in src/styles/design-primitives.css */
 html[data-lg-jai="on"] {
-  --lg-apple-font: "SF Pro Text", "SF Pro Display", "SF Pro", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  --lg-apple-display: "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  --lg-apple-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --chakra-fonts-body: var(--lg-apple-font);
-  --chakra-fonts-heading: var(--lg-apple-display);
-  --chakra-fonts-mono: var(--lg-apple-mono);
-  --font-sans: var(--lg-apple-font);
-  --font-mono: var(--lg-apple-mono);
-  font-family: var(--lg-apple-font);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  font-family: var(--lg-font-sans);
 }
 
 html[data-lg-jai="on"] body,
@@ -37,30 +27,30 @@ html[data-lg-jai="on"] [class*="_panelSliderLabel_"],
 html[data-lg-jai="on"] [class*="_formFieldLabel_"],
 html[data-lg-jai="on"] [class*="_priceChip_13y95_"],
 html[data-lg-jai="on"] [class*="_tagline_13y95_"] {
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
 }
 html[data-lg-jai="on"] [class*="_menuList_"],
 html[data-lg-jai="on"] [class*="_accordionPanel_"],
 html[data-lg-jai="on"] [role="dialog"],
 html[data-lg-jai="on"] [role="menu"] {
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
 }
 
 html[data-lg-jai="on"] h1,
 html[data-lg-jai="on"] h2,
 html[data-lg-jai="on"] h3,
 html[data-lg-jai="on"] h4 {
-  font-family: var(--lg-apple-display) !important;
+  font-family: var(--lg-font-display) !important;
   letter-spacing: -0.014em;
 }
 
 html[data-lg-jai="on"] code,
 html[data-lg-jai="on"] pre {
-  font-family: var(--lg-apple-mono) !important;
+  font-family: var(--lg-font-mono) !important;
 }
 
 html[data-lg-jai="on"] kbd {
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-weight: 500 !important;
   letter-spacing: -0.01em !important;
 }
@@ -74,7 +64,7 @@ html[data-lg-jai="on"] header kbd {
 
 html[data-lg-jai="on"] header kbd::after {
   content: "Ctrl + K";
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: -0.01em !important;
@@ -84,95 +74,40 @@ html[data-lg-jai="on"] header kbd::after {
 /* Apply Apple font to chat message prose by default without overriding an explicit custom font choice */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"]:not([style*="font-family"]),
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_chatLayoutContainer_"] {
-  font-family: var(--lg-apple-font);
+  font-family: var(--lg-font-sans);
 }
 
-html[data-lg-jai="on"][data-lg-route="chat"] {
-  color-scheme: dark;
-  --lg-jai-surface: rgba(16, 19, 28, 0.54);
-  --lg-jai-surface-strong: rgba(20, 24, 36, 0.68);
-  --lg-chrome-surface: rgba(24, 28, 40, 0.56);
-  --lg-card-surface: rgba(16, 19, 28, 0.5);
-  --lg-card-surface-hover: rgba(24, 28, 40, 0.64);
-  --lg-apple-blue: #0a84ff;
-  --lg-apple-blue-hover: #2e96ff;
-  --lg-apple-blue-text: #409cff;
-  --lg-apple-blue-glow: rgba(10, 132, 255, 0.32);
-  --lg-jai-border: rgba(255, 255, 255, 0.17);
-  --lg-jai-border-strong: rgba(255, 255, 255, 0.3);
-  --lg-jai-highlight: rgba(255, 255, 255, 0.26);
-  --lg-jai-shadow:
-    0 14px 38px rgba(0, 0, 0, 0.38),
-    0 2px 10px rgba(0, 0, 0, 0.2);
-  --lg-jai-blur: 20px;
-}
-
-@media (prefers-color-scheme: dark) {
-  html[data-lg-jai="on"][data-lg-route="chat"] {
-    --lg-jai-surface: rgba(16, 19, 28, 0.54);
-    --lg-jai-surface-strong: rgba(20, 24, 36, 0.68);
-    --lg-chrome-surface: rgba(24, 28, 40, 0.56);
-    --lg-card-surface: rgba(16, 19, 28, 0.5);
-    --lg-card-surface-hover: rgba(24, 28, 40, 0.64);
-    --lg-jai-border: rgba(255, 255, 255, 0.17);
-    --lg-jai-border-strong: rgba(255, 255, 255, 0.3);
-    --lg-jai-highlight: rgba(255, 255, 255, 0.26);
-    --lg-jai-shadow:
-      0 18px 44px rgba(0, 0, 0, 0.44),
-      0 2px 10px rgba(0, 0, 0, 0.22);
-  }
-}
-
-/* Material: Tinted gives deeper, richer Tahoe smoked glass across the chat skin */
-html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] {
-  --lg-jai-surface: rgba(10, 13, 22, 0.78);
-  --lg-jai-surface-strong: rgba(10, 12, 20, 0.86);
-  --lg-chrome-surface: rgba(12, 15, 24, 0.8);
-  --lg-card-surface: rgba(12, 14, 22, 0.76);
-  --lg-card-surface-hover: rgba(20, 23, 34, 0.84);
-  --lg-jai-border: rgba(255, 255, 255, 0.2);
-  --lg-jai-border-strong: rgba(255, 255, 255, 0.32);
-}
-
-/* Glass intensity presets — adjust both blur radius and subtle frost opacity
- * so Soft / Standard / Deep are clearly distinguishable on every backdrop. */
+/* Chat-specific glass intensity presets — adjust both blur radius and subtle frost
+ * opacity so Soft / Standard / Deep are clearly distinguishable on chat backdrops. */
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-blur="soft"] {
-  --lg-jai-blur: 6px;
-  --lg-card-surface: rgba(16, 19, 28, 0.34);
-  --lg-chrome-surface: rgba(24, 28, 40, 0.42);
-  --lg-jai-surface: rgba(16, 19, 28, 0.38);
+  --lg-blur-surface: 6px;
+  --lg-surface-card: rgba(16, 19, 28, 0.34);
+  --lg-surface-chrome: rgba(24, 28, 40, 0.42);
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-blur="deep"] {
-  --lg-jai-blur: 36px;
-  --lg-card-surface: rgba(16, 19, 28, 0.68);
-  --lg-chrome-surface: rgba(24, 28, 40, 0.72);
-  --lg-jai-surface: rgba(16, 19, 28, 0.7);
+  --lg-blur-surface: 36px;
+  --lg-surface-card: rgba(16, 19, 28, 0.68);
+  --lg-surface-chrome: rgba(24, 28, 40, 0.72);
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"][data-lg-blur="soft"] {
-  --lg-card-surface: rgba(12, 14, 22, 0.62);
-  --lg-chrome-surface: rgba(12, 15, 24, 0.68);
-  --lg-jai-surface: rgba(10, 13, 22, 0.66);
+  --lg-surface-card: rgba(12, 14, 22, 0.62);
+  --lg-surface-chrome: rgba(12, 15, 24, 0.68);
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"][data-lg-blur="deep"] {
-  --lg-card-surface: rgba(12, 14, 22, 0.88);
-  --lg-chrome-surface: rgba(12, 15, 24, 0.9);
-  --lg-jai-surface: rgba(10, 13, 22, 0.9);
+  --lg-surface-card: rgba(12, 14, 22, 0.88);
+  --lg-surface-chrome: rgba(12, 15, 24, 0.9);
 }
 
 /* Lite mode fallback: lighter blur for lower GPU cost */
-html[data-lg-jai="on"][data-lg-route="chat"][data-lg-mode="lite"] {
-  --lg-jai-blur: 10px;
-}
-
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-mode="lite"][data-lg-blur="soft"] {
-  --lg-jai-blur: 4px;
+  --lg-blur-surface: 4px;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-mode="lite"][data-lg-blur="deep"] {
-  --lg-jai-blur: 22px;
+  --lg-blur-surface: 22px;
 }
 
 /* Chat layout container: adaptive backdrop modes without fake linear gradients */
@@ -323,10 +258,10 @@ html[data-lg-jai="on"][data-lg-route="chat"][data-lg-backdrop="plain"] [class*="
 html[data-lg-jai="on"][data-lg-route="chat"] header,
 html[data-lg-jai="on"][data-lg-route="chat"] nav,
 html[data-lg-jai="on"][data-lg-route="chat"] aside {
-  background-color: var(--lg-jai-surface-strong) !important;
-  border-bottom: 1px solid var(--lg-jai-border) !important;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.75);
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.75);
+  background-color: var(--lg-surface-strong) !important;
+  border-bottom: 1px solid var(--lg-border) !important;
+  backdrop-filter: blur(calc(var(--lg-blur-surface) + 4px)) saturate(1.75);
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur-surface) + 4px)) saturate(1.75);
   box-shadow:
     inset 0 -1px 0 rgba(255, 255, 255, 0.08),
     0 6px 24px rgba(0, 0, 0, 0.22);
@@ -345,10 +280,10 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] {
   max-height: none !important;
   height: auto !important;
   border-radius: 9999px !important;
-  background: var(--lg-chrome-surface) !important;
+  background: var(--lg-surface-chrome) !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.95) !important;
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.95) !important;
+  backdrop-filter: blur(calc(var(--lg-blur-surface) + 4px)) saturate(1.95) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur-surface) + 4px)) saturate(1.95) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.36),
     inset 0 -1px 0 rgba(255, 255, 255, 0.08),
@@ -432,7 +367,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerGrid_"] button {
   padding: 6px 12px !important;
   min-height: 34px;
   flex-shrink: 0;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   letter-spacing: -0.01em !important;
@@ -545,7 +480,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_customDividerText_"] {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 2px 10px rgba(0, 0, 0, 0.16) !important;
-  font-family: var(--lg-apple-display) !important;
+  font-family: var(--lg-font-display) !important;
   font-size: 13px !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
@@ -696,12 +631,12 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] {
   border-radius: 26px !important;
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
   outline: 0 !important;
-  background: var(--lg-chrome-surface) !important;
+  background: var(--lg-surface-chrome) !important;
   background-clip: padding-box !important;
   overflow: clip !important;
   isolation: isolate;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.9) !important;
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 4px)) saturate(1.9) !important;
+  backdrop-filter: blur(calc(var(--lg-blur-surface) + 4px)) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur-surface) + 4px)) saturate(1.9) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
     inset 0 -1px 0 rgba(255, 255, 255, 0.06),
@@ -743,7 +678,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] textare
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  font-family: var(--lg-apple-font);
+  font-family: var(--lg-font-sans);
 }
 
 /* Glass treatment for controls inside the composer bar (persona "Alex", Thinking, Send).
@@ -751,14 +686,14 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] textare
 html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button,
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_chatInputInner_"] button {
   border-radius: 9999px !important;
-  border: 1px solid var(--lg-jai-border) !important;
+  border: 1px solid var(--lg-border) !important;
   background-color: rgba(255, 255, 255, 0.09) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   box-shadow:
-    inset 0 1px 0 var(--lg-jai-highlight),
+    inset 0 1px 0 var(--lg-rim-top),
     0 2px 8px rgba(0, 0, 0, 0.16);
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   letter-spacing: -0.01em !important;
@@ -767,7 +702,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_chatInputInner_"] button 
 
 html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button:hover {
   background-color: rgba(255, 255, 255, 0.17) !important;
-  border-color: var(--lg-jai-border-strong) !important;
+  border-color: var(--lg-border-strong) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 4px 12px rgba(0, 0, 0, 0.22);
@@ -775,7 +710,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button:
 
 /* Active Send button: Apple Messages System Blue (#0A84FF) */
 html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button[class*="_sendButton_"]:not(:disabled) {
-  background-color: #0a84ff !important;
+  background-color: var(--lg-accent) !important;
   border-color: rgba(120, 186, 255, 0.65) !important;
   color: #ffffff !important;
   box-shadow:
@@ -784,7 +719,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button[
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button[class*="_sendButton_"]:not(:disabled):hover {
-  background-color: #2e96ff !important;
+  background-color: var(--lg-accent-hover) !important;
 }
 
 @keyframes lg-jai-menu-pop {
@@ -818,15 +753,15 @@ html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"]:not([data-lg-overla
   border-radius: 24px !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   background-color: rgba(14, 18, 28, 0.78) !important;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
+  backdrop-filter: blur(calc(var(--lg-blur-surface) + 2px)) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur-surface) + 2px)) saturate(1.75) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 20px 52px rgba(0, 0, 0, 0.48) !important;
   color: rgba(255, 255, 255, 0.94) !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   transform-origin: bottom left !important;
-  animation: lg-jai-menu-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation: lg-jai-menu-pop 340ms var(--lg-ease-out) both !important;
 }
 
 /* Match GlassSelect's p-1.5 inner inset strictly on list/menu containers (never squish dialog padding) */
@@ -866,7 +801,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper > div:has(.
   min-height: 36px;
   padding: 6px 12px !important;
   gap: 8px;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 13.5px !important;
   font-weight: 500 !important;
   letter-spacing: -0.01em !important;
@@ -947,8 +882,8 @@ html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper > div:has(.
   border-radius: 24px !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   background-color: rgba(14, 18, 28, 0.78) !important;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
+  backdrop-filter: blur(calc(var(--lg-blur-surface) + 2px)) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur-surface) + 2px)) saturate(1.75) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 20px 52px rgba(0, 0, 0, 0.48) !important;
@@ -968,8 +903,8 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_popover_cmayf_"] {
   border-radius: 24px !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   background-color: rgba(14, 18, 28, 0.78) !important;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
+  backdrop-filter: blur(calc(var(--lg-blur-surface) + 2px)) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur-surface) + 2px)) saturate(1.75) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 20px 52px rgba(0, 0, 0, 0.48) !important;
@@ -1049,8 +984,8 @@ html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper [role="dial
   opacity: 1 !important;
   transform: translateY(0) scale(1) !important;
   transition:
-    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    opacity 260ms var(--lg-ease-out),
+    transform 320ms var(--lg-ease-out) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility: hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
@@ -1099,8 +1034,8 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuList_"] {
   border-radius: 24px !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   background-color: rgba(14, 18, 28, 0.78) !important;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 2px)) saturate(1.75) !important;
+  backdrop-filter: blur(calc(var(--lg-blur-surface) + 2px)) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur-surface) + 2px)) saturate(1.75) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 20px 52px rgba(0, 0, 0, 0.48) !important;
@@ -1108,8 +1043,8 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuList_"] {
   padding: 6px !important;
   transform-origin: top right;
   transition:
-    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms var(--lg-ease-out),
+    transform 300ms var(--lg-ease-out),
     visibility 220ms linear !important;
 }
 
@@ -1139,14 +1074,14 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuList_"][class*="_open
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto !important;
-  animation: lg-jai-menu-drop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: lg-jai-menu-drop 260ms var(--lg-ease-out) both;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuItem_"] {
   border-radius: 16px !important;
   min-height: 40px;
   padding-inline: 14px !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 14.5px !important;
   font-weight: 500 !important;
   color: rgba(255, 255, 255, 0.94) !important;
@@ -1167,8 +1102,8 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"]
   border-radius: 24px !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   background: rgba(14, 18, 28, 0.78) !important;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 8px)) saturate(1.9) !important;
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 8px)) saturate(1.9) !important;
+  backdrop-filter: blur(calc(var(--lg-blur-surface) + 8px)) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur-surface) + 8px)) saturate(1.9) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
     inset 0 -1px 0 rgba(255, 255, 255, 0.08),
@@ -1285,7 +1220,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_footer_"] button:not(:disabled) {
   border-radius: 9999px !important;
   border: 1px solid rgba(120, 186, 255, 0.45) !important;
-  background-color: #0a84ff !important;
+  background-color: var(--lg-accent) !important;
   color: #ffffff !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
@@ -1320,8 +1255,8 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"]
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   border-radius: 14px !important;
   overflow: hidden !important;
-  backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.8) !important;
-  -webkit-backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.8) !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.8) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 14px 34px rgba(0, 0, 0, 0.48) !important;
@@ -1363,13 +1298,13 @@ html[data-lg-jai="on"][data-lg-route="chat"] .chakra-tooltip {
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
   background-color: color-mix(in srgb, rgb(16, 18, 24) 84%, transparent) !important;
   color: rgba(255, 255, 255, 0.94) !important;
-  backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.6) !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.6) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     0 8px 24px rgba(0, 0, 0, 0.34) !important;
   padding: 6px 12px !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
 }
@@ -1399,9 +1334,9 @@ html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_mes
   border: 1px solid rgba(255, 255, 255, 0.16);
   outline: 0;
   overflow: hidden;
-  background-color: var(--lg-card-surface);
-  backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.75);
-  -webkit-backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.75);
+  background-color: var(--lg-surface-card);
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.75);
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.75);
   /* No outer drop shadow: _botChoicesContainer_ clips overflow and turns outer shadows
    * into hard rectangular bands between message cards. */
   box-shadow:
@@ -1470,7 +1405,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageAvatarImage_"] {
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_nameText_"] {
-  font-family: var(--lg-apple-display) !important;
+  font-family: var(--lg-font-display) !important;
   font-weight: 600 !important;
   letter-spacing: -0.015em !important;
   color: rgba(255, 255, 255, 0.96) !important;
@@ -1553,7 +1488,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"] 
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     inset 0 2px 8px rgba(0, 0, 0, 0.24) !important;
   padding: 12px 14px !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   line-height: 1.55 !important;
   outline: none !important;
   transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease !important;
@@ -1578,7 +1513,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"]:
     0 2px 8px rgba(0, 0, 0, 0.18) !important;
   min-height: 30px;
   padding: 4px 12px !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 12.5px !important;
   font-weight: 500 !important;
   letter-spacing: -0.01em !important;
@@ -1631,8 +1566,8 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"]:
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_modal_4i2wy_"] {
   overflow: hidden !important;
   background: rgba(14, 18, 28, 0.82) !important;
-  backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.85) !important;
-  -webkit-backdrop-filter: blur(calc(var(--lg-jai-blur) + 6px)) saturate(1.85) !important;
+  backdrop-filter: blur(calc(var(--lg-blur-surface) + 6px)) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur-surface) + 6px)) saturate(1.85) !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   border-radius: 26px 26px 0 0 !important;
   box-shadow:
@@ -1676,7 +1611,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_modal_4i2wy_"], [role
   box-shadow: none !important;
   outline: none !important;
   color: rgba(255, 255, 255, 0.95) !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionPanel_"] :is([class*="proxy" i], [class*="Proxy"]),
@@ -1889,7 +1824,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_cta_13y95_"] {
-  background: #0a84ff !important;
+  background: var(--lg-accent) !important;
   border: 1px solid rgba(120, 186, 255, 0.45) !important;
   color: #ffffff !important;
   border-radius: 9999px !important;
@@ -1902,7 +1837,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_cta_13y95_"]:hover {
-  background: #2e96ff !important;
+  background: var(--lg-accent-hover) !important;
   transform: translateY(-1px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.4),
@@ -1922,7 +1857,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] 
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] [data-glass-highlight] {
-  background-color: #0a84ff !important;
+  background-color: var(--lg-accent) !important;
   border-radius: 9999px !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.34),
@@ -1943,12 +1878,12 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] 
 
 /* Tahoe System Blue (#0A84FF) accents for native switches, sliders, and tabs in Lite mode */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] button[class*="_genToggleOn_"] {
-  background-color: #0a84ff !important;
+  background-color: var(--lg-accent) !important;
   border-color: rgba(120, 186, 255, 0.55) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] input[type="range"][class*="_panelSliderInput_"] {
-  accent-color: #0a84ff;
+  accent-color: var(--lg-accent);
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_docsSectionSwitch_"] {
@@ -1973,15 +1908,15 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_docsSectionSwitch_"] > .l
   z-index: 0;
   pointer-events: none;
   border-radius: 9999px;
-  background: #0a84ff;
+  background: var(--lg-accent);
   border: 1px solid rgba(120, 186, 255, 0.5);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.34),
     0 2px 10px rgba(10, 132, 255, 0.38);
   transition:
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms var(--lg-ease-out),
+    width 280ms var(--lg-ease-out),
+    height 280ms var(--lg-ease-out),
     opacity 150ms ease;
 }
 
@@ -1997,15 +1932,15 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] 
   z-index: 0;
   pointer-events: none;
   border-radius: 9999px;
-  background: #0a84ff;
+  background: var(--lg-accent);
   border: 1px solid rgba(120, 186, 255, 0.5);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.34),
     0 2px 10px rgba(10, 132, 255, 0.35);
   transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms var(--lg-ease-out),
+    width 260ms var(--lg-ease-out),
+    height 260ms var(--lg-ease-out),
     opacity 150ms ease;
 }
 
@@ -2084,7 +2019,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] :is(
   border-radius: 9999px !important;
   padding-block: 0 !important;
   box-sizing: border-box !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] :is(
@@ -2107,7 +2042,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_publicCreatorBtn_"] {
   border: 1px solid rgba(10, 132, 255, 0.44) !important;
   border-radius: 9999px !important;
   color: #70b5ff !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-weight: 600 !important;
   padding-inline: 12px !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
@@ -2131,7 +2066,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_publicCreatorBtn_"]:hover
 /* Header COMMENTS button — neutral crisp white instead of purple */
 html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_publicCommentsBtn_"] {
   color: rgba(255, 255, 255, 0.9) !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_publicCommentsBtn_"]:hover {
@@ -2146,7 +2081,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_peekWrapper_"] {
   bottom: max(8px, env(safe-area-inset-bottom)) !important;
   width: auto !important;
   border-radius: 24px !important;
-  background: var(--lg-chrome-surface) !important;
+  background: var(--lg-surface-chrome) !important;
   backdrop-filter: blur(26px) saturate(1.9) !important;
   -webkit-backdrop-filter: blur(26px) saturate(1.9) !important;
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
@@ -2155,7 +2090,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_peekWrapper_"] {
     inset 0 -1px 0 rgba(255, 255, 255, 0.06),
     0 18px 44px rgba(0, 0, 0, 0.46) !important;
   overflow: hidden !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [class*="_peekWrapper_"] {
@@ -2172,7 +2107,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_peekWrapper_"] [class*="_
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_peekWrapper_"] [class*="_peekTitle_"] {
-  font-family: var(--lg-apple-display) !important;
+  font-family: var(--lg-font-display) !important;
   font-weight: 600 !important;
   letter-spacing: -0.015em !important;
   color: rgba(255, 255, 255, 0.96) !important;
@@ -2206,7 +2141,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_reactionChip_"] {
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   color: rgba(255, 255, 255, 0.92) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-variant-numeric: tabular-nums !important;
   transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease !important;
 }
@@ -2226,7 +2161,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_reactionChip_"][cla
 /* Expanded public chat info & comments sheet (_dockedPanel_1kaif_) — remove purple accents & polish controls */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] :is([class*="_infoCharName_"], [class*="_infoMetaUser_"]) {
   color: rgba(255, 255, 255, 0.92) !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] [class*="_infoAvatar_"] {
@@ -2246,7 +2181,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] [class*="_
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] button[type="submit"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] [class*="post" i][class*="btn" i] {
   border-radius: 9999px !important;
-  background: #0a84ff !important;
+  background: var(--lg-accent) !important;
   border: 1px solid rgba(120, 186, 255, 0.5) !important;
   color: #ffffff !important;
   font-weight: 600 !important;
@@ -2268,22 +2203,22 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_dockedPanel_"] textarea {
 
 /* Fix remaining Jura font leak on public chat "summoned" counter */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_counter_3g6pk_"] {
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-variant-numeric: tabular-nums !important;
 }
 
 /* Published chat summary card (_card_lixs0_) — frosted Tahoe glass */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_card_lixs0_"] {
-  background: var(--lg-card-surface) !important;
+  background: var(--lg-surface-card) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: 22px !important;
-  backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.75) !important;
-  -webkit-backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.75) !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.75) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     inset 0 -1px 0 rgba(255, 255, 255, 0.06),
     0 18px 44px rgba(0, 0, 0, 0.42) !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
 }
 
 /* Bottom action pills: favorite · N and summon the janitor */
@@ -2293,12 +2228,12 @@ html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_trigger_3g6pk_"] {
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
   border-radius: 9999px !important;
   color: rgba(255, 255, 255, 0.94) !important;
-  backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.75) !important;
-  -webkit-backdrop-filter: blur(var(--lg-jai-blur)) saturate(1.75) !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.75) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 10px 26px rgba(0, 0, 0, 0.34) !important;
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   transition: background-color 160ms ease, border-color 160ms ease, transform 140ms ease !important;
 }
 
@@ -2311,6 +2246,6 @@ html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_trigger_3g6pk_"]:ho
 
 html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_heartBtn_"] *,
 html[data-lg-jai="on"][data-lg-route="chat"] button[class*="_trigger_3g6pk_"] * {
-  font-family: var(--lg-apple-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-variant-numeric: tabular-nums !important;
 }

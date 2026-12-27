@@ -10,30 +10,7 @@
  * Also preserves creator custom HTML/CSS inside `[class*="_description_"]`.
  */
 
-html[data-lg-jai="on"][data-lg-route="character"] {
-  color-scheme: dark;
-  --lg-char-font: "SF Pro Text", "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  --lg-char-display: "SF Pro Rounded", "SF Pro Display", "Segoe UI Variable Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
-  --lg-char-surface: rgba(255, 255, 255, 0.08);
-  --lg-char-surface-strong: rgba(255, 255, 255, 0.12);
-  --lg-char-surface-hover: rgba(255, 255, 255, 0.14);
-  --lg-char-border: rgba(255, 255, 255, 0.22);
-  --lg-char-border-strong: rgba(255, 255, 255, 0.34);
-  --lg-char-highlight: rgba(255, 255, 255, 0.3);
-  --lg-char-shadow:
-    0 14px 40px rgba(0, 0, 0, 0.26),
-    0 2px 10px rgba(0, 0, 0, 0.14);
-  --lg-char-blur: 22px;
-}
-
-/* Material: Tinted gives deeper, more opaque smoked glass across character pages */
-html[data-lg-jai="on"][data-lg-route="character"][data-lg-material="tinted"] {
-  --lg-char-surface: rgba(16, 18, 26, 0.62);
-  --lg-char-surface-strong: rgba(12, 14, 22, 0.74);
-  --lg-char-surface-hover: rgba(24, 27, 38, 0.72);
-  --lg-char-border: rgba(255, 255, 255, 0.18);
-  --lg-char-border-strong: rgba(255, 255, 255, 0.28);
-}
+/* Design tokens (`--lg-*`) are defined once in src/styles/design-primitives.css */
 
 /* ============================================================================
  * 0. Clean Typography across character page UI chrome
@@ -54,14 +31,14 @@ html[data-lg-jai="on"][data-lg-route="character"] [role="dialog"] *,
 html[data-lg-jai="on"][data-lg-route="character"] [role="menu"] *,
 html[data-lg-jai="on"][data-lg-route="character"] [role="tooltip"] *,
 html[data-lg-jai="on"][data-lg-route="character"] :is(div, p, span, a, label, button, strong, b, em, small, time, li, input, textarea):not([class*="_description_"]):not([class*="_description_"] *):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *) {
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] h1:not([class*="_description_"] *),
 html[data-lg-jai="on"][data-lg-route="character"] h2:not([class*="_description_"] *),
 html[data-lg-jai="on"][data-lg-route="character"] h3:not([class*="_description_"] *),
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_header_13utz_"] {
-  font-family: var(--lg-char-display) !important;
+  font-family: var(--lg-font-display) !important;
   letter-spacing: -0.02em !important;
 }
 
@@ -335,7 +312,7 @@ html[data-lg-jai="on"][data-lg-route="character"][data-lg-material="tinted"] [ro
 
 /* Confirmation dialog header, warning callouts & primary/secondary/destructive button hierarchy */
 html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-modal__content, [role="alertdialog"], [role="dialog"]:not([data-glass-popup])) .chakra-modal__header {
-  font-family: var(--lg-char-display) !important;
+  font-family: var(--lg-font-display) !important;
   font-size: 18px !important;
   font-weight: 600 !important;
   letter-spacing: -0.02em !important;
@@ -399,7 +376,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-modal__content, [r
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-modal__content, [role="alertdialog"], [role="dialog"]:not([data-glass-popup])) .chakra-modal__footer button:last-of-type:not([class*="cancel" i]) {
-  background: #0a84ff !important;
+  background: var(--lg-accent) !important;
   border-color: rgba(120, 186, 255, 0.52) !important;
   color: #ffffff !important;
   font-weight: 600 !important;
@@ -445,24 +422,24 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menuitem, [r
   border-radius: 14px !important;
   background: transparent !important;
   box-shadow: none !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 14px !important;
   font-weight: 500 !important;
   letter-spacing: -0.01em !important;
   color: rgba(255, 255, 255, 0.9) !important;
   transition:
-    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms var(--lg-ease-out),
+    box-shadow 160ms var(--lg-ease-out),
     color 160ms ease,
-    transform 120ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-  animation: lg-menu-item-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform 120ms var(--lg-ease-out) !important;
+  animation: lg-menu-item-in 240ms var(--lg-ease-out) both;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):not(:first-child) svg {
   width: 17px !important;
   height: 17px !important;
   opacity: 0.82;
-  transition: opacity 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: opacity 150ms ease, transform 180ms var(--lg-ease-out) !important;
 }
 
 /* Preserve natural size of the `janitor+` brand logo SVG in the menu header */
@@ -545,7 +522,7 @@ html[data-lg-jai="on"] [class*="_modal_4i2wy_"] {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 24px 64px rgba(0, 0, 0, 0.52) !important;
-  font-family: var(--lg-char-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif) !important;
+  font-family: var(--lg-font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif) !important;
 }
 
 html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_handle_4i2wy_"] {
@@ -554,7 +531,7 @@ html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_handle_4i2wy_"] {
 
 /* Primary pink-magenta buttons (`+ New persona`, `Done`) -> Apple System Blue (#0A84FF) */
 html[data-lg-jai="on"] [class*="_modal_4i2wy_"] :is(button[class*="_createBtn_y5n6g_"], button[class*="_saveButton_1l5g1_"], button[class*="_btnPrimary_1fl1d_"]) {
-  background: #0a84ff !important;
+  background: var(--lg-accent) !important;
   background-image: none !important;
   border: 1px solid rgba(120, 186, 255, 0.5) !important;
   border-radius: 9999px !important;
@@ -567,7 +544,7 @@ html[data-lg-jai="on"] [class*="_modal_4i2wy_"] :is(button[class*="_createBtn_y5
 }
 
 html[data-lg-jai="on"] [class*="_modal_4i2wy_"] :is(button[class*="_createBtn_y5n6g_"], button[class*="_saveButton_1l5g1_"], button[class*="_btnPrimary_1fl1d_"]):hover {
-  background: #2e96ff !important;
+  background: var(--lg-accent-hover) !important;
   transform: translateY(-1px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.42),
@@ -681,7 +658,7 @@ html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  animation: lg-char-rise 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: lg-char-rise 340ms var(--lg-ease-out) both;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] img.avatar-image {
@@ -751,7 +728,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
   border-radius: 9999px !important;
   color: rgba(255, 255, 255, 0.92) !important;
   padding: 4px 12px !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 12.5px !important;
   font-weight: 500 !important;
   line-height: 1.25 !important;
@@ -793,7 +770,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
 ):not([class*="_description_"] *) {
   border-radius: 9999px !important;
   padding: 4px 12px !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 12.5px !important;
   font-weight: 500 !important;
   line-height: 1.25 !important;
@@ -820,20 +797,20 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
  * ============================================================================ */
 
 html[data-lg-jai="on"][data-lg-route="character"] a[href*="/lorebooks/"] {
-  background: var(--lg-char-surface) !important;
+  background: var(--lg-surface-control) !important;
   backdrop-filter: blur(18px) saturate(1.6) !important;
   -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
-  border: 1px solid var(--lg-char-border) !important;
+  border: 1px solid var(--lg-border) !important;
   border-radius: 20px !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
     0 8px 24px rgba(0, 0, 0, 0.24) !important;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease !important;
+  transition: transform 200ms var(--lg-ease-out), border-color 200ms ease, background-color 200ms ease !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] a[href*="/lorebooks/"]:hover {
-  background: var(--lg-char-surface-hover) !important;
-  border-color: var(--lg-char-border-strong) !important;
+  background: var(--lg-surface-control-hover) !important;
+  border-color: var(--lg-border-strong) !important;
   transform: translateY(-2px);
 }
 
@@ -843,10 +820,10 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordi
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] {
-  background: var(--lg-char-surface) !important;
+  background: var(--lg-surface-control) !important;
   backdrop-filter: blur(18px) saturate(1.6) !important;
   -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
-  border: 1px solid var(--lg-char-border) !important;
+  border: 1px solid var(--lg-border) !important;
   border-radius: 18px !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
@@ -856,8 +833,8 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordi
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"]:hover {
-  background: var(--lg-char-surface-hover) !important;
-  border-color: var(--lg-char-border-strong) !important;
+  background: var(--lg-surface-control-hover) !important;
+  border-color: var(--lg-border-strong) !important;
 }
 
 /* Strip ALL native inner borders/fills/gradients/pseudo-elements inside accordion headers */
@@ -886,7 +863,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordi
 /* Refined typography on accordion headers (clean medium-semibold, not chunky heavy uppercase) */
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] button,
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] button * {
-  font-family: var(--lg-char-display) !important;
+  font-family: var(--lg-font-display) !important;
   font-weight: 500 !important;
   font-size: 13.5px !important;
   letter-spacing: 0.04em !important;
@@ -894,7 +871,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordi
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] button svg {
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: transform 200ms var(--lg-ease-out) !important;
 }
 
 /* Muted / compact state for empty `0 ТОКЕНОВ` / `0 TOKENS` character definition blocks */
@@ -921,8 +898,8 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordi
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] [role="region"] > *,
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] .chakra-collapse > * {
   transition:
-    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 300ms var(--lg-ease-out),
+    filter 300ms var(--lg-ease-out);
 }
 
 /* ============================================================================
@@ -934,7 +911,7 @@ html[data-lg-jai="on"][data-lg-route="character"] textarea {
   background: rgba(255, 255, 255, 0.08) !important;
   backdrop-filter: blur(18px) saturate(1.6) !important;
   -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
-  border: 1px solid var(--lg-char-border) !important;
+  border: 1px solid var(--lg-border) !important;
   border-radius: 18px !important;
   color: rgba(255, 255, 255, 0.95) !important;
   box-shadow:
@@ -1036,7 +1013,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_isbad_"] button
   background-image: none !important;
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
   color: rgba(255, 255, 255, 0.92) !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-weight: 500 !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
@@ -1056,7 +1033,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_isbad_"] a[href
 /* Main character hero card title & author (replace native pink/purple text) */
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_title_isbad_"] {
   color: rgba(255, 255, 255, 0.96) !important;
-  font-family: var(--lg-char-display) !important;
+  font-family: var(--lg-font-display) !important;
   letter-spacing: -0.02em !important;
   line-height: 1.25 !important;
   padding-inline: 18px !important;
@@ -1083,7 +1060,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
   background-image: none !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   color: rgba(255, 255, 255, 0.94) !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
@@ -1132,7 +1109,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_isbad_"] a[href
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_heading_13utz_"],
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_heading_kkcf6_"] {
   color: rgba(255, 255, 255, 0.92) !important;
-  font-family: var(--lg-char-display) !important;
+  font-family: var(--lg-font-display) !important;
   letter-spacing: -0.015em !important;
 }
 
@@ -1155,7 +1132,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_description_isbad_"]
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
     0 12px 30px rgba(0, 0, 0, 0.28) !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
   color: rgba(255, 255, 255, 0.9) !important;
 }
 
@@ -1251,7 +1228,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp
     0 10px 26px rgba(0, 0, 0, 0.28) !important;
   padding-bottom: 4px !important;
   overflow: hidden !important;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease, background-color 150ms ease !important;
+  transition: transform 180ms var(--lg-ease-out), border-color 150ms ease, background-color 150ms ease !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper[class*="_wrapperDefault_"] {
@@ -1298,7 +1275,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp
 
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-avatar {
   border-radius: 13px !important;
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: transform 320ms var(--lg-ease-out) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper:hover .pp-cc-avatar {
@@ -1311,7 +1288,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp
   font-size: 14px !important;
   font-weight: 500 !important;
   letter-spacing: -0.015em !important;
-  font-family: var(--lg-char-display) !important;
+  font-family: var(--lg-font-display) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] :is(
@@ -1420,7 +1397,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_actions_kkcf6_"] [cl
   backdrop-filter: blur(18px) saturate(1.6) !important;
   -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_actions_kkcf6_"] button[class*="_buttonRed_"] {
@@ -1431,7 +1408,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_actions_kkcf6_"] but
   backdrop-filter: blur(18px) saturate(1.6) !important;
   -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_formControl_1fzes_"] button {
@@ -1439,7 +1416,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_formControl_1fzes_"]
   border: 1px solid rgba(120, 186, 255, 0.5) !important;
   border-radius: 9999px !important;
   color: #ffffff !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-weight: 600 !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
@@ -1463,7 +1440,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(.react-select__control, [c
   backdrop-filter: blur(18px) saturate(1.6) !important;
   -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
   transition: background-color 140ms ease, border-color 140ms ease !important;
 }
 
@@ -1520,7 +1497,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(.react-select__option, [cl
   padding: 8px 12px !important;
   background: transparent !important;
   color: rgba(255, 255, 255, 0.88) !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 13.5px !important;
   font-weight: 500 !important;
   cursor: pointer !important;
@@ -1544,7 +1521,7 @@ html[data-lg-jai="on"][data-lg-route="character"] button[class*="_loadMore_"] {
   background-image: none !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   color: rgba(255, 255, 255, 0.94) !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-weight: 500 !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
   transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease !important;
@@ -1577,7 +1554,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoMarkdow
   border-radius: 0 0 18px 18px !important;
   box-shadow: none !important;
   padding: 14px 16px !important;
-  font-family: var(--lg-char-font) !important;
+  font-family: var(--lg-font-sans) !important;
   font-size: 13.5px !important;
   line-height: 1.55 !important;
   color: rgba(255, 255, 255, 0.88) !important;
@@ -1596,12 +1573,12 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_lixs0_"] {
   -webkit-backdrop-filter: blur(20px) saturate(1.75) !important;
   border: 1px solid rgba(255, 255, 255, 0.17) !important;
   border-radius: 20px !important;
-  font-family: var(--lg-char-font, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif) !important;
+  font-family: var(--lg-font-sans, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 14px 36px rgba(0, 0, 0, 0.34),
     0 2px 8px rgba(0, 0, 0, 0.18) !important;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease !important;
+  transition: transform 220ms var(--lg-ease-out), border-color 200ms ease, background-color 200ms ease !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_lixs0_"]:hover {
@@ -1616,7 +1593,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_lixs0_"] :is(
   [class*="_description_lixs0_"],
   [class*="_stat_lixs0_"]
 ) {
-  font-family: var(--lg-char-font, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif) !important;
+  font-family: var(--lg-font-sans, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif) !important;
 }
 
 /* ============================================================================

@@ -7,7 +7,7 @@
 
 ## Commands
 - `npm run typecheck` — `tsc --noEmit`
-- `npm test` — `vitest run` (10 files / 59 tests)
+- `npm test` — `vitest run` (12 files / 74 tests, incl. `tests/design-system-invariants.test.ts`)
 - `npm run build:chrome` — builds `.output/chrome-mv3/manifest.json` (1.65 MB)
 - `npm run build:firefox` — builds `.output/firefox-mv2/manifest.json` (1.65 MB, `gecko.id: liquid-glass@janitorai.local`, `gecko_android >= 128.0`)
 - `npm run build:userscript` — builds single-file `.output/userscript/janitorai-liquid-glass.user.js` (1.21 MB, Safari iOS Userscripts/Stay)
