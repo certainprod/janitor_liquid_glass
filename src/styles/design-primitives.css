@@ -1,0 +1,584 @@
+/*
+ * JanitorAI Tahoe Liquid Glass — Base Semantic Design Primitives
+ *
+ * Loaded AFTER overlay.css and BEFORE route-specific skins
+ * (chat-skin.css, character-skin.css, site-skin.css, mobile-skin.css).
+ *
+ * Contract: docs/design-system.md
+ * - Uses `html[data-lg-jai="on"] :where(...)` so specificity stays at (0, 1, 1):
+ *   strong enough to style new/unmapped JanitorAI sections automatically, yet
+ *   always yielding to route skins and creator inline styles.
+ * - Zero artificial linear background gradients.
+ * - Never touches chat virtualizer (`_messageDisplayWrapper_`, `_scroller_`),
+ *   creator HTML (`_description_`), WebGL2 portals (`[data-lg-overlay-root]`,
+ *   `[data-lg-portal-slot]`, `[data-glass-popup]`), or Cloudflare Turnstile.
+ * - Prevents adjacent/nested `backdrop-filter` stacking to avoid compositor flicker.
+ */
+
+/* ============================================================================
+ * 1. Unified Design Tokens (`--lg-*`)
+ * ============================================================================ */
+
+html[data-lg-jai="on"] {
+  color-scheme: dark;
+
+  /* Typography */
+  --lg-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text",
+    "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --lg-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded",
+    "Segoe UI Variable Display", "Helvetica Neue", system-ui, sans-serif;
+  --lg-font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Readable text & placeholder contrast on dark frosted glass (WCAG AA) */
+  --lg-text-primary: rgba(255, 255, 255, 0.95);
+  --lg-text-secondary: rgba(255, 255, 255, 0.76);
+  --lg-text-muted: rgba(255, 255, 255, 0.58);
+  --lg-placeholder: rgba(255, 255, 255, 0.56);
+
+  /* Brand & semantic accents (Apple System Blue) */
+  --lg-accent: #0a84ff;
+  --lg-accent-hover: #2e96ff;
+  --lg-accent-text: #64b5ff;
+  --lg-accent-tint: rgba(10, 132, 255, 0.2);
+  --lg-accent-border: rgba(10, 132, 255, 0.54);
+  --lg-focus-ring: #64b5ff;
+  --lg-danger: #ff453a;
+  --lg-danger-tint: rgba(255, 69, 58, 0.18);
+  --lg-danger-border: rgba(255, 105, 97, 0.44);
+  --lg-success: #30d158;
+  --lg-warning: #ff9f0a;
+
+  /* Glass surfaces (Clear default) */
+  --lg-surface-subtle: rgba(255, 255, 255, 0.055);
+  --lg-surface-control: rgba(255, 255, 255, 0.08);
+  --lg-surface-control-hover: rgba(255, 255, 255, 0.14);
+  --lg-surface-input: rgba(255, 255, 255, 0.07);
+  --lg-surface-input-focus: rgba(255, 255, 255, 0.11);
+  --lg-surface-card: rgba(16, 19, 28, 0.52);
+  --lg-surface-chrome: rgba(24, 28, 40, 0.56);
+  --lg-surface-overlay: rgba(16, 20, 30, 0.84);
+
+  /* Specular glass borders & rims */
+  --lg-border: rgba(255, 255, 255, 0.17);
+  --lg-border-strong: rgba(255, 255, 255, 0.3);
+  --lg-rim-top: rgba(255, 255, 255, 0.24);
+  --lg-rim-bottom: rgba(255, 255, 255, 0.08);
+
+  /* Elevation shadows */
+  --lg-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.22);
+  --lg-shadow-md: 0 14px 36px rgba(0, 0, 0, 0.34), 0 2px 8px rgba(0, 0, 0, 0.18);
+  --lg-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.48), 0 4px 16px rgba(0, 0, 0, 0.24);
+  --lg-shadow-accent: 0 6px 18px rgba(10, 132, 255, 0.34);
+
+  /* Blur & saturation budget */
+  --lg-blur-surface: 20px;
+  --lg-blur-overlay: 26px;
+  --lg-sat: 1.75;
+
+  /* Geometry & radii */
+  --lg-radius-xs: 10px;
+  --lg-radius-sm: 12px;
+  --lg-radius-md: 14px;
+  --lg-radius-lg: 18px;
+  --lg-radius-xl: 22px;
+  --lg-radius-sheet: 26px;
+  --lg-radius-pill: 9999px;
+
+  /* Motion */
+  --lg-ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --lg-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --lg-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --lg-dur-fast: 140ms;
+  --lg-dur-base: 200ms;
+  --lg-dur-slow: 280ms;
+
+  accent-color: var(--lg-accent);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Material: Tinted smoked glass */
+html[data-lg-jai="on"][data-lg-material="tinted"] {
+  --lg-text-primary: rgba(255, 255, 255, 0.96);
+  --lg-text-secondary: rgba(255, 255, 255, 0.78);
+  --lg-text-muted: rgba(255, 255, 255, 0.62);
+  --lg-placeholder: rgba(255, 255, 255, 0.58);
+  --lg-surface-subtle: rgba(14, 17, 26, 0.62);
+  --lg-surface-control: rgba(18, 21, 32, 0.72);
+  --lg-surface-control-hover: rgba(28, 32, 46, 0.82);
+  --lg-surface-input: rgba(12, 15, 24, 0.76);
+  --lg-surface-input-focus: rgba(18, 22, 34, 0.86);
+  --lg-surface-card: rgba(12, 14, 22, 0.76);
+  --lg-surface-chrome: rgba(12, 15, 24, 0.82);
+  --lg-surface-overlay: rgba(10, 12, 20, 0.92);
+  --lg-border: rgba(255, 255, 255, 0.2);
+  --lg-border-strong: rgba(255, 255, 255, 0.32);
+  --lg-rim-top: rgba(255, 255, 255, 0.2);
+  --lg-rim-bottom: rgba(255, 255, 255, 0.06);
+}
+
+/* Glass intensity presets */
+html[data-lg-jai="on"][data-lg-blur="soft"] {
+  --lg-blur-surface: 10px;
+  --lg-blur-overlay: 14px;
+  --lg-sat: 1.4;
+}
+
+html[data-lg-jai="on"][data-lg-blur="deep"] {
+  --lg-blur-surface: 32px;
+  --lg-blur-overlay: 36px;
+  --lg-sat: 1.95;
+}
+
+/* Lite & mobile blur budgets */
+html[data-lg-jai="on"][data-lg-mode="lite"] {
+  --lg-blur-surface: 10px;
+  --lg-blur-overlay: 14px;
+  --lg-sat: 1.45;
+}
+
+html[data-lg-jai="on"][data-lg-mobile="on"]:not([data-lg-blur="soft"]):not([data-lg-blur="deep"]) {
+  --lg-blur-surface: 14px;
+  --lg-blur-overlay: 20px;
+  --lg-sat: 1.6;
+}
+
+/* ============================================================================
+ * 2. Typography & Inline Semantics
+ * ============================================================================ */
+
+html[data-lg-jai="on"] :where(h1, h2, h3, h4):not([style*="font-family"]):not([class*="_description_"] *):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *) {
+  font-family: var(--lg-font-display);
+  letter-spacing: -0.02em;
+  color: var(--lg-text-primary);
+}
+
+html[data-lg-jai="on"] :where(code, pre):not([class*="_description_"] *):not([data-lg-overlay-root] *) {
+  font-family: var(--lg-font-mono);
+}
+
+html[data-lg-jai="on"] :where(pre):not([class*="_description_"] *):not([data-lg-overlay-root] *) {
+  background-color: var(--lg-surface-subtle);
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius-md);
+  color: var(--lg-text-primary);
+}
+
+html[data-lg-jai="on"] :where(kbd):not([class*="_description_"] *):not([data-lg-overlay-root] *) {
+  font-family: var(--lg-font-sans);
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--lg-border);
+  background-color: var(--lg-surface-subtle);
+  color: var(--lg-text-secondary);
+}
+
+html[data-lg-jai="on"] :where(hr):not([class*="_description_"] *):not([data-lg-overlay-root] *) {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================================================
+ * 3. Accessible Focus Ring & Forced Colors
+ * ============================================================================ */
+
+html[data-lg-jai="on"] :where(
+  a[href],
+  button,
+  summary,
+  input,
+  textarea,
+  select,
+  [role="button"],
+  [role="tab"],
+  [role="switch"],
+  [role="menuitem"],
+  [role="option"],
+  [tabindex]:not([tabindex="-1"])
+):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]):focus-visible {
+  outline: 2px solid var(--lg-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  html[data-lg-jai="on"] :where(
+    a[href],
+    button,
+    summary,
+    input,
+    textarea,
+    select,
+    [role="button"],
+    [role="tab"],
+    [role="switch"],
+    [role="menuitem"],
+    [role="option"]
+  ):focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================================
+ * 4. Buttons & Interactive Controls (No nested backdrop-filter)
+ * ============================================================================ */
+
+html[data-lg-jai="on"] :where(button):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]):not([data-glass-popup] *):not([class*="_description_"] *):not([class*="_messageDisplayWrapper_"] *):not([role="switch"]):not([role="tab"]):not([role="menuitem"]):not([role="option"]) {
+  font-family: var(--lg-font-sans);
+  transition:
+    background-color var(--lg-dur-fast) ease,
+    border-color var(--lg-dur-fast) ease,
+    color var(--lg-dur-fast) ease,
+    box-shadow var(--lg-dur-fast) ease,
+    transform var(--lg-dur-fast) var(--lg-ease-out);
+}
+
+html[data-lg-jai="on"] :where(button[type="submit"]):not(header *):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]):not([class*="_description_"] *):not([class*="_messageDisplayWrapper_"] *) {
+  border-radius: var(--lg-radius-pill);
+  background-color: var(--lg-accent);
+  background-image: none;
+  border: 1px solid rgba(130, 192, 255, 0.52);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    var(--lg-shadow-accent);
+}
+
+html[data-lg-jai="on"] :where(button[type="submit"]:hover:not(:disabled)):not(header *):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]):not([class*="_description_"] *):not([class*="_messageDisplayWrapper_"] *) {
+  background-color: var(--lg-accent-hover);
+}
+
+html[data-lg-jai="on"] :where(button:disabled, button[aria-disabled="true"]):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]) {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* ============================================================================
+ * 5. Inputs, Textareas, Selects & Form Controls
+ * ============================================================================ */
+
+html[data-lg-jai="on"] :where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]),
+  textarea,
+  select
+):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]):not([class*="_description_"] *):not(.cf-turnstile *):not([class*="turnstile" i] *) {
+  font-family: var(--lg-font-sans);
+  background-color: var(--lg-surface-input);
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius-md);
+  color: var(--lg-text-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition:
+    background-color var(--lg-dur-fast) ease,
+    border-color var(--lg-dur-fast) ease,
+    box-shadow var(--lg-dur-fast) ease;
+}
+
+html[data-lg-jai="on"] :where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]),
+  textarea,
+  select
+):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]):not([class*="_description_"] *):hover:not(:disabled) {
+  border-color: var(--lg-border-strong);
+}
+
+html[data-lg-jai="on"] :where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]),
+  textarea,
+  select
+):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]):not([class*="_description_"] *):focus {
+  background-color: var(--lg-surface-input-focus);
+  border-color: var(--lg-accent-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 3px var(--lg-accent-tint);
+}
+
+html[data-lg-jai="on"] :where(input, textarea):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *)::placeholder {
+  color: var(--lg-placeholder);
+  opacity: 1;
+}
+
+html[data-lg-jai="on"] :where(input:user-invalid, textarea:user-invalid, select:user-invalid, [aria-invalid="true"]):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *) {
+  border-color: var(--lg-danger-border);
+  box-shadow: 0 0 0 3px var(--lg-danger-tint);
+}
+
+/* Native checkbox, radio, range & progress */
+html[data-lg-jai="on"] :where(input[type="checkbox"], input[type="radio"], input[type="range"], progress):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *) {
+  accent-color: var(--lg-accent);
+}
+
+html[data-lg-jai="on"] :where(input[type="range"]):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *) {
+  cursor: pointer;
+}
+
+/* Semantic ARIA switches fallback (for pages without WebGL2 Switch bridge) */
+html[data-lg-jai="on"] :where([role="switch"]):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]):not([data-lg-replaced-switch="true"]) {
+  border-radius: var(--lg-radius-pill);
+  border: 1px solid var(--lg-border);
+  background-color: var(--lg-surface-control);
+  transition:
+    background-color var(--lg-dur-base) ease,
+    border-color var(--lg-dur-base) ease,
+    box-shadow var(--lg-dur-base) ease;
+}
+
+html[data-lg-jai="on"] :where(
+  [role="switch"][aria-checked="true"],
+  [role="switch"][data-checked],
+  [role="switch"][data-state="checked"]
+):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]):not([data-lg-replaced-switch="true"]) {
+  background-color: var(--lg-accent);
+  border-color: var(--lg-accent-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 10px rgba(10, 132, 255, 0.32);
+}
+
+/* ============================================================================
+ * 6. Tabs, Accordions (<details>) & Tables
+ * ============================================================================ */
+
+html[data-lg-jai="on"] :where([role="tablist"]):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]) {
+  background-color: var(--lg-surface-subtle);
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius-pill);
+  padding: 3px;
+  gap: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html[data-lg-jai="on"] :where([role="tab"]):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]) {
+  font-family: var(--lg-font-sans);
+  border-radius: var(--lg-radius-pill);
+  color: var(--lg-text-secondary);
+  transition:
+    background-color var(--lg-dur-fast) ease,
+    color var(--lg-dur-fast) ease,
+    box-shadow var(--lg-dur-fast) ease;
+}
+
+html[data-lg-jai="on"] :where([role="tab"]:hover):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]) {
+  color: var(--lg-text-primary);
+}
+
+html[data-lg-jai="on"] :where([role="tab"][aria-selected="true"]):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-host]) {
+  color: var(--lg-text-primary);
+  background-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 var(--lg-rim-top);
+}
+
+/* Native <details> / <summary> accordions */
+html[data-lg-jai="on"] :where(details):not([data-lg-overlay-root] *):not([class*="_description_"] *):not([class*="_messageDisplayWrapper_"] *) {
+  border-radius: var(--lg-radius-lg);
+  border: 1px solid var(--lg-border);
+  background-color: var(--lg-surface-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  transition: border-color var(--lg-dur-fast) ease, background-color var(--lg-dur-fast) ease;
+}
+
+html[data-lg-jai="on"] :where(details > summary):not([data-lg-overlay-root] *):not([class*="_description_"] *):not([class*="_messageDisplayWrapper_"] *) {
+  font-family: var(--lg-font-sans);
+  font-weight: 500;
+  color: var(--lg-text-primary);
+  cursor: pointer;
+}
+
+/* Data tables on new/analytics/billing views */
+html[data-lg-jai="on"] :where(table):not([data-lg-overlay-root] *):not([class*="_description_"] *) {
+  font-family: var(--lg-font-sans);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-lg-jai="on"] :where(th):not([data-lg-overlay-root] *):not([class*="_description_"] *) {
+  color: var(--lg-text-secondary);
+  font-weight: 600;
+}
+
+html[data-lg-jai="on"] :where(td):not([data-lg-overlay-root] *):not([class*="_description_"] *) {
+  color: var(--lg-text-primary);
+}
+
+/* ============================================================================
+ * 7. Floating Overlays: Menus, Listboxes, Tooltips, Dialogs & Popovers
+ *    Only the top-level overlay container carries `backdrop-filter`; nested
+ *    descendants never stack a second `backdrop-filter`.
+ * ============================================================================ */
+
+html[data-lg-jai="on"] :where(
+  [role="menu"],
+  [role="listbox"],
+  [role="tooltip"]
+):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-popup]):not([data-glass-host]):not([data-lg-select-menu="true"]) {
+  font-family: var(--lg-font-sans);
+  background-color: var(--lg-surface-overlay);
+  backdrop-filter: blur(var(--lg-blur-overlay)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur-overlay)) saturate(var(--lg-sat));
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius-lg);
+  color: var(--lg-text-primary);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    var(--lg-shadow-md);
+}
+
+html[data-lg-jai="on"] :where([role="menuitem"], [role="option"]):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-popup] *):not([data-lg-select-menu="true"] *) {
+  border-radius: var(--lg-radius-sm);
+  color: var(--lg-text-primary);
+  transition: background-color var(--lg-dur-fast) ease, color var(--lg-dur-fast) ease;
+}
+
+html[data-lg-jai="on"] :where(
+  [role="menuitem"]:hover,
+  [role="menuitem"][data-focus],
+  [role="option"]:hover,
+  [role="option"][data-highlighted]
+):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-popup] *):not([data-lg-select-menu="true"] *) {
+  background-color: var(--lg-surface-control-hover);
+  color: #ffffff;
+}
+
+html[data-lg-jai="on"] :where([role="option"][aria-selected="true"]):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-popup] *):not([data-lg-select-menu="true"] *) {
+  background-color: var(--lg-accent-tint);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Modal dialogs & native top-layer <dialog> / [popover] */
+html[data-lg-jai="on"] :where(
+  dialog,
+  [popover],
+  [role="dialog"],
+  [role="alertdialog"]
+):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([data-glass-popup]):not([data-glass-host]):not(.cf-turnstile):not([class*="turnstile" i]) {
+  font-family: var(--lg-font-sans);
+  background-color: var(--lg-surface-overlay);
+  backdrop-filter: blur(var(--lg-blur-overlay)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur-overlay)) saturate(var(--lg-sat));
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius-sheet);
+  color: var(--lg-text-primary);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    var(--lg-shadow-lg);
+}
+
+/* Native top-layer entry/exit transitions (Modern Web Guidance: Animate to/from Top Layer) */
+html[data-lg-jai="on"] :where(dialog, [popover]):not([data-lg-overlay-root] *):not([data-glass-popup]) {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--lg-dur-base);
+  transition-timing-function: var(--lg-ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-lg-jai="on"] :where(dialog, [popover]):not([data-lg-overlay-root] *):not([data-glass-popup]) {
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+html[data-lg-jai="on"] :where(dialog[open], [popover]:popover-open):not([data-lg-overlay-root] *):not([data-glass-popup]) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-lg-jai="on"] :where(dialog[open], [popover]:popover-open):not([data-lg-overlay-root] *):not([data-glass-popup]) {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@starting-style {
+  html[data-lg-jai="on"] :where(dialog[open], [popover]:popover-open):not([data-lg-overlay-root] *):not([data-glass-popup]) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    html[data-lg-jai="on"] :where(dialog[open], [popover]:popover-open):not([data-lg-overlay-root] *):not([data-glass-popup]) {
+      transform: translateY(8px) scale(0.96);
+    }
+  }
+}
+
+html[data-lg-jai="on"] :where(dialog::backdrop, [popover]::backdrop) {
+  background-color: rgba(4, 8, 16, 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: var(--lg-dur-base);
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+html[data-lg-jai="on"] :where(dialog[open]::backdrop, [popover]:popover-open::backdrop) {
+  background-color: rgba(4, 8, 16, 0.52);
+}
+
+@starting-style {
+  html[data-lg-jai="on"] :where(dialog[open]::backdrop, [popover]:popover-open::backdrop) {
+    background-color: rgba(4, 8, 16, 0);
+  }
+}
+
+/* ============================================================================
+ * 8. Anti-Flicker Guard: Never stack two backdrop-filter layers in contact
+ * ============================================================================ */
+
+html[data-lg-jai="on"] :where(
+  header,
+  dialog,
+  [popover],
+  [role="dialog"],
+  [role="alertdialog"],
+  [role="menu"],
+  [role="listbox"]
+) :where(
+  [role="menu"],
+  [role="listbox"],
+  [role="tooltip"],
+  [role="dialog"],
+  [role="alertdialog"]
+):not([data-lg-overlay-root] *):not([data-glass-popup]) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ============================================================================
+ * 9. Accessibility & Motion Preferences
+ * ============================================================================ */
+
+@media (pointer: coarse) {
+  html[data-lg-jai="on"] :where(
+    button,
+    select,
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"]
+  ):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *):not([class*="_messageDisplayWrapper_"] *) {
+    min-block-size: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-lg-jai="on"] :where(dialog, [popover]):not([data-lg-overlay-root] *):not([data-glass-popup]) {
+    transition-duration: 0.1s !important;
+    transform: none !important;
+  }
+
+  html[data-lg-jai="on"] :where(
+    button,
+    input,
+    textarea,
+    select,
+    details,
+    [role="switch"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"]
+  ) {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

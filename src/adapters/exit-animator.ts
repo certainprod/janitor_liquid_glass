@@ -9,7 +9,7 @@
  */
 
 const ANIMATED_POPUP_SELECTOR =
-  '[class*="_menuList_"], [class*="_accordionPanel_"], [class*="_popover_cmayf_"], [class*="_modalOverlay_1nhc3_"], .vertical-scroll-fade-mask, .chakra-menu__menu-list, .chakra-popover__content';
+  '[class*="_menuList_"], [class*="_accordionPanel_"], [class*="_popover_cmayf_"], [class*="_modalOverlay_1nhc3_"], [class*="_modal_1nl6c_"], .vertical-scroll-fade-mask, .chakra-menu__menu-list, .chakra-popover__content, .chakra-modal__content';
 
 function resolvePopupElement(el: HTMLElement): HTMLElement {
   if (el.classList.contains('vertical-scroll-fade-mask')) {
@@ -59,7 +59,11 @@ interface TrackedPopup {
 
 function getExitMotion(el: HTMLElement): { origin: string; slideY: number; centeredX: boolean } {
   const cls = typeof el.className === 'string' ? el.className : '';
-  if (cls.includes('_modalOverlay_1nhc3_')) {
+  if (
+    cls.includes('_modalOverlay_1nhc3_') ||
+    cls.includes('_modal_1nl6c_') ||
+    cls.includes('chakra-modal__content')
+  ) {
     return { origin: 'center center', slideY: 10, centeredX: false };
   }
   if (cls.includes('_accordionPanel_')) {
@@ -182,7 +186,10 @@ function spawnExitGhost(
   clone.setAttribute('data-glass-skip', '');
 
   const isModalOverlay =
-    typeof el.className === 'string' && el.className.includes('_modalOverlay_1nhc3_');
+    typeof el.className === 'string' &&
+    (el.className.includes('_modalOverlay_1nhc3_') ||
+      el.className.includes('_modal_1nl6c_') ||
+      el.className.includes('chakra-modal__content'));
 
   Object.assign(clone.style, {
     position: 'fixed',
@@ -199,7 +206,7 @@ function spawnExitGhost(
     transition: 'none',
     animation: 'none',
     pointerEvents: 'none',
-    zIndex: isModalOverlay ? '1400' : '39',
+    zIndex: isModalOverlay ? '3202' : '39',
     transformOrigin: origin,
   });
 

@@ -1,4 +1,5 @@
-const CARD_SELECTOR = '.pp-cc-wrapper, [class*="_chatCard_1qat4_"], [class*="_card_lixs0_"]';
+const CARD_SELECTOR =
+  '.pp-cc-wrapper, [class*="_chatCard_1qat4_"], [class*="_card_lixs0_"], [class*="_card_121dq_"], [class*="_card_1p3xh_"]';
 
 function prefersReducedMotion(): boolean {
   return (

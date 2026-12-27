@@ -9,6 +9,7 @@ import { installDetailsAnimator } from '@/adapters/details-animator';
 import { installCardSpotlight } from '@/adapters/card-spotlight';
 import { installPopupExitAnimator } from '@/adapters/exit-animator';
 import { installMobileEnvFlags } from '@/adapters/mobile-env';
+import { installNativeSelectGlass } from '@/adapters/native-select-glass';
 import { installPanelTransitions } from '@/adapters/panel-transitions';
 import { installScrollFadeObserver } from '@/adapters/scroll-fade';
 import { installSegmentedSliders } from '@/adapters/segmented-slider';
@@ -28,6 +29,7 @@ import {
 } from '@/storage/settings';
 import { GlassShellRoot } from '@/shell/GlassShellRoot';
 import '@/styles/overlay.css';
+import '@/styles/design-primitives.css';
 import '@/styles/chat-skin.css';
 import '@/styles/character-skin.css';
 import '@/styles/site-skin.css';
@@ -104,6 +106,7 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
   let stopCardSpotlight: (() => void) | null = null;
   let stopSegmentedSliders: (() => void) | null = null;
   let stopTagColorBridge: (() => void) | null = null;
+  let stopNativeSelectGlass: (() => void) | null = null;
 
   const clearDomFlags = () => {
     const html = document.documentElement;
@@ -198,6 +201,8 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
     stopSegmentedSliders = null;
     stopTagColorBridge?.();
     stopTagColorBridge = null;
+    stopNativeSelectGlass?.();
+    stopNativeSelectGlass = null;
     reactRoot?.unmount();
     reactRoot = null;
     hostEl?.remove();
@@ -274,6 +279,8 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
       stopCardSpotlight = null;
       stopTagColorBridge?.();
       stopTagColorBridge = null;
+      stopNativeSelectGlass?.();
+      stopNativeSelectGlass = null;
       if (currentSettings.renderMode === 'lite') {
         if (!stopSegmentedSliders) {
           stopSegmentedSliders = installSegmentedSliders();
@@ -295,9 +302,19 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
       if (!stopTagColorBridge) {
         stopTagColorBridge = installTagColorBridge();
       }
-      if (!stopCardSpotlight && currentRoute === 'catalog') {
+      if (!stopNativeSelectGlass) {
+        stopNativeSelectGlass = installNativeSelectGlass();
+      }
+      const useSpotlight =
+        currentRoute === 'catalog' ||
+        currentRoute === 'my_chats' ||
+        currentRoute === 'my_characters' ||
+        currentRoute === 'my_personas' ||
+        currentRoute === 'profile' ||
+        currentRoute === 'scripts';
+      if (!stopCardSpotlight && useSpotlight) {
         stopCardSpotlight = installCardSpotlight();
-      } else if (currentRoute !== 'catalog') {
+      } else if (!useSpotlight) {
         stopCardSpotlight?.();
         stopCardSpotlight = null;
       }

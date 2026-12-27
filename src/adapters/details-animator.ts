@@ -11,13 +11,13 @@
  */
 
 const SCOPE_SELECTOR =
-  '[class*="_accordionPanel_"], [class*="_messageDisplayWrapper_"], [class*="_description_"], .box';
+  '[class*="_accordionPanel_"], [class*="_messageDisplayWrapper_"], [class*="_description_"], [class*="_entryCard_b9f6y_"], .box';
 
 const SECTION_ACCORDION_SELECTOR =
   '[class*="_section_yisgr_"], [class*="_container_ajdre_"]';
 
 const CHAR_ACCORDION_ITEM_SELECTOR =
-  `[class*="_characterInfoAccordionItem_"], ${SECTION_ACCORDION_SELECTOR}`;
+  `[class*="_characterInfoAccordionItem_"], [class*="_accordionCard_oustq_"], ${SECTION_ACCORDION_SELECTOR}`;
 
 function isSectionAccordion(item: HTMLElement): boolean {
   return item.matches(SECTION_ACCORDION_SELECTOR);

@@ -26,7 +26,11 @@ export function GlassShellRoot({
 }: GlassShellRootProps) {
   const useWebglBridges =
     settings.renderMode === 'webgl' && (route === 'chat' || route === 'character');
-  const useSiteSwitches = route !== 'chat' && route !== 'character' && route !== 'other';
+  const useSiteSwitches =
+    settings.renderMode === 'webgl' &&
+    route !== 'chat' &&
+    route !== 'character' &&
+    route !== 'other';
 
   return (
     <>

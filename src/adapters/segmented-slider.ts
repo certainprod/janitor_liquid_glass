@@ -75,6 +75,22 @@ const SLIDER_SPECS: SliderSpec[] = [
     orientation: 'vertical',
     hoverMode: true,
   },
+  {
+    containerSelector: '[class*="_container_14au1_"]',
+    activeSelector: 'button[class*="_tabButton_14au1_"][class*="_active_14au1_"], button[aria-selected="true"]',
+  },
+  {
+    containerSelector: '[class*="_tabs_ghfyg_"]',
+    activeSelector: 'button[class*="_tab_ghfyg_"][class*="_activeTab_ghfyg_"], button[aria-selected="true"]',
+  },
+  {
+    containerSelector: '[class*="_viewToggle_b9f6y_"]',
+    activeSelector: 'button[class*="_viewButton_b9f6y_"][class*="_active_b9f6y_"], button[aria-pressed="true"]',
+  },
+  {
+    containerSelector: '[class*="_tablistEnclosed_7ragp_"]',
+    activeSelector: 'button[class*="_tabEnclosedSm_7ragp_"][aria-selected="true"]',
+  },
 ];
 
 const THUMB_CLASS = 'lg-sliding-thumb';
