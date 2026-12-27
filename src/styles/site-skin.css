@@ -554,11 +554,13 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   }
 }
 
-/* Make the inner bar transparent so the frosted header shows cleanly */
+/* Make the inner bar transparent without nested backdrop-filter so the frosted header shows cleanly */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header [class*="_bar_1vqwy_"],
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header .pp-top-bar {
   background: transparent !important;
   background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   padding-inline: 16px !important;
 }
 
@@ -2969,6 +2971,19 @@ html[data-lg-jai="on"][data-lg-route="profile"] .pp-uc-background :is(
   border-radius: 26px !important;
 }
 
+/* Anti-flicker: profile options menu mounts inside blurred `.pp-uc-background`, so never nest backdrop-filter */
+html[data-lg-jai="on"][data-lg-route="profile"] .pp-uc-background :is(
+  .pp-uc-options-menu-list,
+  .chakra-menu__menu-list,
+  [role="menu"],
+  [role="listbox"],
+  [role="tooltip"]
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: var(--lg-surface-overlay) !important;
+}
+
 html[data-lg-jai="on"][data-lg-route="profile"] :is(
   .pp-uc-background span,
   .pp-uc-background div,
@@ -3585,6 +3600,30 @@ html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_card_121dq_"][class*="
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
     0 6px 20px rgba(10, 132, 255, 0.22) !important;
+}
+
+/* Script card header: allow wrapping on narrow grid cards so titles never break mid-word next to Lorebook badge */
+html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_card_121dq_"] [class*="_cardHeader_121dq_"] {
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px 8px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_card_121dq_"] [class*="_cardTitle_121dq_"] {
+  flex: 1 1 150px !important;
+  min-width: 0 !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_card_121dq_"] [class*="_typeBadge_121dq_"] {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_card_121dq_"] button[class*="_renameButton_121dq_"] {
+  margin-left: auto !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="scripts"] :is(

@@ -533,13 +533,18 @@ html[data-lg-jai="on"] :where(
   [role="dialog"],
   [role="alertdialog"],
   [role="menu"],
-  [role="listbox"]
+  [role="listbox"],
+  .pp-uc-background,
+  [class*="_headerContainer_"],
+  [data-chat-composer="true"]
 ) :where(
   [role="menu"],
   [role="listbox"],
   [role="tooltip"],
   [role="dialog"],
-  [role="alertdialog"]
+  [role="alertdialog"],
+  [class*="_accordionPanel_"],
+  [class*="_bar_1vqwy_"]
 ):not([data-lg-overlay-root] *):not([data-glass-popup]) {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
