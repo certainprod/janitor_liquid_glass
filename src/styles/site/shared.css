@@ -1,0 +1,1329 @@
+/*
+ * Adaptive Liquid Glass CSS skin for all JanitorAI site routes
+ * (catalog, my_chats, my_characters, my_personas, create_character,
+ *  scripts, profile, settings, media, plus).
+ *
+ * Scoped strictly via `:not([data-lg-route="chat"]):not([data-lg-route="character"])`
+ * so existing chat-skin.css and character-skin.css remain untouched.
+ *
+ * Design rules:
+ * - Zero artificial linear background gradients.
+ * - Preserve native page background & creator custom profile backgrounds.
+ * - Keep inner inputs transparent inside glass outer pill wrappers.
+ */
+
+/* Design tokens (`--lg-*`) are defined once in src/styles/design-primitives.css */
+
+/* Tahoe backdrop base (preserve creator profile backgrounds) */
+html[data-lg-jai="on"][data-lg-site-backdrop="tahoe"] {
+  background-color: #040812 !important;
+}
+
+html[data-lg-jai="on"][data-lg-site-backdrop] body,
+html[data-lg-jai="on"][data-lg-site-backdrop] #root,
+html[data-lg-jai="on"][data-lg-site-backdrop] [class*="_wrapper_13xo6_"],
+html[data-lg-jai="on"][data-lg-site-backdrop] [class*="_viewport_1fn9h_"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+
+/* Global SF Pro typography across tooltips, popovers, counters, pagination, headers, react-select & controls (replaces native Jura) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  [role="tooltip"],
+  [role="tooltip"] *,
+  .chakra-tooltip,
+  .chakra-tooltip *,
+  .chakra-text,
+  .pp-top-bar-title,
+  .profile-top-bar-title,
+  [class*="_tooltip"],
+  [class*="_tooltip"] *,
+  [data-popper-placement],
+  [data-popper-placement] *,
+  .pp-cc-chats,
+  .pp-cc-chats *,
+  .pp-pg-total,
+  .pp-pg-total *,
+  .pp-pg-page-button,
+  .react-select__placeholder,
+  .react-select__single-value,
+  .react-select__input,
+  .react-select__option
+) {
+  font-family: var(--lg-font-sans) !important;
+  letter-spacing: -0.01em;
+}
+
+/* Calm SF Pro font-weight hierarchy across UI chrome (prevents native Jura bold from rendering as chunky SF Bold) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
+  [role="tooltip"],
+  [role="tooltip"] *,
+  .chakra-tooltip,
+  .chakra-tooltip *,
+  [class*="_tooltip"],
+  [class*="_tooltip"] *,
+  .profile-character-card-stats-tooltip
+) {
+  font-weight: 400 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .pp-cc-ribbon-wrap,
+  .pp-cc-ribbon-wrap *,
+  .pp-cc-chats,
+  .pp-cc-chats *,
+  .pp-cc-tokens-count,
+  .pp-cc-tags-item,
+  .pp-cc-tags-custom,
+  button[class*="_tag_fgxac_"],
+  .pp-pg-page-button,
+  .pp-pg-total,
+  .pp-pg-total *
+) {
+  font-weight: 400 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(strong, b):not([style*="font-family"]) {
+  font-weight: 600 !important;
+}
+
+/* Notifications page (/notifications) — Tahoe Liquid Glass surface & clean hierarchy */
+html[data-lg-jai="on"][data-lg-route="notifications"] main :is(h1, h2) {
+  font-family: var(--lg-font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="notifications"] main :is([class*="list" i], [class*="container" i], [class*="card" i]) {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="notifications"] main :is([class*="_list_" i], [class*="notificationsList" i], [role="list"]) {
+  background: var(--lg-surface-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 22px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 14px 36px rgba(0, 0, 0, 0.3) !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="notifications"] main a[href*="/profiles/"],
+html[data-lg-jai="on"][data-lg-route="notifications"] main [class*="username" i] {
+  color: #70b5ff !important;
+  font-weight: 500 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  p,
+  label,
+  span,
+  a,
+  button,
+  li,
+  td,
+  th
+):not(code):not(pre):not(kbd):not([style*="font-family"]) {
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  h1,
+  h2,
+  h3,
+  h4
+):not([style*="font-family"]) {
+  font-family: var(--lg-font-display) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .react-select__placeholder {
+  color: rgba(255, 255, 255, 0.56) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  input,
+  textarea
+)::placeholder {
+  color: rgba(255, 255, 255, 0.56) !important;
+}
+
+/* Hide clunky native vertical divider in react-select controls */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .react-select__indicator-separator {
+  display: none !important;
+}
+
+/* Redesign react-select multi-value chips (e.g. Blocked tags in /profile-settings) -> clean macOS Tahoe pills */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .react-select__control:has(.react-select__multi-value) {
+  border-radius: 18px !important;
+  padding: 6px 8px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .react-select__multi-value {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  padding: 2px 4px 2px 10px !important;
+  margin: 3px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  transition: background-color 160ms ease, border-color 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .react-select__multi-value:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .react-select__multi-value__label {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  padding: 1px 4px 1px 0 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .react-select__multi-value__remove {
+  border-radius: 9999px !important;
+  color: rgba(255, 255, 255, 0.56) !important;
+  margin-left: 2px !important;
+  transition: background-color 160ms ease, color 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .react-select__multi-value__remove:hover {
+  background: rgba(255, 69, 58, 0.24) !important;
+  color: #ff6961 !important;
+}
+
+/* Settings modals (Update Email, Delete Profile) -> unified Tahoe inputs & pill buttons */
+html[data-lg-jai="on"][data-lg-route="settings"] :is(.chakra-modal__content, [role="dialog"]:not([data-glass-popup])) {
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] :is(.chakra-modal__content, [role="dialog"]:not([data-glass-popup])) input {
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] :is(.chakra-modal__content, [role="dialog"]:not([data-glass-popup])) input::placeholder {
+  color: rgba(255, 255, 255, 0.52) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] :is(.chakra-modal__content, [role="dialog"]:not([data-glass-popup])) button:not(.chakra-modal__close-btn) {
+  border-radius: 9999px !important;
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] :is(.chakra-modal__content, [role="dialog"]:not([data-glass-popup])) button[type="submit"]:disabled,
+html[data-lg-jai="on"][data-lg-route="settings"] :is(.chakra-modal__content, [role="dialog"]:not([data-glass-popup])) button[disabled] {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* P2 Global: neutralize remaining purple system accents (creator links, checkmarks, footer, spinner, badges) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  a.profile-character-card-creator-name-link,
+  span[class*="_mark_ova68_"],
+  span[class*="_mark_ova68_"] svg,
+  span[class*="_root_l8p4e_"],
+  span[class*="_wrapper_1tafp_"],
+  div[class*="_linksContainer_iuvhl_"],
+  div[class*="_linksContainer_iuvhl_"] a
+) {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  a.profile-character-card-creator-name-link,
+  div[class*="_linksContainer_iuvhl_"] a
+):hover {
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .carousel-scroll__spinner {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  border-top-color: var(--lg-accent) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) span.pp-cc-tags-item.pp-tag-limitless {
+  background: rgba(255, 255, 255, 0.09) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  border-radius: 9999px !important;
+}
+
+/* Catalog SF Pro unification for remaining Inter / Share Tech Mono labels */
+html[data-lg-jai="on"][data-lg-route="catalog"] :is(
+  [class*="_charPrefix_lixs0_"],
+  [class*="_charName_lixs0_"],
+  [class*="_description_lixs0_"],
+  [class*="_stat_lixs0_"],
+  .plus-shiny-username,
+  .pp-cc-tokens-count
+) {
+  font-family: var(--lg-font-sans) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* P2 my_chats: neutralize purple empty folders icon */
+html[data-lg-jai="on"][data-lg-route="my_chats"] [class*="_folderOnboarding_qdzcc_"] svg,
+html[data-lg-jai="on"][data-lg-route="my_chats"] [class*="_folderOnboarding_qdzcc_"] path {
+  color: rgba(255, 255, 255, 0.65) !important;
+  stroke: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* P2 plus: Apple System Blue accents on selected plan & SAVE 36% badge, neutral founder marker */
+html[data-lg-jai="on"][data-lg-route="plus"] label[class*="_rowSelected_en3e4_"] {
+  border-color: rgba(10, 132, 255, 0.65) !important;
+  background: rgba(10, 132, 255, 0.12) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="plus"] span[class*="_badge_en3e4_"] {
+  border-color: rgba(10, 132, 255, 0.55) !important;
+  background: rgba(10, 132, 255, 0.2) !important;
+  color: #70b5ff !important;
+  border-radius: 9999px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="plus"] span[class*="_founderToggleMarker_7reo8_"] {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* P3 my_personas: pill badges */
+html[data-lg-jai="on"][data-lg-route="my_personas"] :is(span[class*="_rowDefaultBadge_1l5g1_"], span[class*="_rowPronouns_1l5g1_"]) {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  padding: 1px 9px !important;
+}
+
+/* My Characters sticky search/filter toolbar (`_pageSidebar_smz2k_` + `_toolbar_o2xud_`) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]):not([data-lg-route="my_characters"]) [class*="_pageSidebar_smz2k_"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_toolbar_o2xud_"] input[class*="_searchInput_11rk0_"] {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_toolbar_o2xud_"] input[class*="_searchInput_11rk0_"]:focus {
+  border-color: rgba(10, 132, 255, 0.85) !important;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.25) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_filterButton_o2xud_"] {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 500 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  transition: background-color 160ms ease, border-color 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_filterButton_o2xud_"]:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Header mobile actions spacing (`[Search] [Notifications]`) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) [class*="_actions_z2e90_"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+/* P3 media: keep Select button on the same row as Upload / New folder */
+html[data-lg-jai="on"][data-lg-route="media"] [class*="_toolbar_vy6vp_"] {
+  flex-wrap: nowrap !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="media"] [class*="_headerActions_1cz0c_"] {
+  width: auto !important;
+  flex-shrink: 0 !important;
+}
+
+/* P3 settings: smoother inline code hint chip */
+html[data-lg-jai="on"][data-lg-route="settings"] code[class*="_aboutMeHintCode_1n1wl_"] {
+  border-radius: 6px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  padding: 1px 6px !important;
+}
+
+/* Sign out / Log out button on /profile-settings -> Tahoe destructive red glass pill */
+html[data-lg-jai="on"][data-lg-route="settings"] button[class*="_signOutButton_rn7z5_"] {
+  border-radius: 9999px !important;
+  background: rgba(255, 69, 58, 0.14) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 99, 91, 0.34) !important;
+  color: #ff9c96 !important;
+  font-family: var(--lg-font-sans) !important;
+  font-weight: 500 !important;
+  padding: 9px 20px !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 18px rgba(0, 0, 0, 0.22) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] button[class*="_signOutButton_rn7z5_"]:hover {
+  background: rgba(255, 69, 58, 0.24) !important;
+  border-color: rgba(255, 118, 112, 0.5) !important;
+  color: #ffd4d1 !important;
+  transform: translateY(-1px);
+}
+
+/* Spring-animated Liquid Glass sliding pill for all segmented controls */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [data-lg-slider-host="true"] {
+  position: relative !important;
+  isolation: isolate;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [data-lg-slider-host="true"] > :not(.lg-sliding-thumb) {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .lg-sliding-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 4px 14px rgba(0, 0, 0, 0.22);
+  transition:
+    transform 380ms cubic-bezier(0.28, 1.22, 0.36, 1),
+    width 340ms cubic-bezier(0.28, 1.22, 0.36, 1),
+    height 260ms ease,
+    opacity 180ms ease;
+  will-change: transform, width;
+}
+
+/* Once the sliding thumb is measured, let ONLY the gliding thumb paint the active capsule */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [data-lg-slider-ready="true"] :is(
+  a[class*="_tabActive_85eqn_"],
+  .jn-radio-filter__option input:checked + .jn-radio-filter__name,
+  .jn-filter-bar__tab--active,
+  [class*="_active_ergpp_"],
+  button[class*="_periodActive_98mcy_"],
+  .pp-tabs-button[aria-selected="true"],
+  button[class*="_tabActive_14s0l_"],
+  button[role="radio"][aria-checked="true"],
+  [class*="_navLinkActive_smz2k_"]
+) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+/* Apple System Blue sliding thumb inside Liquid Glass settings, sidebar nav & Following/Blocks tabs */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([data-lg-settings-panel-slot] [role="radiogroup"], [class*="_tabs_14s0l_"]) > .lg-sliding-thumb {
+  background: var(--lg-accent) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 3px 12px rgba(10, 132, 255, 0.36) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [data-lg-slider-orientation="vertical"] > .lg-sliding-thumb {
+  border-radius: 14px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_navWrapper_smz2k_"] .lg-sliding-thumb {
+  border-radius: 14px !important;
+  background: var(--lg-accent-tint) !important;
+  border: 1px solid var(--lg-accent-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 6px 18px rgba(10, 132, 255, 0.18) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-top-bar-app-menu-list[data-lg-slider-ready="true"] :is(.chakra-menu__menuitem, [role="menuitem"]):hover,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-top-bar-app-menu-list[data-lg-slider-ready="true"] :is(.chakra-menu__menuitem, [role="menuitem"])[data-focus] {
+  background: transparent !important;
+}
+
+/* Tactile Apple press feedback on segmented items */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [data-lg-slider-host="true"] :is(a, button, label):active {
+  transform: scale(0.96);
+}
+
+/* ============================================================================
+ * 1. Floating Island Top Navigation Bar (`_header_1vqwy_` / `.pp-top-bar-outer`)
+ *    macOS Tahoe unified floating pill toolbar with specular top edge
+ * ============================================================================ */
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header[class*="_header_1vqwy_"],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header.pp-top-bar-outer {
+  top: 12px !important;
+  width: calc(100% - 24px) !important;
+  max-width: calc(100% - 24px) !important;
+  margin: 12px auto 0 !important;
+  padding: 0 12px !important;
+  border-radius: 9999px !important;
+  background: var(--lg-surface-chrome) !important;
+  backdrop-filter: blur(28px) saturate(1.95) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 44px rgba(0, 0, 0, 0.42),
+    0 2px 10px rgba(0, 0, 0, 0.22) !important;
+}
+
+@media (max-width: 768px) {
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header[class*="_header_1vqwy_"],
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header.pp-top-bar-outer {
+    top: 8px !important;
+    width: calc(100% - 16px) !important;
+    margin: 8px auto 0 !important;
+    padding: 0 6px !important;
+    border-radius: 22px !important;
+  }
+}
+
+/* Make the inner bar transparent without nested backdrop-filter so the frosted header shows cleanly */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header [class*="_bar_1vqwy_"],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header .pp-top-bar {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding-inline: 16px !important;
+}
+
+/* Segmented nav tabs ("Home", "For you") */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header nav[class*="_nav_85eqn_"],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header .pp-top-bar-tabs {
+  padding: 3px !important;
+  gap: 2px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 9999px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header span[class*="_pill_85eqn_"] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header a[class*="_tab_85eqn_"] {
+  position: relative !important;
+  z-index: 1 !important;
+  border-radius: 9999px !important;
+  padding: 5px 12px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.74) !important;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header a[class*="_tab_85eqn_"]:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header a[class*="_tabActive_85eqn_"] {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Search bar: style OUTER pill container, keep inner <input> transparent */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header [class*="_inputContainer_d8bkw_"],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header .pp-top-bar-search {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 14px rgba(0, 0, 0, 0.16) !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header [class*="_inputContainer_d8bkw_"]:focus-within,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header .pp-top-bar-search:focus-within {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(10, 132, 255, 0.85) !important;
+  box-shadow:
+    0 0 0 3.5px var(--lg-accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header [class*="_inputContainer_d8bkw_"] input,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header .pp-top-bar-search input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+}
+
+/* Header user avatar: match rounded geometry of + and notifications buttons */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header [class*="_avatarImg_1g0km_"],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header .chakra-avatar {
+  border-radius: 12px !important;
+}
+
+/* Header icon actions (+, Create a Character, notifications, filter) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header a[class*="_createButton_"],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header button[class*="_notificationsButton_"],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header button[class*="_filterButton_"] {
+  font-family: var(--lg-font-sans) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  letter-spacing: -0.01em !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header a[class*="_createButton_"],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header a.pp-top-bar-create-char {
+  border-radius: 9999px !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  padding-inline: 14px !important;
+  white-space: nowrap !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header a[class*="_createButton_"]:hover,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header button[class*="_notificationsButton_"]:hover,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header button[class*="_filterButton_"]:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  transform: translateY(-1px);
+}
+
+/* Give breathing room between chevron/icon and label on Back & icon-flush buttons across all non-chat routes */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
+  .pp-top-bar-back-button,
+  .profile-top-bar-back-button,
+  .j-header-back-link,
+  button:has(> [class*="_iconStartFlush_"]),
+  button:has(> [class*="_iconEndFlush_"]),
+  a:has(> [class*="_iconStartFlush_"]),
+  a:has(> [class*="_iconEndFlush_"])
+) {
+  gap: 6px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
+  .pp-top-bar-back-button,
+  .profile-top-bar-back-button,
+  .j-header-back-link
+) {
+  padding-inline: 11px 15px !important;
+}
+
+/* Strip native neon purple-pink glow-on-hover border from the header + / Create button */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header :is(a[class*="_createButton_"], .glow-on-hover)::before,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header :is(a[class*="_createButton_"], .glow-on-hover)::after {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+  background: none !important;
+}
+
+/* ============================================================================
+ * 2. Shared Overlays: Dropdown Menus, Popovers, Modals, Tooltips, Pagination
+ * ============================================================================ */
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.chakra-menu__menu-list, [role="menu"]) {
+  min-width: 224px !important;
+  padding: 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  background: rgba(20, 22, 30, 0.56) !important;
+  backdrop-filter: blur(26px) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 24px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 24px 60px rgba(0, 0, 0, 0.44) !important;
+  overflow: hidden;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.chakra-menu__menuitem, [role="menuitem"]) {
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13.5px !important;
+  letter-spacing: -0.01em !important;
+  min-height: 36px !important;
+  padding: 7px 12px !important;
+  border: none !important;
+  border-radius: 13px !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 500 !important;
+  transition: background-color 160ms ease, color 160ms ease, transform 120ms ease !important;
+}
+
+/* Remove clunky horizontal dividers between every profile menu item */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-top-bar-app-menu-list hr[class*="_divider_1ot59_"] {
+  display: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-top-bar-app-menu-list {
+  font-family: var(--lg-font-sans) !important;
+}
+
+/* Notifications popover — unified Liquid Glass matching profile menu & settings.
+ * Applied across ALL non-chat routes (including /characters/*) so the popover never
+ * falls back to JanitorAI's flat opaque grey card on character pages. */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-popover, [class*="_notificationsPopover_ubrhm_"]) {
+  font-family: var(--lg-font-sans) !important;
+  background: rgba(16, 18, 26, 0.84) !important;
+  backdrop-filter: blur(28px) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 24px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 24px 60px rgba(0, 0, 0, 0.5) !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-jai="on"][data-lg-material="tinted"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-popover, [class*="_notificationsPopover_ubrhm_"]) {
+  background: rgba(10, 12, 20, 0.92) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-popover-header, [class*="_popoverHeader_ubrhm_"]),
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-view-all, [class*="_viewAllLink_ubrhm_"]) {
+  font-family: var(--lg-font-sans) !important;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-popover-title, [class*="_popoverTitle_ubrhm_"]) {
+  font-family: var(--lg-font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-view-all, [class*="_viewAllLink_ubrhm_"]) {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-view-all, [class*="_viewAllLink_ubrhm_"]):hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
+  .pp-top-bar-notifications-close,
+  [class*="_closeButton_ubrhm_"],
+  .pp-top-bar-notifications-popover-actions button,
+  [class*="_headerActions_ubrhm_"] button
+) {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
+  .pp-top-bar-notifications-close,
+  [class*="_closeButton_ubrhm_"],
+  .pp-top-bar-notifications-popover-actions button,
+  [class*="_headerActions_ubrhm_"] button
+):hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-list, [class*="_notificationsList_ubrhm_"]) {
+  background: transparent !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-popover, [class*="_notificationsPopover_ubrhm_"]) a[href*="/profiles/"],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-popover, [class*="_notificationsPopover_ubrhm_"]) [class*="username" i] {
+  color: #70b5ff !important;
+}
+
+/* Native <select> controls across the site — Tahoe dark glass trigger, Apple Blue focus ring, dark popup options */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) select:not([data-lg-overlay-root] *) {
+  color-scheme: dark !important;
+  font-family: var(--lg-font-sans) !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 12px rgba(0, 0, 0, 0.18) !important;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) select:not([data-lg-overlay-root] *):hover {
+  background-color: rgba(255, 255, 255, 0.13) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) select:not([data-lg-overlay-root] *):focus,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) select:not([data-lg-overlay-root] *):focus-visible {
+  outline: none !important;
+  border-color: rgba(10, 132, 255, 0.78) !important;
+  box-shadow:
+    0 0 0 3px rgba(10, 132, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) select:not([data-lg-overlay-root] *) option {
+  background-color: #161923 !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.chakra-menu__menuitem, [role="menuitem"]):hover,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.chakra-menu__menuitem, [role="menuitem"])[data-focus] {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.chakra-popover__content, .chakra-modal__content, [role="dialog"]:not([data-glass-popup]), [class*="_modalContent_1nhc3_"]) {
+  background: rgba(18, 22, 34, 0.68) !important;
+  backdrop-filter: blur(28px) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 24px 64px rgba(0, 0, 0, 0.48) !important;
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.chakra-modal__overlay, [class*="_modalOverlay_1nhc3_"]) {
+  background: rgba(6, 8, 14, 0.56) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+/* Shared custom modal chrome (`_modalContent_1nhc3_`) & Language picker */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_modalHeader_1nhc3_"],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_modalBody_1nhc3_"],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_modalFooter_1nhc3_"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_modalHeaderContent_1nhc3_"] {
+  font-family: var(--lg-font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_modalClose_1nhc3_"] {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 140ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_modalClose_1nhc3_"]:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_langButton_16pja_"] {
+  font-family: var(--lg-font-sans) !important;
+  font-weight: 500 !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-radius: 14px !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 140ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_langButton_16pja_"]:hover {
+  background: rgba(255, 255, 255, 0.13) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  transform: translateY(-1px);
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_langButton_16pja_"][aria-current="true"] {
+  background: var(--lg-accent-tint) !important;
+  border-color: var(--lg-accent-border) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 14px rgba(10, 132, 255, 0.24) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_cancel_16pja_"] {
+  font-family: var(--lg-font-sans) !important;
+  font-weight: 500 !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  padding: 6px 16px !important;
+  transition: background-color 160ms ease, border-color 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_cancel_16pja_"]:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([role="tooltip"], .chakra-tooltip) {
+  background: rgba(24, 28, 40, 0.84) !important;
+  backdrop-filter: blur(20px) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 14px !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 14px 36px rgba(0, 0, 0, 0.42) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([role="tooltip"], .chakra-tooltip) * {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+/* Pagination & total characters pill */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-pg-total {
+  background: var(--lg-surface-chrome) !important;
+  backdrop-filter: blur(18px) saturate(1.7) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 9999px !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-variant-numeric: tabular-nums !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .pp-pg-page-button,
+  .pp-pg-prev-button,
+  .pp-pg-next-button,
+  .pp-pg-arrow-button,
+  button[aria-label*="Previous" i],
+  button[aria-label*="Next" i],
+  button[aria-label*="Предыдущ" i],
+  button[aria-label*="Следующ" i]
+) {
+  border-radius: 9999px !important;
+  background: var(--lg-surface-floating-dark) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-variant-numeric: tabular-nums !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.24) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .pp-pg-prev-button,
+  .pp-pg-next-button,
+  .pp-pg-arrow-button,
+  button[aria-label*="Previous" i],
+  button[aria-label*="Next" i],
+  button[aria-label*="Предыдущ" i],
+  button[aria-label*="Следующ" i]
+):hover:not(:disabled) {
+  background: var(--lg-surface-floating-dark-hover) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  color: #ffffff !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .pp-pg-prev-button,
+  .pp-pg-next-button,
+  .pp-pg-arrow-button
+) svg {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .pp-pg-prev-button:disabled,
+  .pp-pg-next-button:disabled,
+  .pp-pg-arrow-button:disabled
+) {
+  background: rgba(16, 20, 30, 0.42) !important;
+  color: rgba(255, 255, 255, 0.56) !important;
+}
+
+/* Unclip pagination page-number shadows so outer rings never slice vertically/horizontally */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_pagesContainer_1jhaa_"] {
+  overflow: visible !important;
+  padding: 6px 8px !important;
+  margin: -6px -8px !important;
+}
+
+/* Footer links: replace native purple links with calm Apple secondary & accent tones */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(footer.pp-footer, footer[class*="_footer_iuvhl_"]) {
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(footer.pp-footer, footer[class*="_footer_iuvhl_"]) :is(a[class*="_link_iuvhl_"], button[class*="_languageLink_iuvhl_"]) {
+  font-family: var(--lg-font-sans) !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  transition: color 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(footer.pp-footer, footer[class*="_footer_iuvhl_"]) :is(a[class*="_link_iuvhl_"], button[class*="_languageLink_iuvhl_"]):hover {
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(footer.pp-footer, footer[class*="_footer_iuvhl_"]) button[class*="_trigger_jbe9x_"] {
+  font-family: var(--lg-font-sans) !important;
+  font-weight: 500 !important;
+  color: var(--lg-accent-text) !important;
+  transition: color 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(footer.pp-footer, footer[class*="_footer_iuvhl_"]) button[class*="_trigger_jbe9x_"]:hover {
+  color: #6cb4ff !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-pg-page-button:hover {
+  background: var(--lg-surface-floating-dark-hover) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-pg-page-button-active {
+  background: var(--lg-accent) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 4px 14px var(--lg-accent-glow) !important;
+}
+
+/* ============================================================================
+ * 3. Unified Controls: Buttons, Inputs, Textareas, react-select
+ * ============================================================================ */
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(button[class*="_btnOutline_1fl1d_"], button[class*="_btn_1fl1d_"]:not([class*="_btnPrimary_1fl1d_"])) {
+  background: var(--lg-surface-control) !important;
+  backdrop-filter: blur(14px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.5) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 9999px !important;
+  box-shadow: inset 0 1px 0 var(--lg-rim-top) !important;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(button[class*="_btnOutline_1fl1d_"], button[class*="_btn_1fl1d_"]:not([class*="_btnPrimary_1fl1d_"])):hover {
+  background: var(--lg-surface-control-hover) !important;
+  border-color: var(--lg-border-strong) !important;
+  transform: translateY(-1px);
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(button[class*="_btnPrimary_1fl1d_"], a[class*="_externalLinkPrimary_j00hu_"]) {
+  background: var(--lg-accent) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 8px 22px var(--lg-accent-glow) !important;
+  transition: background-color 180ms ease, filter 180ms ease, transform 160ms ease, box-shadow 180ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(button[class*="_btnPrimary_1fl1d_"], a[class*="_externalLinkPrimary_j00hu_"]):hover {
+  background: var(--lg-accent-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* Form inputs & textareas outside header */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  input[class*="_searchInput_11rk0_"],
+  input[class*="_searchInput_z5cbn_"],
+  input[class*="_input_mruvn_"],
+  textarea[class*="_textarea_1dfk2_"]
+) {
+  background: var(--lg-surface-control) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 14px !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) textarea[class*="_textarea_1dfk2_"] {
+  border-radius: 18px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  input[class*="_searchInput_11rk0_"],
+  input[class*="_searchInput_z5cbn_"],
+  input[class*="_input_mruvn_"],
+  textarea[class*="_textarea_1dfk2_"]
+):focus {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: rgba(10, 132, 255, 0.85) !important;
+  box-shadow:
+    0 0 0 3.5px var(--lg-accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  outline: none !important;
+}
+
+/* react-select dropdowns (sort dropdowns, filter selects, settings selects) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__control, [class$="-control"]) {
+  background: var(--lg-surface-control) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  min-height: 38px !important;
+  transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__control, [class$="-control"]):hover {
+  background: var(--lg-surface-control-hover) !important;
+  border-color: var(--lg-border-strong) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__control--is-focused, .react-select__control--menu-is-open) {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(10, 132, 255, 0.8) !important;
+  box-shadow:
+    0 0 0 3px rgba(10, 132, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_orderSelectAuth_rncsm_"] :is(.react-select__control, [class$="-control"]) {
+  border-radius: 9999px !important;
+  padding-inline: 6px !important;
+  background: var(--lg-surface-chrome) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__single-value, [class*="-singleValue"]) {
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-weight: 500 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__dropdown-indicator, [class*="-indicatorContainer"]) {
+  color: rgba(255, 255, 255, 0.66) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__menu, [class$="-menu"]) {
+  z-index: 1200 !important;
+  margin-top: 6px !important;
+  padding: 5px !important;
+  background: rgba(16, 20, 30, 0.88) !important;
+  backdrop-filter: blur(26px) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 20px 48px rgba(0, 0, 0, 0.48) !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__menu-list, [class*="-MenuList"]) {
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  background: transparent !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__option, [class*="-option"]:not(.pp-fl-privacy-option):not([class*="privacy-option"]):not(.chakra-radio__control):not(.lg-select-option)) {
+  border-radius: 12px !important;
+  padding: 8px 12px !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: background-color 120ms ease, color 120ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__option--is-focused, .react-select__option:hover, [class*="-option"]:not(.pp-fl-privacy-option):not([class*="privacy-option"]):not(.chakra-radio__control):not(.lg-select-option):hover) {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .react-select__option--is-selected {
+  background: var(--lg-accent-tint) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Shared Filters modal (`pp-fl-modal`): frosted circular scroll/expand & close controls */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  button[class*="_navigationButton_3343k_"],
+  button[class*="_expandButton_3343k_"],
+  button.pp-fl-tags-scroll-left,
+  button.pp-fl-tags-scroll-right,
+  button.pp-fl-tags-expand,
+  button.pp-fl-modal-close
+) {
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(12px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.4) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  button[class*="_navigationButton_3343k_"],
+  button[class*="_expandButton_3343k_"],
+  button.pp-fl-tags-scroll-left,
+  button.pp-fl-tags-scroll-right,
+  button.pp-fl-tags-expand,
+  button.pp-fl-modal-close
+):hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Global modal stacking (above floating header z-index: 3000) across all non-chat routes */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) .chakra-modal__overlay {
+  z-index: 3200 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) .chakra-modal__content-container {
+  z-index: 3201 !important;
+}
+
+/* Custom Liquid Glass dropdown menu replacing native OS <select> popups (desktop fine pointer) */
+[data-lg-select-menu="true"] {
+  position: fixed !important;
+  z-index: 3300 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding: 6px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  border-radius: 18px !important;
+  background: rgba(16, 20, 30, 0.88) !important;
+  backdrop-filter: blur(26px) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 20px 48px rgba(0, 0, 0, 0.5) !important;
+  font-family: var(--lg-font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif) !important;
+  animation: lg-select-pop-in 140ms var(--lg-ease-out) !important;
+}
+
+@keyframes lg-select-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-lg-select-menu="true"][data-side="top"] {
+  animation-name: lg-select-pop-in-up !important;
+}
+
+@keyframes lg-select-pop-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+html[data-lg-jai="on"] [data-lg-select-menu="true"] button.lg-select-option {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 8px 12px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  transition: background-color 110ms ease, color 110ms ease !important;
+}
+
+html[data-lg-jai="on"] [data-lg-select-menu="true"] button.lg-select-option:disabled {
+  opacity: 0.42 !important;
+  cursor: not-allowed !important;
+}
+
+html[data-lg-jai="on"] [data-lg-select-menu="true"] button.lg-select-option[data-active="true"],
+html[data-lg-jai="on"] [data-lg-select-menu="true"] button.lg-select-option:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+html[data-lg-jai="on"] [data-lg-select-menu="true"] button.lg-select-option[aria-selected="true"] {
+  background: rgba(10, 132, 255, 0.28) !important;
+  color: #a8d4ff !important;
+  font-weight: 600 !important;
+}
+
+html[data-lg-jai="on"] [data-lg-select-menu="true"] button.lg-select-option[aria-selected="true"][data-active="true"] {
+  background: var(--lg-accent) !important;
+  color: #ffffff !important;
+}
+
+[data-lg-select-menu="true"] .lg-select-group-label {
+  padding: 6px 12px 2px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.48) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

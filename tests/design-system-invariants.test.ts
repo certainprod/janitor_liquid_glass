@@ -10,13 +10,22 @@ const STYLE_FILES = [
   'src/styles/chat-skin.css',
   'src/styles/character-skin.css',
   'src/styles/site-skin.css',
+  'src/styles/site/shared.css',
+  'src/styles/site/workspace.css',
+  'src/styles/site/catalog.css',
+  'src/styles/site/profile.css',
+  'src/styles/site/scripts.css',
   'src/styles/mobile-skin.css',
 ] as const;
 
 const ROUTE_SKIN_FILES = [
   'src/styles/chat-skin.css',
   'src/styles/character-skin.css',
-  'src/styles/site-skin.css',
+  'src/styles/site/shared.css',
+  'src/styles/site/workspace.css',
+  'src/styles/site/catalog.css',
+  'src/styles/site/profile.css',
+  'src/styles/site/scripts.css',
 ] as const;
 
 interface CssRule {
@@ -211,6 +220,32 @@ describe('Design System Invariants (docs/design-system.md)', () => {
 
       expect([...new Set(unknown)]).toEqual([]);
     });
+
+    it('keeps site-skin.css as a thin barrel importing src/styles/site/*.css in cascade order', () => {
+      const barrel = readProjectFile('src/styles/site-skin.css');
+      const lines = barrel.trim().split(/\r?\n/);
+      expect(lines.length).toBeLessThanOrEqual(20);
+
+      const expectedImports = [
+        '@import "./site/shared.css";',
+        '@import "./site/workspace.css";',
+        '@import "./site/catalog.css";',
+        '@import "./site/profile.css";',
+        '@import "./site/scripts.css";',
+      ];
+      let prevIdx = -1;
+      for (const imp of expectedImports) {
+        const idx = barrel.indexOf(imp);
+        expect(idx, `missing ${imp} in site-skin.css`).toBeGreaterThan(prevIdx);
+        prevIdx = idx;
+      }
+    });
+
+    it('defines --lg-surface-floating-dark tokens for readable controls on light backgrounds', () => {
+      const primitives = readProjectFile('src/styles/design-primitives.css');
+      expect(primitives).toContain('--lg-surface-floating-dark:');
+      expect(primitives).toContain('--lg-surface-floating-dark-hover:');
+    });
   });
 
   describe('2. No artificial linear background gradients', () => {
@@ -244,6 +279,9 @@ describe('Design System Invariants (docs/design-system.md)', () => {
       const primitives = readProjectFile('src/styles/design-primitives.css');
       expect(primitives).toContain('[class*="_accordionPanel_"]');
       expect(primitives).toContain('[class*="_bar_1vqwy_"]');
+      expect(primitives).toContain('[class*="_section_zu1b3_"]');
+      expect(primitives).toContain('[class*="_pageSidebar_smz2k_"]');
+      expect(primitives).toContain('[class*="_listPanel_1cz0c_"]');
       expect(primitives).toContain('backdrop-filter: none');
     });
 
@@ -395,7 +433,7 @@ describe('Design System Invariants (docs/design-system.md)', () => {
   });
 
   describe('7. Event card palette preservation (_wrapperDefault_ guard)', () => {
-    it('scopes gradient and star stripping strictly to _wrapperDefault_ cards', () => {
+    it('scopes gradient and star stripping strictly to _wrapperDefault_ or _wrapperUnlinked_ cards', () => {
       const violations: string[] = [];
 
       for (const file of ROUTE_SKIN_FILES) {
@@ -404,7 +442,8 @@ describe('Design System Invariants (docs/design-system.md)', () => {
           for (const sel of splitSelectors(rule.selector)) {
             if (
               /\.pp-cc-gradient-[123]|\.pp-cc-star\b(?!-line)/.test(sel) &&
-              !sel.includes('_wrapperDefault_')
+              !sel.includes('_wrapperDefault_') &&
+              !sel.includes('_wrapperUnlinked_')
             ) {
               violations.push(`${file} :: ${sel}`);
             }

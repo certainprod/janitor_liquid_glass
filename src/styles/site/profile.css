@@ -1,0 +1,441 @@
+/* ============================================================================
+ * 6. User Profiles (`data-lg-route="profile"`)
+ *    Preserve creator's `.pp-page-background` untouched!
+ * ============================================================================ */
+
+html[data-lg-jai="on"][data-lg-route="profile"] .pp-uc-background {
+  background: var(--lg-surface-control) !important;
+  background-image: none !important;
+  backdrop-filter: blur(22px) saturate(1.7) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 16px 44px rgba(0, 0, 0, 0.3) !important;
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="profile"] .pp-uc-background :is(
+  .profile-background-box-1,
+  .profile-background-box-2,
+  .profile-background-box-3,
+  [class*="_tint_4bjuh_"],
+  [class*="_sheen_4bjuh_"]
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: 26px !important;
+}
+
+/* Anti-flicker: profile options menu mounts inside blurred `.pp-uc-background`, so never nest backdrop-filter */
+html[data-lg-jai="on"][data-lg-route="profile"] .pp-uc-background :is(
+  .pp-uc-options-menu-list,
+  .chakra-menu__menu-list,
+  [role="menu"],
+  [role="listbox"],
+  [role="tooltip"]
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: var(--lg-surface-overlay) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="profile"] :is(
+  .pp-uc-background span,
+  .pp-uc-background div,
+  .pp-uc-member-since,
+  .pp-uc-followers
+) {
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="profile"] .pp-tabs-wrapper {
+  padding: 4px !important;
+  background: var(--lg-surface-floating-dark) !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 6px 18px rgba(0, 0, 0, 0.24) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="profile"] .pp-tabs-button {
+  border-radius: 9999px !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  transition: background-color 180ms ease, color 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="profile"] .pp-tabs-button[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="profile"] .pp-tabs-indicator {
+  display: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="profile"] .pp-fl-filter-button {
+  background: var(--lg-surface-floating-dark) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="profile"] .pp-fl-filter-button svg {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+/* ============================================================================
+ * 7. Capsules & Buttons, Search History Dropdown, Filters Sidebar & Settings Polish
+ * ============================================================================ */
+
+/* "Нажми, чтобы увидеть больше" / "Click to see more" on catalog & profile cards -> dark glass capsule */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(
+  button.chakra-button,
+  button[class*="more" i],
+  button[class*="expand" i],
+  [class*="seeMore" i],
+  [class*="showMore" i]
+) {
+  border-radius: 9999px !important;
+  background: rgba(14, 18, 28, 0.78) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 5px 14px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.28) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(
+  button.chakra-button,
+  button[class*="more" i],
+  button[class*="expand" i],
+  [class*="seeMore" i],
+  [class*="showMore" i]
+):hover {
+  background: rgba(24, 30, 44, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  color: #ffffff !important;
+}
+
+/* Capsule styling for "Загрузить ещё", "Открыть ↗", "Отписаться", and `< >` pagination buttons */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  button[class*="_loadMore_"],
+  button[class*="loadMore" i],
+  a[class*="_externalLink_"]:not([class*="_externalLinkPrimary_"]),
+  button[class*="unfollow" i],
+  button[class*="follow" i]:not([class*="_follow_12xdy_"])
+) {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-weight: 500 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  button[class*="_loadMore_"],
+  button[class*="loadMore" i],
+  a[class*="_externalLink_"]:not([class*="_externalLinkPrimary_"]),
+  button[class*="unfollow" i],
+  button[class*="follow" i]:not([class*="_follow_12xdy_"])
+):hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Dark smoked glass footer on profiles so white text stays legible on bright/white creator themes */
+html[data-lg-jai="on"][data-lg-route="profile"] :is(footer.pp-footer, footer[class*="_footer_iuvhl_"]) {
+  background: var(--lg-surface-floating-dark) !important;
+  backdrop-filter: blur(18px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 22px !important;
+  padding: 18px 24px !important;
+  margin: 24px auto 16px !important;
+  max-width: min(1280px, calc(100% - 24px)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 28px rgba(0, 0, 0, 0.28) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="profile"] :is(footer.pp-footer, footer[class*="_footer_iuvhl_"]) :is(a[class*="_link_iuvhl_"], button[class*="_languageLink_iuvhl_"]) {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+/* Bot feed footer bar (`Создан ... / Открыть страницу персонажа >` + Discord link pill) */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_metaCard_12xdy_"] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px 14px !important;
+  padding: 12px 16px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_metaCard_12xdy_"] :is(a[class*="_link_19u64_"], a[class*="_link_1sxu6_"], a[href*="discord"]) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 13px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_metaCard_12xdy_"] :is(a[class*="_link_19u64_"], a[class*="_link_1sxu6_"], a[href*="discord"]):hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+/* Global search history dropdown (`Поиск Ctrl+K`, recent queries + `×` buttons) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  header [class*="_dropdown_d8bkw_"],
+  header [class*="_history_d8bkw_"],
+  header [class*="_suggestions_d8bkw_"],
+  header [class*="_recentSearches_"],
+  header [role="listbox"],
+  [class*="_searchDropdown_"],
+  [class*="_searchHistory_"]
+) {
+  background: rgba(16, 20, 30, 0.88) !important;
+  backdrop-filter: blur(26px) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 20px !important;
+  padding: 8px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 22px 54px rgba(0, 0, 0, 0.48) !important;
+  z-index: 85 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  header [class*="_dropdown_d8bkw_"],
+  header [class*="_history_d8bkw_"],
+  header [class*="_suggestions_d8bkw_"],
+  header [class*="_recentSearches_"],
+  header [role="listbox"],
+  [class*="_searchDropdown_"],
+  [class*="_searchHistory_"]
+) :is([role="option"], li, [class*="item" i]) {
+  border-radius: 12px !important;
+  padding: 7px 10px !important;
+  transition: background-color 120ms ease, color 120ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  header [class*="_dropdown_d8bkw_"],
+  header [class*="_history_d8bkw_"],
+  header [class*="_suggestions_d8bkw_"],
+  header [class*="_recentSearches_"],
+  header [role="listbox"],
+  [class*="_searchDropdown_"],
+  [class*="_searchHistory_"]
+) :is([role="option"], li, [class*="item" i]):hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  header [class*="_dropdown_d8bkw_"],
+  header [class*="_history_d8bkw_"],
+  header [class*="_suggestions_d8bkw_"],
+  header [class*="_recentSearches_"],
+  [class*="_searchDropdown_"],
+  [class*="_searchHistory_"]
+) button {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  header [class*="_dropdown_d8bkw_"],
+  header [class*="_history_d8bkw_"],
+  header [class*="_suggestions_d8bkw_"],
+  header [class*="_recentSearches_"],
+  [class*="_searchDropdown_"],
+  [class*="_searchHistory_"]
+) button:hover {
+  background: rgba(255, 69, 58, 0.2) !important;
+  border-color: rgba(255, 105, 97, 0.44) !important;
+  color: #ffb4af !important;
+}
+
+/* Filters sidebar (`Фильтры`: `Больше или равно / Меньше или равно`, token input, `Прокси` row, `Сбросить фильтры`) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .chakra-drawer__content,
+  [class*="_filterPanel_"],
+  [class*="_filtersDrawer_"],
+  [class*="_filterSidebar_"]
+) {
+  background: rgba(16, 20, 30, 0.86) !important;
+  backdrop-filter: blur(28px) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.9) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.16),
+    -18px 0 56px rgba(0, 0, 0, 0.5) !important;
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .chakra-drawer__content,
+  [class*="_filterPanel_"],
+  [class*="_filtersDrawer_"],
+  [class*="_filterSidebar_"]
+) :is(input[type="number"], input[type="text"], input[type="search"]) {
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .chakra-drawer__content,
+  [class*="_filterPanel_"],
+  [class*="_filtersDrawer_"],
+  [class*="_filterSidebar_"]
+) :is(input[type="number"], input[type="text"], input[type="search"]):focus {
+  border-color: rgba(10, 132, 255, 0.82) !important;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.24) !important;
+  outline: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .chakra-drawer__content,
+  [class*="_filterPanel_"],
+  [class*="_filtersDrawer_"],
+  [class*="_filterSidebar_"]
+) :is([class*="proxy" i], [class*="switchRow" i], label:has(input[type="checkbox"]), div:has(> [role="switch"])) {
+  border-radius: 16px !important;
+  padding: 10px 14px !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .chakra-drawer__content,
+  [class*="_filterPanel_"],
+  [class*="_filtersDrawer_"],
+  [class*="_filterSidebar_"]
+) button:not(.chakra-modal__close-btn) {
+  border-radius: 9999px !important;
+}
+
+/* Fix overlapping search result counter + reset button (`613 персонажейСбросить`) */
+html[data-lg-jai="on"][data-lg-route="catalog"] :is(
+  [class*="_resultsHeader_"],
+  [class*="_searchMeta_"],
+  [class*="_resultsCount_"],
+  [class*="_totalWrapper_"],
+  [class*="_resultsBar_"],
+  .pp-pg-total:has(button)
+) {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] :is(
+  [class*="_resultsHeader_"],
+  [class*="_searchMeta_"],
+  [class*="_resultsCount_"],
+  [class*="_totalWrapper_"],
+  [class*="_resultsBar_"],
+  .pp-pg-total
+) button {
+  margin-left: 6px !important;
+  border-radius: 9999px !important;
+  padding: 4px 12px !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] :is(
+  [class*="_resultsHeader_"],
+  [class*="_searchMeta_"],
+  [class*="_resultsCount_"],
+  [class*="_totalWrapper_"],
+  [class*="_resultsBar_"],
+  .pp-pg-total
+) button:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Profile settings: "Цвет имени пользователя" row styling */
+html[data-lg-jai="on"][data-lg-route="settings"] :is(
+  [class*="usernameColor" i],
+  [class*="nameColor" i],
+  [class*="colorPicker" i],
+  [class*="colorRow" i]
+) {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  padding: 12px 14px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] input[type="color"] {
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  padding: 2px !important;
+  cursor: pointer !important;
+}
+
+/* Top-bar app menu items: crisp lightweight 60fps hover (PERF-02) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-top-bar-app-menu-list-item {
+  transition: background-color 120ms ease, color 120ms ease !important;
+}
+
+/* /profiles/<id> sharp flat grey toggle button */
+html[data-lg-jai="on"][data-lg-route="profile"] button[class*="_toggle_o2nnw_"] {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="profile"] button[class*="_toggle_o2nnw_"]:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}

@@ -65,6 +65,8 @@ html[data-lg-jai="on"] {
   --lg-surface-card: rgba(16, 19, 28, 0.52);
   --lg-surface-card-hover: rgba(24, 28, 40, 0.64);
   --lg-surface-chrome: rgba(24, 28, 40, 0.56);
+  --lg-surface-floating-dark: rgba(16, 20, 30, 0.68);
+  --lg-surface-floating-dark-hover: rgba(28, 34, 48, 0.8);
   --lg-surface-overlay: rgba(16, 20, 30, 0.84);
 
   /* Specular glass borders & rims */
@@ -123,6 +125,8 @@ html[data-lg-jai="on"][data-lg-material="tinted"] {
   --lg-surface-card: rgba(12, 14, 22, 0.76);
   --lg-surface-card-hover: rgba(20, 23, 34, 0.84);
   --lg-surface-chrome: rgba(12, 15, 24, 0.82);
+  --lg-surface-floating-dark: rgba(10, 12, 20, 0.84);
+  --lg-surface-floating-dark-hover: rgba(22, 26, 38, 0.9);
   --lg-surface-overlay: rgba(10, 12, 20, 0.92);
   --lg-border: rgba(255, 255, 255, 0.2);
   --lg-border-strong: rgba(255, 255, 255, 0.32);

@@ -1,0 +1,925 @@
+/* ============================================================================
+ * 4. Shared Workspace Shell (`_navWrapper_smz2k_`)
+ *    Used by: my_chats, my_characters, my_personas, create_character,
+ *             scripts, settings, media
+ * ============================================================================ */
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_navWrapper_smz2k_"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_navLink_smz2k_"] {
+  border-radius: 14px !important;
+  border: 1px solid transparent !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_navLink_smz2k_"]:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_navLinkActive_smz2k_"] {
+  background: var(--lg-accent-tint) !important;
+  border-color: var(--lg-accent-border) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 6px 18px rgba(10, 132, 255, 0.18) !important;
+}
+
+/* "Скрипты бета" / sidebar nav beta badge pill */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_navLink_smz2k_"] :is([class*="beta" i], [class*="badge" i], [class*="tag" i]) {
+  border-radius: 9999px !important;
+  padding: 1px 8px !important;
+  background: rgba(10, 132, 255, 0.2) !important;
+  border: 1px solid rgba(10, 132, 255, 0.44) !important;
+  color: #70b5ff !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Remove redundant vertical indicator bar beside active glass sidebar pill */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_navLinkActive_smz2k_"]::before,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_navLinkActive_smz2k_"]::after {
+  display: none !important;
+  content: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_sectionHeader_zu1b3_"] {
+  gap: 16px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_groupTabAdd_"] {
+  border-radius: 9999px !important;
+}
+
+/* My Chats cards & accordions */
+html[data-lg-jai="on"][data-lg-route="my_chats"] a[class*="_card_18kvw_"],
+html[data-lg-jai="on"][data-lg-route="my_chats"] button[class*="_accordionButton_1ld2f_"] {
+  background: var(--lg-surface-control) !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.6) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    var(--lg-shadow-md) !important;
+  transition: transform 200ms var(--lg-ease-out), border-color 180ms ease, background-color 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="my_chats"] a[class*="_card_18kvw_"]:hover,
+html[data-lg-jai="on"][data-lg-route="my_chats"] button[class*="_accordionButton_1ld2f_"]:hover {
+  background: var(--lg-surface-control-hover) !important;
+  border-color: var(--lg-border-strong) !important;
+  transform: translateY(-2px);
+}
+
+/* My Characters / Create Character dropzone & empty dashed CTA */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_frame_1m29m_"], [class*="_contentDefaultFrame_1m29m_"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_dropzone_u16ct_"], a[class*="_createButton_1r92a_"]) {
+  background: var(--lg-surface-control) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px dashed var(--lg-border-strong) !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease !important;
+}
+
+/* Bio / Profile rich-text editor frame & sticky toolbar (Create Character + Profile Settings) */
+html[data-lg-jai="on"]:is([data-lg-route="create_character"], [data-lg-route="settings"]) [class*="_frame_iybwh_"] {
+  background: rgba(16, 20, 30, 0.56) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 24px rgba(0, 0, 0, 0.22) !important;
+  overflow: clip !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:is([data-lg-route="create_character"], [data-lg-route="settings"]) [class*="_frame_iybwh_"]:focus-within {
+  border-color: rgba(10, 132, 255, 0.72) !important;
+  box-shadow:
+    0 0 0 3px rgba(10, 132, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-lg-jai="on"]:is([data-lg-route="create_character"], [data-lg-route="settings"]) [class*="_toolbarStickyCharacterForm_"],
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_toolbar_1ks50_"] {
+  background: transparent !important;
+  border-radius: 17px 17px 0 0 !important;
+}
+
+html[data-lg-jai="on"]:is([data-lg-route="create_character"], [data-lg-route="settings"]) [class*="_menu_1ks50_"][class*="_bar_1ks50_"],
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_menu_1ks50_"] {
+  background: rgba(20, 24, 36, 0.74) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 17px 17px 0 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  gap: 4px !important;
+  padding: 6px 10px !important;
+}
+
+html[data-lg-jai="on"]:is([data-lg-route="create_character"], [data-lg-route="settings"]) [class*="_menu_1ks50_"] button {
+  border-radius: 10px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+
+html[data-lg-jai="on"]:is([data-lg-route="create_character"], [data-lg-route="settings"]) [class*="_menu_1ks50_"] button:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+
+html[data-lg-jai="on"]:is([data-lg-route="create_character"], [data-lg-route="settings"]) [class*="_menu_1ks50_"] button:is([aria-pressed="true"], [data-active="true"], [class*="active" i]) {
+  background: var(--lg-accent-tint) !important;
+  border-color: var(--lg-accent-border) !important;
+  color: #ffffff !important;
+}
+
+html[data-lg-jai="on"]:is([data-lg-route="create_character"], [data-lg-route="settings"]) [class*="_menu_1ks50_"] select {
+  border-radius: 10px !important;
+  height: 30px !important;
+  padding: 2px 10px !important;
+  font-size: 12.5px !important;
+}
+
+html[data-lg-jai="on"]:is([data-lg-route="create_character"], [data-lg-route="settings"]) .tiptap.ProseMirror {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-family: var(--lg-font-sans) !important;
+  padding: 14px 16px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] [class*="_submitButtonContainer_16n2p_"] {
+  padding: 12px 18px !important;
+  background: rgba(18, 22, 34, 0.76) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 32px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* Create Character: crisp readable placeholders & unified SF Pro typography */
+html[data-lg-jai="on"][data-lg-route="create_character"] :is(
+  [class*="_sectionDescription_zu1b3_"],
+  [class*="_previewTitle_16n2p_"],
+  [class*="_label_mruvn_"],
+  [class*="_label_20sgq_"],
+  [class*="_hint_8sy66_"],
+  [class*="_helper_20sgq_"],
+  [class*="_helper_l3nly_"],
+  [class*="_placeholderText_u16ct_"],
+  [class*="_link_mdrur_"],
+  .pp-cc-creator-name,
+  .pp-cc-tags-item,
+  .pp-cc-tokens-count,
+  .tiptap.ProseMirror
+) {
+  font-family: var(--lg-font-sans) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] :is(
+  [class*="_placeholderText_u16ct_"],
+  [class*="_uploadIcon_u16ct_"]
+) {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] :is(
+  input[class*="_input_mruvn_"],
+  textarea[class*="_textarea_1dfk2_"]
+)::placeholder {
+  color: rgba(255, 255, 255, 0.56) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] .tiptap.ProseMirror p.is-editor-empty:first-child::before {
+  color: rgba(255, 255, 255, 0.56) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] button[class*="_primaryAction_1f9ji_"] {
+  border-radius: 9999px !important;
+  padding-inline: 16px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] [class*="_movedNotice_16n2p_"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Auto-save restored banner (`_banner_nj6hk_` / `_button_nj6hk_`) on create/edit forms */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_banner_nj6hk_"] {
+  background: var(--lg-surface-control) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: var(--lg-radius-lg) !important;
+  padding: 12px 16px !important;
+  gap: 12px !important;
+  color: var(--lg-text-primary) !important;
+  font-family: var(--lg-font-sans) !important;
+  box-shadow: inset 0 1px 0 var(--lg-rim-top) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_button_nj6hk_"] {
+  background: rgba(255, 255, 255, 0.1) !important;
+  background-image: none !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: var(--lg-radius-pill) !important;
+  padding: 6px 14px !important;
+  min-height: 32px !important;
+  height: auto !important;
+  color: var(--lg-text-primary) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  transition: background-color var(--lg-dur-fast) ease, border-color var(--lg-dur-fast) ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_button_nj6hk_"]:hover {
+  background: var(--lg-surface-control-hover) !important;
+  border-color: var(--lg-border-strong) !important;
+  color: #ffffff !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] button[class*="_tab_1f0iu_"] {
+  border-radius: 9999px !important;
+  border: 1px solid transparent !important;
+  border-bottom: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 6px 14px !important;
+  font-family: var(--lg-font-sans) !important;
+  font-weight: 500 !important;
+  color: var(--lg-text-secondary) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] button[class*="_tabActive_1f0iu_"] {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] [class*="_tabList_1f0iu_"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border-radius: 9999px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] button[class*="_addTab_1f0iu_"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  line-height: 1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--lg-text-primary) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] button[class*="_addTab_1f0iu_"]:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Vertical workspace sidebar nav (`_navList_smz2k_`) must be a rounded card, never an oval pill */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_navList_smz2k_"] {
+  border-radius: 22px !important;
+  padding: 6px !important;
+  gap: 4px !important;
+}
+
+/* Clean borderless rows inside Tags & generic [role="listbox"] dropdowns (macOS Tahoe menu style) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [role="listbox"] [role="option"] {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] button[class*="_modeButton_1f0iu_"] {
+  border-radius: 9999px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_dropzone_u16ct_"], a[class*="_createButton_1r92a_"]):hover {
+  background: var(--lg-surface-control-hover) !important;
+  border-color: rgba(255, 255, 255, 0.44) !important;
+  transform: translateY(-1px);
+}
+
+/* P3 scripts / lorebooks: recolor purple & green Lorebook / usage badges to crisp white glass */
+html[data-lg-jai="on"] :is(
+  [class*="lorebook" i][class*="badge" i],
+  [class*="lorebook" i][class*="pill" i],
+  [class*="lorebook" i][class*="tag" i],
+  [class*="scriptBadge" i],
+  [class*="scriptType" i]
+),
+html[data-lg-jai="on"][data-lg-route="scripts"] :is(
+  [class*="badge" i],
+  [class*="pill" i],
+  [class*="usage" i],
+  [class*="charCount" i],
+  [class*="characterCount" i],
+  [class*="linkedCount" i]
+) {
+  background: rgba(255, 255, 255, 0.14) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 9999px !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+html[data-lg-jai="on"] :is(
+  [class*="lorebook" i][class*="badge" i],
+  [class*="lorebook" i][class*="pill" i],
+  [class*="lorebook" i][class*="tag" i],
+  [class*="scriptBadge" i],
+  [class*="scriptType" i]
+) :is(svg, span),
+html[data-lg-jai="on"][data-lg-route="scripts"] :is(
+  [class*="badge" i],
+  [class*="pill" i],
+  [class*="usage" i],
+  [class*="charCount" i],
+  [class*="characterCount" i],
+  [class*="linkedCount" i]
+) :is(svg, span) {
+  color: #ffffff !important;
+}
+
+/* Settings / Create / Scripts / Media section panels (clean single glass frame) */
+html[data-lg-jai="on"]:is([data-lg-route="create_character"], [data-lg-route="scripts"], [data-lg-route="media"], [data-lg-route="my_personas"]) [class*="_section_zu1b3_"] {
+  padding: 20px !important;
+  background: var(--lg-surface-control) !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.55) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.55) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 24px !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    var(--lg-shadow-md) !important;
+}
+
+/* On /profile-settings, JanitorAI already renders an inner card container inside _section_zu1b3_
+ * (exclude _signOutSection_, grouped _container_goghk_, _tabPanelWrap_14s0l_, and Billing wrapper so they don't get double-boxed) */
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_section_zu1b3_"] > div:last-child:not([class*="_signOutSection_"]):not([class*="_container_goghk_"]):not([class*="_tabPanelWrap_14s0l_"]):not(:has([class*="_card_en3e4_"])) {
+  border-radius: 22px !important;
+  background: var(--lg-surface-control) !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-sat)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-sat)) !important;
+  border-color: var(--lg-border) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    var(--lg-shadow-md) !important;
+}
+
+/* Unified macOS Tahoe toggle switches (match SiteSettingsSection 44x24 pill geometry & Apple System Blue) */
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_toggleTrack_1fy6c_"] {
+  width: 44px !important;
+  height: 24px !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  background-image: none !important;
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_toggleTrack_1fy6c_"]::after {
+  width: 20px !important;
+  height: 20px !important;
+  top: 1px !important;
+  left: 1px !important;
+  border-radius: 9999px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.32) !important;
+  transform: translateX(0) !important;
+  transition: transform 220ms var(--lg-ease-out) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_toggleSwitch_1fy6c_"] input:checked + [class*="_toggleTrack_1fy6c_"] {
+  background: var(--lg-accent) !important;
+  background-image: none !important;
+  border-color: rgba(64, 156, 255, 0.65) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 10px rgba(10, 132, 255, 0.35) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_toggleSwitch_1fy6c_"] input:checked + [class*="_toggleTrack_1fy6c_"]::after {
+  transform: translateX(20px) !important;
+}
+
+/* Hide native visual track when replaced by WebGL2 Liquid Glass Switch (`SiteSwitchesBridge`) */
+html[data-lg-jai="on"] [data-lg-site-switch-replaced="true"] > [class*="_toggleTrack_1fy6c_"] {
+  display: none !important;
+}
+
+html[data-lg-jai="on"] [data-lg-site-switch-replaced="true"] > input[type="checkbox"] {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Sonner toast notifications — true translucent macOS Tahoe Liquid Glass + SF Pro font on all children */
+html[data-lg-jai="on"] [data-sonner-toaster] [data-sonner-toast] {
+  background: rgba(255, 255, 255, 0.09) !important;
+  background-image: none !important;
+  backdrop-filter: blur(32px) saturate(1.95) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(1.95) brightness(1.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 22px !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+  font-family: var(--lg-font-sans) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 42px rgba(0, 0, 0, 0.36) !important;
+}
+
+html[data-lg-jai="on"] [data-sonner-toaster] [data-sonner-toast] * {
+  font-family: var(--lg-font-sans) !important;
+}
+
+/* Following, Subscriptions & Blocks (`_14s0l_`, SUB-01): segmented pills, clean glass search, responsive card grid */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_tabsWrap_14s0l_"] {
+  border-bottom: none !important;
+  margin-bottom: 14px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_tabs_14s0l_"] {
+  border-bottom: none !important;
+  gap: 6px !important;
+  padding: 4px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-sat)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-sat)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_tab_14s0l_"] {
+  border-bottom: none !important;
+  border-radius: 9999px !important;
+  padding: 7px 16px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-weight: 500 !important;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_tab_14s0l_"]:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_tabActive_14s0l_"] {
+  background: var(--lg-accent-tint) !important;
+  border-color: var(--lg-accent-border) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_tabActive_14s0l_"]::after {
+  display: none !important;
+  content: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_searchWrap_14s0l_"] :is(svg, [class*="icon" i], [class*="Icon"]) {
+  z-index: 2 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) input[class*="_searchInput_14s0l_"] {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(14px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) input[class*="_searchInput_14s0l_"]:focus {
+  border-color: rgba(10, 132, 255, 0.85) !important;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.24) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_tabPanelWrap_14s0l_"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Empty state keeps soft dashed frame; populated lists become balanced responsive glass card grids */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_tabPanel_14s0l_"] > [class*="empty" i],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_tabPanel_14s0l_"] > div:last-child:not(:has(a, button, [role="listitem"], li)) {
+  border-radius: 20px !important;
+  background: var(--lg-surface-card) !important;
+  border: 1px dashed rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_tabPanel_14s0l_"] :is(ul, [class*="list" i], [class*="grid" i]) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+  gap: 12px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_tabPanel_14s0l_"] :is(li, [class*="item" i], [class*="card" i], [class*="row" i]):has(a, button) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 12px 14px !important;
+  border-radius: 18px !important;
+  background: rgba(16, 20, 30, 0.68) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 22px rgba(0, 0, 0, 0.24) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_tabPanel_14s0l_"] :is(li, [class*="item" i], [class*="card" i], [class*="row" i]):has(a, button):hover {
+  background: rgba(24, 28, 40, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  transform: translateY(-2px);
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_tabPanel_14s0l_"] button {
+  border-radius: 9999px !important;
+  padding: 6px 14px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_tabPanel_14s0l_"] button:hover {
+  background: rgba(255, 69, 58, 0.18) !important;
+  border-color: rgba(255, 105, 97, 0.44) !important;
+  color: #ffb4af !important;
+}
+
+/* Profile & Security & Language control radius harmonization */
+html[data-lg-jai="on"][data-lg-route="settings"] button[class*="_button_4jrpq_"],
+html[data-lg-jai="on"][data-lg-route="settings"] span[class*="_badge_4jrpq_"],
+html[data-lg-jai="on"][data-lg-route="settings"] button[class*="_trigger_2ct5f_"] {
+  border-radius: 9999px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] button[class*="_trigger_16pja_"] {
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Site-wide janitor+ promo / upsell boxes (Make your username shine, etc.) -> clean Liquid Glass without starry nebula image */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_goldNudge_"] {
+  border-radius: 22px !important;
+  border: 1px solid var(--lg-border) !important;
+  background: var(--lg-surface-control) !important;
+  background-image: none !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.6) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    var(--lg-shadow-md) !important;
+  overflow: hidden !important;
+}
+
+/* `_upsellBody_` is an inner wrapper inside an already-framed card — keep it transparent so there is no double box */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_upsellBody_"] {
+  background: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_goldNudge_"], [class*="_upsellBody_"]) :is(h1, h2, h3) {
+  font-family: var(--lg-font-display) !important;
+  letter-spacing: -0.02em !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_goldNudge_"], [class*="_upsellBody_"]) :is(p, span, div, button, a) {
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_goldNudge_"], [class*="_upsellBody_"])::before,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_goldNudge_"], [class*="_upsellBody_"])::after {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_nebula_"], img[src*="premium-nebula-bg"]) {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_goldNudgeCta_"] {
+  border-radius: 9999px !important;
+  background: var(--lg-accent) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 10px 24px var(--lg-accent-glow) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_goldNudgeCta_"]:hover {
+  background: var(--lg-accent-hover) !important;
+}
+
+/* Billing (`/billing`) macOS Tahoe Liquid Glass styling */
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_navPageTitle_smz2k_"],
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_card_en3e4_"] :is(h1, h2, h3) {
+  font-family: var(--lg-font-display) !important;
+  letter-spacing: -0.025em !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_card_en3e4_"],
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_card_en3e4_"] * {
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_card_en3e4_"] {
+  border-radius: 24px !important;
+  background: var(--lg-surface-control) !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.6) !important;
+  border: 1px solid var(--lg-border) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    var(--lg-shadow-md) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] label[class*="_row_en3e4_"] {
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  transition: background-color 180ms ease, border-color 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] label[class*="_rowSelected_en3e4_"] {
+  background: var(--lg-accent-tint) !important;
+  border-color: var(--lg-accent-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 18px rgba(10, 132, 255, 0.18) !important;
+}
+
+/* Billing FAQ accordion (`_wrap_lcad4_`): proper inner padding + Apple System Blue hover/focus */
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_wrap_lcad4_"] {
+  --billing-accent: #5ab0ff !important;
+  padding: 6px 22px !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_item_lcad4_"] {
+  padding: 14px 0 !important;
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_item_lcad4_"]:first-of-type {
+  border-top: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] button[class*="_trigger_lcad4_"] {
+  width: 100% !important;
+  padding: 4px 0 !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] button[class*="_trigger_lcad4_"]:hover {
+  color: #5ab0ff !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] button[class*="_trigger_lcad4_"]:focus-visible {
+  outline: 2px solid var(--lg-accent) !important;
+  outline-offset: 2px !important;
+  border-radius: 10px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_body_lcad4_"] a {
+  color: #5ab0ff !important;
+}
+
+/* Unified macOS Tahoe typography & glass cards for /profile-settings grouped pages (Verification, etc.) */
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_section_zu1b3_"],
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_section_zu1b3_"] * {
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_section_zu1b3_"] :is(h1, h2, h3, [class*="_sectionTitle_zu1b3_"]) {
+  font-family: var(--lg-font-display) !important;
+  letter-spacing: -0.025em !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_container_goghk_"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  gap: 20px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_statusBar_174sq_"] {
+  background: var(--lg-surface-card) !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-sat)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-sat)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  padding: 12px 16px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 22px rgba(0, 0, 0, 0.22) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_groupWrap_goghk_"] {
+  gap: 10px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_group_goghk_"] {
+  background: var(--lg-surface-card) !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-sat)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-sat)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 28px rgba(0, 0, 0, 0.26) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_container_goghk_"] [class*="_badgeExplainer_"] {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_container_goghk_"] :is([class*="badge" i]:not([class*="_badgeExplainer_"]), [class*="pill" i], [class*="status" i]:not([class*="_statusBar_"])) {
+  border-radius: 9999px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="settings"] [class*="_container_goghk_"] [class*="progress" i] {
+  border-radius: 9999px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="media"] [class*="_section_zu1b3_"] > div:last-child {
+  border-radius: 20px !important;
+}
+
+/* Prevent nested backdrop-filter inside blurred panels on /media-library, /create_character, /my_characters */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  [class*="_section_zu1b3_"],
+  [class*="_pageSidebar_smz2k_"],
+  [class*="_listPanel_1cz0c_"]
+) :is(
+  button[class*="_btn_1fl1d_"],
+  .react-select__control,
+  [class*="_dropzone_u16ct_"],
+  [class*="_menu_1ks50_"],
+  [class*="_submitButtonContainer_"],
+  a[class*="_createButton_1r92a_"]
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* My Characters (/my_characters) Tahoe Liquid Glass layout & circular radio fix */
+html[data-lg-jai="on"][data-lg-route="my_characters"] [class*="_pageSidebar_smz2k_"] {
+  padding: 18px !important;
+  border-radius: 20px !important;
+  background: rgba(12, 18, 30, 0.56) !important;
+  backdrop-filter: blur(20px) saturate(1.55) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 32px rgba(0, 0, 0, 0.24) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="my_characters"] [class*="_listPanel_1cz0c_"],
+html[data-lg-jai="on"][data-lg-route="my_characters"] [class*="_listPanel_1dvlm_"] {
+  padding: 20px !important;
+  border-radius: 20px !important;
+  background: rgba(14, 18, 28, 0.4) !important;
+  backdrop-filter: blur(18px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 32px rgba(0, 0, 0, 0.22) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="my_characters"] :is(
+  [class*="_controlSmGray_l4wzl_"],
+  .chakra-radio__control
+) {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+  border-radius: 9999px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="my_characters"] :is(
+  [class*="_controlSmGray_l4wzl_"],
+  .chakra-radio__control
+)[data-checked] {
+  border-color: var(--lg-accent) !important;
+  background: rgba(10, 132, 255, 0.22) !important;
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.24) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="my_characters"] a[class*="_createButton_1r92a_"] {
+  border-radius: 16px !important;
+  border: 1px dashed rgba(255, 255, 255, 0.26) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="my_characters"] a[class*="_createButton_1r92a_"]:hover {
+  border-color: rgba(10, 132, 255, 0.65) !important;
+  background: rgba(10, 132, 255, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(10, 132, 255, 0.2) !important;
+}
+
+/* /my_chats New Folder modal primary button (replace bright pink rgb(247, 134, 244)) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) button[class*="_button_y3tab_"][class*="_primary_y3tab_"] {
+  border-radius: 9999px !important;
+  background: var(--lg-accent) !important;
+  background-image: none !important;
+  border: 1px solid rgba(130, 192, 255, 0.55) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 6px 18px rgba(10, 132, 255, 0.32) !important;
+  transition: background-color 150ms ease, transform 120ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) button[class*="_button_y3tab_"][class*="_primary_y3tab_"]:hover {
+  background: #1a8eff !important;
+}
+
+/* /plus opaque backdrop (let Tahoe silk canvas show through) */
+html[data-lg-jai="on"][data-lg-route="plus"] [class*="_backdrop_1l9t1_"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}

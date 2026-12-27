@@ -1,0 +1,1133 @@
+/* ============================================================================
+ * 5. Catalog / Home / Search (`data-lg-route="catalog"`)
+ * ============================================================================ */
+
+/* Strip outer 12px border-radius & shadow from promo banner slide wrapper so no double corners appear */
+html[data-lg-jai="on"][data-lg-route="catalog"] .hp-plus-card-slide {
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+/* Promo banner: transform bright red holiday strip into calm macOS Tahoe frosted pill */
+html[data-lg-jai="on"][data-lg-route="catalog"] .hp-plus-banner {
+  background: rgba(255, 255, 255, 0.06) !important;
+  background-image: none !important;
+  backdrop-filter: blur(22px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.8) !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 10px 28px rgba(0, 0, 0, 0.26) !important;
+  overflow: hidden;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms var(--lg-ease-out) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] .hp-plus-banner:hover {
+  background: rgba(255, 255, 255, 0.095) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  transform: translateY(-1px);
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] .hp-plus-banner [class*="_flakes_i4sq7_"] {
+  opacity: 0.22 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] .hp-plus-banner,
+html[data-lg-jai="on"][data-lg-route="catalog"] .hp-plus-banner * {
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] .hp-plus-banner .hp-plus-banner-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+  letter-spacing: -0.01em !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] .hp-plus-banner .hp-plus-banner-cta {
+  background: var(--lg-accent) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 4px 14px var(--lg-accent-glow) !important;
+  font-weight: 500 !important;
+}
+
+/* Apple SF Pro Display section typography & generous vertical rhythm */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_header_ajdre_"] {
+  margin-bottom: 12px !important;
+}
+
+/* Release fixed 260px carousel height on My Chats so expanded cards never overlap Recently viewed */
+html[data-lg-jai="on"][data-lg-route="catalog"] :is(
+  [class*="_carousel_1jy7t_"],
+  [class*="_carouselViewport_1jy7t_"],
+  [class*="_carouselContainer_1jy7t_"],
+  [class*="_carouselSlide_1jy7t_"]
+) {
+  height: auto !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_carousel_1jy7t_"] {
+  padding-bottom: 6px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_section_yisgr_"] {
+  margin-top: 10px !important;
+  margin-bottom: 12px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_exploreSection_oncj9_"] {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Consistent 12px vertical rhythm across All/Limited, segment bar, and 24hrs/Weekly sliders */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_root_18g63_"] {
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_titleLink_ajdre_"],
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_title_yisgr_"] {
+  font-family: var(--lg-font-display) !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] .hp-grid-header {
+  margin-top: 10px !important;
+  margin-bottom: 14px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_eyebrowTitle_79nak_"] {
+  font-family: var(--lg-font-sans) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+  color: var(--lg-accent-text) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] h2[class*="_title_79nak_"] {
+  font-family: var(--lg-font-display) !important;
+  font-size: 28px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.14 !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+/* My Chats carousel cards on Home — refined macOS Tahoe layout & breathing room */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] {
+  height: auto !important;
+  min-height: 224px !important;
+  background: var(--lg-surface-card) !important;
+  overflow: visible !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  contain: style;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 26px rgba(0, 0, 0, 0.28) !important;
+  transition: transform 200ms var(--lg-ease-out), border-color 180ms ease, background-color 180ms ease !important;
+}
+
+/* Strip native purple/magenta gradient backdrop layers inside My Chats carousel cards */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] :is(
+  [class*="_gradientBorder_1qat4_"],
+  [class*="_backgroundOverlay_1qat4_"],
+  [class*="_gradientOverlay_1qat4_"],
+  [class*="_fadeOverlay_1qat4_"]
+) {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Spacious header row with subtle hairline separator */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_header_1qat4_"] {
+  position: relative !important;
+  z-index: 20 !important;
+  padding: 12px 14px 9px !important;
+  gap: 8px !important;
+  align-items: center !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Replace clunky yellow lock icon with a subtle frosted glass micro-badge */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_privateIndicator_1qat4_"] {
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_indicator_ut6tw_"] {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: rgba(255, 255, 255, 0.64) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_indicator_ut6tw_"] svg {
+  width: 11px !important;
+  height: 11px !important;
+  color: rgba(255, 255, 255, 0.68) !important;
+  fill: currentColor !important;
+}
+
+/* Lock-icon tooltip inside My Chats carousel cards: unclipped frosted Tahoe pill */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_tooltipText_1qat4_"] {
+  top: calc(100% + 8px) !important;
+  bottom: auto !important;
+  left: 0 !important;
+  right: auto !important;
+  margin: 0 !important;
+  width: max-content !important;
+  max-width: 220px !important;
+  padding: 6px 10px !important;
+  border-radius: 10px !important;
+  background: rgba(18, 22, 32, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 24px rgba(0, 0, 0, 0.42) !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  transform: none !important;
+  z-index: 40 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_tooltipText_1qat4_"]::after {
+  display: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_characterLink_1qat4_"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-family: var(--lg-font-display) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.015em !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_contentRow_1qat4_"] {
+  padding: 10px 14px 6px !important;
+  gap: 12px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_avatarContainer_1qat4_"],
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_botAvatar_1qat4_"] {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_avatarContainer_1qat4_"] {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_descriptionBox_1qat4_"] {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 16px !important;
+  padding: 10px 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_descriptionBox_1qat4_"],
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_markdownContainer_1qat4_"] {
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 12px !important;
+  line-height: 1.48 !important;
+  text-align: left !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_footerRow_1qat4_"] {
+  padding: 6px 14px 12px !important;
+  align-items: center !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_statsContainer_1qat4_"] {
+  padding: 0 !important;
+  gap: 4px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"] [class*="_statItem_1qat4_"] {
+  color: rgba(255, 255, 255, 0.62) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 11px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] a[class*="_continueButton_1qat4_"] {
+  background: var(--lg-accent) !important;
+  color: #ffffff !important;
+  font-family: var(--lg-font-sans) !important;
+  font-weight: 500 !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 6px 18px var(--lg-accent-glow) !important;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease, box-shadow 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] a[class*="_continueButton_1qat4_"]:hover {
+  background: var(--lg-accent-hover) !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 22px rgba(10, 132, 255, 0.42) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"]:hover {
+  background: rgba(255, 255, 255, 0.095) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 40px rgba(0, 0, 0, 0.38) !important;
+}
+
+/* Published chat / Recently viewed cards across all site routes */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_card_lixs0_"] {
+  background: var(--lg-surface-control) !important;
+  backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-sat)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-sat)) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 20px !important;
+  font-family: var(--lg-font-sans) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    var(--lg-shadow-md) !important;
+  transition: transform 220ms var(--lg-ease-out), border-color 200ms ease, background-color 200ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_card_lixs0_"]:hover {
+  background: var(--lg-surface-control-hover) !important;
+  border-color: var(--lg-border-strong) !important;
+  transform: translateY(-2px);
+}
+
+/* Mode toggle (`All` / `Limited Only`) & segment filter bar (`Following`, `Popular`, ...) */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_rootDesktopOrderMinus1_rncsm_"],
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_filtersDesktop_rncsm_"] {
+  flex-wrap: wrap !important;
+  row-gap: 10px !important;
+  align-items: center !important;
+  overflow: visible !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_orderSelectAuth_rncsm_"] {
+  position: static !important;
+  flex-shrink: 0 !important;
+  overflow: visible !important;
+  z-index: 30 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] .jn-radio-filter,
+html[data-lg-jai="on"][data-lg-route="catalog"] .jn-filter-bar {
+  flex-shrink: 0 !important;
+  background: var(--lg-surface-chrome) !important;
+  backdrop-filter: blur(24px) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 12px 30px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] .jn-radio-filter__name {
+  border-radius: 9999px !important;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] .jn-radio-filter__option input:checked + .jn-radio-filter__name {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] :is(button[class*="_filterButton_1vsdv_"], button[class*="_navigationButton_3343k_"], button.pp-fl-tags-expand-button, button[class*="_expandButton_"]) {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] :is(button[class*="_navigationButton_3343k_"], button.pp-fl-tags-expand-button, button[class*="_expandButton_"]) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] :is(button[class*="_navigationButton_3343k_"], button.pp-fl-tags-expand-button, button[class*="_expandButton_"]) svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: static !important;
+  inset: auto !important;
+}
+
+/* Material Icons ArrowBackIos (x: 0..11.67 inside 24x24 viewBox): ~16% optical center */
+html[data-lg-jai="on"][data-lg-route="catalog"] :is(button[class*="_navigationButton_3343k_"], button.pp-fl-tags-expand-button, button[class*="_expandButton_"]) svg:has(path[d^="M11.67 3.87"]) {
+  transform: translateX(16%) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] :is(button[class*="_filterButton_1vsdv_"], button[class*="_navigationButton_3343k_"]):hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  transform: scale(1.05);
+}
+
+/* Unified Tahoe Liquid Glass filter-bar tag pills (replaces boxy gold borders/text on /search & home) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  button[class*="_tag_fgxac_"],
+  button.pp-fl-tag-button,
+  button.profile-filter-tag-button,
+  a[href*="tag_id="] > span,
+  a[href*="custom_tags="] > span
+) {
+  border-radius: 9999px !important;
+  padding: 5px 12px !important;
+  background: rgba(255, 255, 255, 0.075) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 8px rgba(0, 0, 0, 0.16) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  button[class*="_tag_fgxac_"],
+  button.pp-fl-tag-button,
+  button.profile-filter-tag-button
+):hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  button[class*="_tag_fgxac_"][aria-pressed="true"],
+  button[class*="_tag_fgxac_"][class*="active" i],
+  button[class*="_tag_fgxac_"][class*="selected" i],
+  button.pp-fl-tag-button[aria-pressed="true"],
+  button.pp-fl-tag-button[class*="active" i],
+  button.pp-fl-tag-button[class*="selected" i],
+  button.profile-filter-tag-button[aria-pressed="true"]
+) {
+  background: rgba(10, 132, 255, 0.28) !important;
+  border-color: rgba(10, 132, 255, 0.72) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 14px rgba(10, 132, 255, 0.32) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  button[class*="_tag_fgxac_"][class*="exclude" i],
+  button.pp-fl-tag-button[class*="exclude" i]
+) {
+  background: rgba(255, 69, 58, 0.22) !important;
+  border-color: rgba(255, 105, 97, 0.6) !important;
+  color: #ffb4af !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] .jn-filter-bar__tab {
+  border-radius: 9999px !important;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] .jn-filter-bar__tab:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] .jn-filter-bar__tab--active {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Period toggle (`24hrs` / `Weekly`) on Trending */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_periodToggle_98mcy_"] {
+  background: var(--lg-surface-chrome) !important;
+  backdrop-filter: blur(24px) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 9999px !important;
+  padding: 3px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 12px 30px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_periodButton_98mcy_"] {
+  border-radius: 9999px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_periodButton_98mcy_"]:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_periodActive_98mcy_"] {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Character Grid Cards — clean neutral Liquid Glass for regular cards (`_wrapperDefault_`),
+ * while preserving event-themed palettes & icons (`_wrapperHalloween_`, Kinktober, etc.).
+ * Avoids per-card backdrop-filter (20-40 blurred cards stall scrolling & hover on catalog);
+ * real blur is reserved for floating chrome (header, popovers, modals). */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper {
+  position: relative !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  contain: layout style;
+  border-radius: 22px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 26px rgba(0, 0, 0, 0.28) !important;
+  overflow: hidden !important;
+  transition: transform 180ms var(--lg-ease-out), border-color 150ms ease, background-color 150ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) {
+  background: rgba(16, 20, 30, 0.76) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Strip native purple/magenta gradient backdrop layers ONLY on default & unlinked preview cards (preserve event palettes!) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) :is(.pp-cc-gradient-1, .pp-cc-gradient-2, .pp-cc-gradient-3) {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Rounded artwork frame with subtle specular rim, cheap dark placeholder during fast scroll (VIS-01) & smooth hover zoom */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper [class*="_avatarRatio_"] {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-avatar {
+  border-radius: 13px !important;
+  transition: transform 280ms var(--lg-ease-out) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:hover .pp-cc-avatar {
+  transform: scale(1.03);
+}
+
+/* Floating frosted glass stats capsule — remove folded-corner clip-path on all cards (event cards keep their gradient/star palette) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-ribbon {
+  position: absolute !important;
+  right: 8px !important;
+  top: 8px !important;
+  left: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  z-index: 5 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-ribbon-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px 9px !important;
+  border-radius: 9999px !important;
+  clip-path: none !important;
+  background: rgba(12, 16, 26, 0.78) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 12px rgba(0, 0, 0, 0.34) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-ribbon, .pp-cc-ribbon-wrap)::before,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-ribbon, .pp-cc-ribbon-wrap)::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Keep inner card stack filling 100% height with uniform neutral glass (prevents creator CSS bottom-edge gaps & color clashes) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) :is([class*="_stack_1lzk6_"], .profile-character-card-stack) {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Crisp neutral Apple-style card typography */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-name {
+  color: rgba(255, 255, 255, 0.96) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+  font-family: var(--lg-font-display) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .profile-character-card-name-box {
+  background: transparent !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-creator-name {
+  color: rgba(255, 255, 255, 0.56) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  transition: color 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-creator-name:hover {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description {
+  margin: 0 !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+/* Ensure inline creator colors inside card summaries remain readable on any card backdrop */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) .pp-cc-description * {
+  color: rgba(255, 255, 255, 0.78) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Custom tags — Tahoe Tinted Glass preset (radius: 9999px, tint: 14%, rim: 34%, sat: 68%) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .pp-cc-tags-custom,
+  button[class*="_tag_fgxac_"][data-lg-tag-accent][style*="--tag-accent"]
+) {
+  border-radius: 9999px !important;
+  background: color-mix(in srgb, var(--tag-accent, currentColor) 14%, rgba(255, 255, 255, 0.06)) !important;
+  background-image: none !important;
+  border: 1px solid color-mix(in srgb, var(--tag-accent, currentColor) 34%, rgba(255, 255, 255, 0.12)) !important;
+  color: color-mix(in srgb, var(--tag-accent, #ffffff) 68%, #ffffff) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Search tag filter bar wrapped in a single Tahoe glass capsule */
+html[data-lg-jai="on"][data-lg-route="catalog"] .pp-fl-tags-filter {
+  border-radius: 9999px !important;
+  padding: 5px 8px !important;
+  background: rgba(20, 26, 40, 0.52) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 28px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(20px) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.75) !important;
+}
+
+/* TAG-01: Reserve space for right scroll/expand chevrons so they never overlap the rightmost tag */
+html[data-lg-jai="on"][data-lg-route="catalog"] :is([class*="_collapsedContainerWrapper_3343k_"], .pp-fl-tags-scroll-wrapper) {
+  position: relative !important;
+  padding-right: 44px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] :is(button.pp-fl-tags-scroll-right, button[class*="_navigationButtonRight_3343k_"], button.pp-fl-tags-expand-button, button[class*="_expandButton_"]) {
+  z-index: 6 !important;
+  background: rgba(18, 24, 38, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 14px rgba(0, 0, 0, 0.38) !important;
+}
+
+/* Remove native opaque dark fade strips inside the tag filter bar (edge fade uses mask-image) */
+html[data-lg-jai="on"][data-lg-route="catalog"] .pp-fl-tags-filter :is(
+  [class*="_gradientLeft_3343k_"],
+  [class*="_gradientRight_3343k_"]
+) {
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+}
+
+/* Subtle glass hairline divider (replace purple line + sparkle image ONLY on default & unlinked preview cards; preserve event icons!) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) .pp-cc-star-line {
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) .pp-cc-star {
+  display: none !important;
+}
+
+/* Normalize tag list geometry against creator profile CSS overrides (prevents collapsed/overlapping Limitless tags) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-tags .chakra-wrap__list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-tags-wrap, li[class*="_tagsItemLimitless_"]) {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+/* Unified frosted capsule tag pills across all character cards & lists */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-tags-item:not(.pp-cc-tags-custom),
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-tags-item:not(.pp-cc-tags-custom) {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  border-radius: 9999px !important;
+  padding: 3px 9px !important;
+  background: rgba(255, 255, 255, 0.075) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-tag-limitless, [class*="tagLimitless" i], [class*="_limitless_"])::before,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-tag-limitless, [class*="tagLimitless" i], [class*="_limitless_"])::after {
+  content: none !important;
+  display: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-tags-custom,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-tags-custom {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  padding: 3px 9px !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-tags-item:not(.pp-cc-tags-custom):hover,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-tags-item:not(.pp-cc-tags-custom):hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-tag-limitless {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: fit-content !important;
+  height: auto !important;
+  padding: 3px 9px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 96, 140, 0.16) !important;
+  border: 1px solid rgba(255, 128, 164, 0.34) !important;
+  color: rgba(255, 214, 226, 0.96) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-tokens-count {
+  color: rgba(255, 255, 255, 0.54) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper [class*="_tags_1lzk6_"] {
+  margin: auto 0 0 0 !important;
+  padding: 8px 10px 30px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper [class*="_tokensBox_"] {
+  bottom: 0 !important;
+  padding: 6px 10px 9px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Keep token count above action button (e.g. Blocked card "Unblock") instead of overlapping it */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:has(button) [class*="_tags_1lzk6_"] {
+  padding-bottom: 8px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:has(button) [class*="_tokensBox_"] {
+  position: static !important;
+  bottom: auto !important;
+  margin-top: 4px !important;
+  margin-bottom: 8px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper button {
+  border-radius: 9999px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper {
+  padding-bottom: 0 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:hover {
+  transform: translateY(-4px);
+}
+
+/* Apple HIG One-Layer Rule: calm, quiet content cards without per-card backdrop-filter
+ * so scrolling & hovering stay locked at 60+ fps, reserving blur for floating chrome.
+ * Scoped to `_wrapperDefault_` on `.pp-cc-wrapper` so event-themed cards (Kinktober/Halloween)
+ * keep their native event palette & accent border. */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.pp-cc-wrapper[class*="_wrapperDefault_"], [class*="_chatCard_1qat4_"], [class*="_card_lixs0_"]) {
+  position: relative !important;
+  background: rgba(16, 20, 30, 0.76) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  contain: layout style;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 26px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.pp-cc-wrapper[class*="_wrapperDefault_"], [class*="_chatCard_1qat4_"], [class*="_card_lixs0_"]):hover {
+  background: var(--lg-surface-card-hover) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 18px 38px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* PERF-01: GPU-composited cursor spotlight on `.pp-cc-wrapper` — ZERO transition delay on transform,
+ * only opacity fades in/out so spotlight tracks cursor instantaneously at 60+ fps with zero repaint. */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper::after {
+  content: "" !important;
+  position: absolute !important;
+  top: -220px !important;
+  left: -220px !important;
+  width: 440px !important;
+  height: 440px !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  opacity: 0 !important;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, transparent 62%) !important;
+  transform: translate3d(var(--lg-mx, -9999px), var(--lg-my, -9999px), 0) !important;
+  transition: opacity 140ms ease !important;
+  will-change: transform, opacity;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper[data-lg-hover="true"]::after {
+  opacity: 1 !important;
+}
+
+/* Overflow-visible carousel, published chat & script cards keep zero-transition radial spotlight */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  [class*="_chatCard_1qat4_"],
+  [class*="_card_lixs0_"],
+  [class*="_card_121dq_"],
+  [class*="_card_1p3xh_"]
+)[data-lg-hover="true"] {
+  background-image: radial-gradient(
+    260px circle at var(--lg-mx, 50%) var(--lg-my, 20%),
+    rgba(255, 255, 255, 0.085),
+    transparent 60%
+  ) !important;
+}
+
+/* Harmonize janitor+ inline promo card into clean Liquid Glass (remove neon foil, gold border & serif stats) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card [class*="_card_4b3hw_"] {
+  background: rgba(16, 20, 30, 0.76) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 26px rgba(0, 0, 0, 0.28) !important;
+  overflow: hidden !important;
+  font-family: var(--lg-font-sans) !important;
+  transition: transform 180ms var(--lg-ease-out), border-color 150ms ease, background-color 150ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card :is(strong, b, h1, h2, h3, span, div, p) {
+  font-family: var(--lg-font-display) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card [class*="_card_4b3hw_"]:hover {
+  background: var(--lg-surface-card-hover) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  transform: translateY(-4px);
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card :is([class*="_foil_4b3hw_"], [class*="_glint_4b3hw_"]),
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card [class*="_card_4b3hw_"]::before,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card [class*="_card_4b3hw_"]::after {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card [class*="_artwork_4b3hw_"] {
+  background: none !important;
+  background-image: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card [class*="_starLine_4b3hw_"] {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card [class*="_starLine_4b3hw_"] img {
+  display: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card a[class*="_cta_4b3hw_"] {
+  border-radius: 9999px !important;
+  background: var(--lg-accent) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 8px 22px var(--lg-accent-glow) !important;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .hp-plus-grid-card a[class*="_cta_4b3hw_"]:hover {
+  background: var(--lg-accent-hover) !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+ * 5b. For You / Discover Feed (`/?segment=discover`, `/discover`, `/for-you`)
+ * ============================================================================ */
+
+html[data-lg-jai="on"][data-lg-route="catalog"] :is(
+  [class*="_titleCard_12xdy_"],
+  [class*="_profileCard_12xdy_"],
+  [class*="_metaCard_12xdy_"],
+  [class*="_storyCard_12xdy_"],
+  [class*="_commentsTeaser_12xdy_"]
+) {
+  background: var(--lg-surface-card) !important;
+  backdrop-filter: blur(18px) saturate(1.55) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 22px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 30px rgba(0, 0, 0, 0.28) !important;
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_titleCard_12xdy_"] :is(h1, h2, [class*="_titleRow_12xdy_"]) {
+  font-family: var(--lg-font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_portraitFrame_12xdy_"] {
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  overflow: hidden !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_follow_12xdy_"] {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-weight: 500 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 150ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_follow_12xdy_"]:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  transform: translateY(-1px);
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_cardAction_7a0mk_"] {
+  background: rgba(14, 16, 24, 0.62) !important;
+  backdrop-filter: blur(14px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_metaCard_12xdy_"] :is(a[class*="_link_19u64_"], a[class*="_link_1sxu6_"]) {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_nav_7a0mk_"] {
+  background: var(--lg-surface-chrome) !important;
+  backdrop-filter: blur(24px) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 26px rgba(0, 0, 0, 0.34) !important;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_nav_7a0mk_"]:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  transform: translateY(-1px);
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_chat_7a0mk_"] {
+  background: var(--lg-accent) !important;
+  background-color: var(--lg-accent) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  font-family: var(--lg-font-sans) !important;
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 10px 28px var(--lg-accent-glow) !important;
+  transition: background-color 180ms ease, transform 160ms ease, box-shadow 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_chat_7a0mk_"]::before,
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_chat_7a0mk_"]::after {
+  background: none !important;
+  background-image: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_chat_7a0mk_"] * {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_chat_7a0mk_"]:hover {
+  background: var(--lg-accent-hover) !important;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    0 12px 32px rgba(10, 132, 255, 0.44) !important;
+}

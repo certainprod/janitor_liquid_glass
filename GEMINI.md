@@ -7,7 +7,7 @@
 
 ## Commands
 - `npm run typecheck` — `tsc --noEmit`
-- `npm test` — `vitest run` (12 files / 74 tests, incl. `tests/design-system-invariants.test.ts`)
+- `npm test` — `vitest run` (12 files / 76 tests, incl. `tests/design-system-invariants.test.ts`)
 - `npm run build:chrome` — builds `.output/chrome-mv3/manifest.json` (1.65 MB)
 - `npm run build:firefox` — builds `.output/firefox-mv2/manifest.json` (1.65 MB, `gecko.id: liquid-glass@janitorai.local`, `gecko_android >= 128.0`)
 - `npm run build:userscript` — builds single-file `.output/userscript/janitorai-liquid-glass.user.js` (1.21 MB, Safari iOS Userscripts/Stay)
@@ -17,7 +17,7 @@
 - `src/storage/settings.ts` & `src/storage/updater.ts` — versioned (`schemaVersion: 1`) settings + GitHub Releases updater (`GM.xmlHttpRequest` / `GM_xmlhttpRequest` to bypass `janitorai.com` CSP `connect-src`, plain `fetch` fallback without `cache-control` on `api.github.com`).
 - `src/entrypoints/popup/` & `public/icon/{16,32,48,96,128}.png` — Full macOS Tahoe Liquid Glass settings popup (all settings, gliding segmented capsules, smooth rAF sliders, Updates check, Reset defaults) + Tahoe droplet icons (`scripts/generate-icons.mjs`). WebExtension builds no longer inject settings into JanitorAI's DOM; `ChatFloatingDock` / `SettingsDrawer` is gated strictly on `showFloatingDock === true` (Safari iOS Userscript only).
 - `src/adapters/` — `card-spotlight.ts` (cached DOMRect, GPU `::after` layer, `0.11ms` avg pointermove), `segmented-slider.ts` (scoped/debounced horizontal + vertical gliding capsules), `exit-animator.ts` (no style-attr thrash), `scroll-fade.ts`, `panel-transitions.ts`, `details-animator.ts`, `tag-colors.ts`, `route-observer.ts` (incl. `analytics`), `mobile-env.ts`, `cloudflare-guard.ts`, `firefox-webgl-bridge.ts`, `dom-bridge.ts`.
-- `src/styles/` — `overlay.css`, `design-primitives.css` (unified `--lg-*` tokens & low-specificity `:where()` semantic Tahoe layer loaded before route skins; contract in `docs/design-system.md`), `chat-skin.css` (2-line bot title, edit mode, assistant menu, zero hover bar, clean open-drawer header), `character-skin.css` (pinned comments, 0-token accordions, 4 confirmation dialogs, stats tooltips), `site-skin.css` (event palettes preserved on `:not([class*="_wrapperDefault_"])`, unclipped ribbon capsules, search/filter/subscriptions overhaul, tag chevron clearance), `mobile-skin.css`.
+- `src/styles/` — `overlay.css`, `design-primitives.css` (unified `--lg-*` tokens incl. `--lg-surface-floating-dark`, low-specificity `:where()` semantic Tahoe layer loaded before route skins; contract in `docs/design-system.md`), `chat-skin.css` (2-line bot title, edit mode, assistant menu, zero hover bar, clean open-drawer header), `character-skin.css` (pinned comments, 0-token accordions, 4 confirmation dialogs, stats tooltips), `site-skin.css` (thin `@import` barrel over `src/styles/site/{shared,workspace,catalog,profile,scripts}.css` — event palettes preserved on `:not([class*="_wrapperDefault_"])`, unclipped ribbon capsules, search/filter/subscriptions overhaul, tag chevron clearance, dark smoked glass controls on light profiles), `mobile-skin.css`.
 - `src/shell/` — `mount-shell.tsx`, `GlassShellRoot.tsx`, `SiteBackdropLayer.tsx`, `TahoeSilkCanvas.tsx`, `SiteSwitchesBridge.tsx` (expanded to Chakra/`role="switch"`), `ChatFloatingDock.tsx`, `SettingsDrawer.tsx`, `NativeControlsBridge.tsx`, `CharacterControlsBridge.tsx`.
 
 ## Live Chrome DevTools Workflow
