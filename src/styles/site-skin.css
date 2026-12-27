@@ -925,11 +925,38 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-pg-page-button {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .pp-pg-page-button,
+  .pp-pg-prev-button,
+  .pp-pg-next-button,
+  .pp-pg-arrow-button
+) {
   border-radius: 9999px !important;
-  border: 1px solid transparent !important;
+  background: rgba(16, 20, 30, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
   font-variant-numeric: tabular-nums !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.24) !important;
   transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .pp-pg-prev-button,
+  .pp-pg-next-button,
+  .pp-pg-arrow-button
+) svg {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  .pp-pg-prev-button:disabled,
+  .pp-pg-next-button:disabled,
+  .pp-pg-arrow-button:disabled
+) {
+  background: rgba(16, 20, 30, 0.42) !important;
+  color: rgba(255, 255, 255, 0.56) !important;
 }
 
 /* Footer links: replace native purple links with calm Apple secondary & accent tones */
@@ -959,8 +986,8 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-pg-page-button:hover {
-  background: rgba(255, 255, 255, 0.12) !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
+  background: rgba(28, 34, 48, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-pg-page-button-active {
@@ -1219,8 +1246,8 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_dropzone_u16ct_"], a[class*="_createButton_1r92a_"]) {
   background: var(--lg-surface-control) !important;
-  backdrop-filter: blur(16px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(1.5) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px dashed var(--lg-border-strong) !important;
   border-radius: 22px !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
@@ -1255,8 +1282,8 @@ html[data-lg-jai="on"][data-lg-route="settings"] [class*="_toolbar_1ks50_"] {
 html[data-lg-jai="on"]:is([data-lg-route="create_character"], [data-lg-route="settings"]) [class*="_menu_1ks50_"][class*="_bar_1ks50_"],
 html[data-lg-jai="on"][data-lg-route="settings"] [class*="_menu_1ks50_"] {
   background: rgba(20, 24, 36, 0.74) !important;
-  backdrop-filter: blur(22px) saturate(1.75) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.75) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 17px 17px 0 0 !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
@@ -1301,8 +1328,8 @@ html[data-lg-jai="on"]:is([data-lg-route="create_character"], [data-lg-route="se
 html[data-lg-jai="on"][data-lg-route="create_character"] [class*="_submitButtonContainer_16n2p_"] {
   padding: 12px 18px !important;
   background: rgba(18, 22, 34, 0.76) !important;
-  backdrop-filter: blur(24px) saturate(1.85) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(1.85) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
   border-radius: 18px !important;
   box-shadow:
@@ -1360,8 +1387,102 @@ html[data-lg-jai="on"][data-lg-route="create_character"] [class*="_movedNotice_1
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
+/* Auto-save restored banner (`_banner_nj6hk_` / `_button_nj6hk_`) on create/edit forms */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_banner_nj6hk_"] {
+  background: var(--lg-surface-control) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: var(--lg-radius-lg) !important;
+  padding: 12px 16px !important;
+  gap: 12px !important;
+  color: var(--lg-text-primary) !important;
+  font-family: var(--lg-font-sans) !important;
+  box-shadow: inset 0 1px 0 var(--lg-rim-top) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_button_nj6hk_"] {
+  background: rgba(255, 255, 255, 0.1) !important;
+  background-image: none !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: var(--lg-radius-pill) !important;
+  padding: 6px 14px !important;
+  min-height: 32px !important;
+  height: auto !important;
+  color: var(--lg-text-primary) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  transition: background-color var(--lg-dur-fast) ease, border-color var(--lg-dur-fast) ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_button_nj6hk_"]:hover {
+  background: var(--lg-surface-control-hover) !important;
+  border-color: var(--lg-border-strong) !important;
+  color: #ffffff !important;
+}
+
 html[data-lg-jai="on"][data-lg-route="create_character"] button[class*="_tab_1f0iu_"] {
-  border-radius: 12px 12px 0 0 !important;
+  border-radius: 9999px !important;
+  border: 1px solid transparent !important;
+  border-bottom: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 6px 14px !important;
+  font-family: var(--lg-font-sans) !important;
+  font-weight: 500 !important;
+  color: var(--lg-text-secondary) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] button[class*="_tabActive_1f0iu_"] {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] [class*="_tabList_1f0iu_"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border-radius: 9999px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] button[class*="_addTab_1f0iu_"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  line-height: 1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--lg-text-primary) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="create_character"] button[class*="_addTab_1f0iu_"]:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Vertical workspace sidebar nav (`_navList_smz2k_`) must be a rounded card, never an oval pill */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_navList_smz2k_"] {
+  border-radius: 22px !important;
+  padding: 6px !important;
+  gap: 4px !important;
+}
+
+/* Clean borderless rows inside Tags & generic [role="listbox"] dropdowns (macOS Tahoe menu style) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [role="listbox"] [role="option"] {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="create_character"] button[class*="_modeButton_1f0iu_"] {
@@ -2403,13 +2524,13 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   transition: transform 180ms var(--lg-ease-out), border-color 150ms ease, background-color 150ms ease !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper[class*="_wrapperDefault_"] {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) {
   background: rgba(16, 20, 30, 0.76) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
-/* Strip native purple/magenta gradient backdrop layers ONLY on default cards (preserve event palettes!) */
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper[class*="_wrapperDefault_"] :is(.pp-cc-gradient-1, .pp-cc-gradient-2, .pp-cc-gradient-3) {
+/* Strip native purple/magenta gradient backdrop layers ONLY on default & unlinked preview cards (preserve event palettes!) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) :is(.pp-cc-gradient-1, .pp-cc-gradient-2, .pp-cc-gradient-3) {
   background: none !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -2438,9 +2559,15 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 
 /* Floating frosted glass stats capsule — remove folded-corner clip-path on all cards (event cards keep their gradient/star palette) */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-ribbon {
+  position: absolute !important;
   right: 8px !important;
   top: 8px !important;
+  left: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
   padding: 0 !important;
+  width: auto !important;
+  height: auto !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -2450,24 +2577,48 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-ribbon-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
   padding: 3px 9px !important;
   border-radius: 9999px !important;
   clip-path: none !important;
-  background: rgba(14, 16, 24, 0.78) !important;
+  background: rgba(12, 16, 26, 0.78) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  color: rgba(255, 255, 255, 0.94) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
   font-variant-numeric: tabular-nums !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 4px 12px rgba(0, 0, 0, 0.32) !important;
+    0 4px 12px rgba(0, 0, 0, 0.34) !important;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-ribbon, .pp-cc-ribbon-wrap)::before,
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-ribbon, .pp-cc-ribbon-wrap)::after {
   display: none !important;
   content: none !important;
+}
+
+/* Keep inner card stack filling 100% height with uniform neutral glass (prevents creator CSS bottom-edge gaps & color clashes) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) :is([class*="_stack_1lzk6_"], .profile-character-card-stack) {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 /* Crisp neutral Apple-style card typography */
@@ -2477,6 +2628,10 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   font-weight: 500 !important;
   letter-spacing: -0.015em !important;
   font-family: var(--lg-font-display) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .profile-character-card-name-box {
+  background: transparent !important;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-creator-name {
@@ -2491,9 +2646,17 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description {
-  color: rgba(255, 255, 255, 0.72) !important;
+  margin: 0 !important;
+  color: rgba(255, 255, 255, 0.78) !important;
   font-size: 12px !important;
   line-height: 1.45 !important;
+}
+
+/* Ensure inline creator colors inside card summaries remain readable on any card backdrop */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) .pp-cc-description * {
+  color: rgba(255, 255, 255, 0.78) !important;
+  background: transparent !important;
+  background-color: transparent !important;
 }
 
 /* Custom tags — Tahoe Tinted Glass preset (radius: 9999px, tint: 14%, rim: 34%, sat: 68%) */
@@ -2548,21 +2711,52 @@ html[data-lg-jai="on"][data-lg-route="catalog"] .pp-fl-tags-filter :is(
   background-image: none !important;
 }
 
-/* Subtle glass hairline divider (replace purple line + sparkle image ONLY on default cards; preserve event icons!) */
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper[class*="_wrapperDefault_"] .pp-cc-star-line {
+/* Subtle glass hairline divider (replace purple line + sparkle image ONLY on default & unlinked preview cards; preserve event icons!) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) .pp-cc-star-line {
   border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
   background: none !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper[class*="_wrapperDefault_"] .pp-cc-star {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) .pp-cc-star {
   display: none !important;
+}
+
+/* Normalize tag list geometry against creator profile CSS overrides (prevents collapsed/overlapping Limitless tags) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-tags .chakra-wrap__list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-tags-wrap, li[class*="_tagsItemLimitless_"]) {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 0 0 auto !important;
 }
 
 /* Unified frosted capsule tag pills across all character cards & lists */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-tags-item:not(.pp-cc-tags-custom),
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-tags-item:not(.pp-cc-tags-custom) {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
   border-radius: 9999px !important;
-  padding: 2px 9px !important;
+  padding: 3px 9px !important;
   background: rgba(255, 255, 255, 0.075) !important;
   background-image: none !important;
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
@@ -2570,16 +2764,32 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   font-family: var(--lg-font-sans) !important;
   font-size: 11px !important;
   font-weight: 500 !important;
+  line-height: 1.25 !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
 }
 
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-tag-limitless, [class*="tagLimitless" i], [class*="_limitless_"])::before,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-tag-limitless, [class*="tagLimitless" i], [class*="_limitless_"])::after {
+  content: none !important;
+  display: none !important;
+}
+
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-tags-custom,
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-tags-custom {
-  padding: 2px 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  padding: 3px 9px !important;
   font-family: var(--lg-font-sans) !important;
   font-size: 11px !important;
   font-weight: 500 !important;
+  line-height: 1.25 !important;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
 }
 
@@ -2591,24 +2801,36 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-tag-limitless {
-  background: rgba(255, 96, 140, 0.14) !important;
-  border-color: rgba(255, 128, 164, 0.3) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: fit-content !important;
+  height: auto !important;
+  padding: 3px 9px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 96, 140, 0.16) !important;
+  border: 1px solid rgba(255, 128, 164, 0.34) !important;
   color: rgba(255, 214, 226, 0.96) !important;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-tokens-count {
-  color: rgba(255, 255, 255, 0.48) !important;
+  color: rgba(255, 255, 255, 0.54) !important;
   font-variant-numeric: tabular-nums !important;
   font-size: 11px !important;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper [class*="_tags_1lzk6_"] {
-  padding-bottom: 22px !important;
+  margin: auto 0 0 0 !important;
+  padding: 8px 10px 30px !important;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper [class*="_tokensBox_"] {
-  bottom: 6px !important;
-  padding-bottom: 2px !important;
+  bottom: 0 !important;
+  padding: 6px 10px 9px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 /* Keep token count above action button (e.g. Blocked card "Unblock") instead of overlapping it */
@@ -2628,7 +2850,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper {
-  padding-bottom: 4px !important;
+  padding-bottom: 0 !important;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:hover {
@@ -2943,32 +3165,41 @@ html[data-lg-jai="on"][data-lg-route="profile"] :is(
 
 html[data-lg-jai="on"][data-lg-route="profile"] .pp-tabs-wrapper {
   padding: 4px !important;
-  background: var(--lg-surface-control) !important;
+  background: rgba(16, 20, 30, 0.68) !important;
   backdrop-filter: blur(18px) saturate(1.6) !important;
   -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
-  border: 1px solid var(--lg-border) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
   border-radius: 9999px !important;
-  box-shadow: inset 0 1px 0 var(--lg-rim-top) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 6px 18px rgba(0, 0, 0, 0.24) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="profile"] .pp-tabs-button {
   border-radius: 9999px !important;
   border: none !important;
+  color: rgba(255, 255, 255, 0.88) !important;
   transition: background-color 180ms ease, color 180ms ease !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="profile"] .pp-tabs-button[aria-selected="true"] {
-  background: rgba(255, 255, 255, 0.16) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="profile"] .pp-tabs-indicator {
   display: none !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="profile"] .pp-fl-filter-button,
+html[data-lg-jai="on"][data-lg-route="profile"] .pp-fl-filter-button {
+  background: rgba(16, 20, 30, 0.68) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
 html[data-lg-jai="on"][data-lg-route="profile"] .pp-fl-filter-button svg {
-  color: rgba(255, 255, 255, 0.86) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
 }
 
 /* ============================================================================
@@ -3052,10 +3283,12 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   button[aria-label*="Следующ" i]
 ) {
   border-radius: 9999px !important;
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  color: rgba(255, 255, 255, 0.9) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  background: rgba(16, 20, 30, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.24) !important;
   transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease !important;
 }
 
@@ -3068,9 +3301,36 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   button[aria-label*="Предыдущ" i],
   button[aria-label*="Следующ" i]
 ):hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.16) !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: rgba(28, 34, 48, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
   color: #ffffff !important;
+}
+
+/* Unclip pagination page-number shadows so outer rings never slice vertically/horizontally */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_pagesContainer_1jhaa_"] {
+  overflow: visible !important;
+  padding: 6px 8px !important;
+  margin: -6px -8px !important;
+}
+
+/* Dark smoked glass footer on profiles so white text stays legible on bright/white creator themes */
+html[data-lg-jai="on"][data-lg-route="profile"] :is(footer.pp-footer, footer[class*="_footer_iuvhl_"]) {
+  background: rgba(16, 20, 30, 0.72) !important;
+  backdrop-filter: blur(18px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 22px !important;
+  padding: 18px 24px !important;
+  margin: 24px auto 16px !important;
+  max-width: min(1280px, calc(100% - 24px)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 28px rgba(0, 0, 0, 0.28) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="profile"] :is(footer.pp-footer, footer[class*="_footer_iuvhl_"]) :is(a[class*="_link_iuvhl_"], button[class*="_languageLink_iuvhl_"]) {
+  color: rgba(255, 255, 255, 0.82) !important;
 }
 
 /* Bot feed footer bar (`Создан ... / Открыть страницу персонажа >` + Discord link pill) */
@@ -3413,8 +3673,8 @@ html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_submitButtonContainer_
   padding: 12px 16px !important;
   border-radius: 18px !important;
   background: rgba(14, 18, 28, 0.64) !important;
-  backdrop-filter: blur(18px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.5) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
@@ -4522,6 +4782,23 @@ html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_tabs_ghfyg_"][data-lg-
 html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_viewToggle_b9f6y_"][data-lg-slider-ready="true"] button[class*="_active_b9f6y_"] {
   background: transparent !important;
   box-shadow: none !important;
+}
+
+/* Prevent nested backdrop-filter inside blurred panels on /media-library, /create_character, /my_characters */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
+  [class*="_section_zu1b3_"],
+  [class*="_pageSidebar_smz2k_"],
+  [class*="_listPanel_1cz0c_"]
+) :is(
+  button[class*="_btn_1fl1d_"],
+  .react-select__control,
+  [class*="_dropzone_u16ct_"],
+  [class*="_menu_1ks50_"],
+  [class*="_submitButtonContainer_"],
+  a[class*="_createButton_1r92a_"]
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* My Characters (/my_characters) Tahoe Liquid Glass layout & circular radio fix */

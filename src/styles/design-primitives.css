@@ -548,7 +548,10 @@ html[data-lg-jai="on"] :where(
   [role="listbox"],
   .pp-uc-background,
   [class*="_headerContainer_"],
-  [data-chat-composer="true"]
+  [data-chat-composer="true"],
+  [class*="_section_zu1b3_"],
+  [class*="_pageSidebar_smz2k_"],
+  [class*="_listPanel_1cz0c_"]
 ) :where(
   [role="menu"],
   [role="listbox"],
@@ -556,7 +559,12 @@ html[data-lg-jai="on"] :where(
   [role="dialog"],
   [role="alertdialog"],
   [class*="_accordionPanel_"],
-  [class*="_bar_1vqwy_"]
+  [class*="_bar_1vqwy_"],
+  .react-select__control,
+  [class*="_dropzone_u16ct_"],
+  [class*="_menu_1ks50_"],
+  [class*="_submitButtonContainer_"],
+  a[class*="_createButton_1r92a_"]
 ):not([data-lg-overlay-root] *):not([data-glass-popup]) {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
