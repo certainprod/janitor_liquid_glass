@@ -930,6 +930,8 @@ html[data-lg-material="tinted"] .lg-settings-popover {
   html[data-lg-jai="on"] .lg-settings-popover,
   .lg-settings-popover {
     position: fixed !important;
+    display: flex !important;
+    flex-direction: column !important;
     left: max(10px, env(safe-area-inset-left)) !important;
     right: max(10px, env(safe-area-inset-right)) !important;
     bottom: max(12px, env(safe-area-inset-bottom)) !important;
@@ -952,9 +954,12 @@ html[data-lg-material="tinted"] .lg-settings-popover {
   }
 
   .lg-ui-body {
-    max-height: calc(86dvh - 148px - env(safe-area-inset-bottom));
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
   }
 
+  html[data-lg-jai="on"] .lg-settings-popover[data-state="open"],
   .lg-settings-popover[data-state="open"] {
     transform: translate3d(0, 0, 0) scale(1);
   }
