@@ -1397,6 +1397,49 @@ html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_bot
   left: 14px !important;
 }
 
+/* Move intro/swipe counter (`1 / 6`) off the bottom-center border line into a crisp pill aligned with `>` */
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-bubbles="on"] [class*="_messageCounter_"] {
+  left: auto !important;
+  right: 46px !important;
+  bottom: 17px !important;
+  transform: none !important;
+  height: 22px !important;
+  line-height: 22px !important;
+  padding: 0 8px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 2 !important;
+}
+
+/* AI fiction disclaimer pill (`_disclaimer_ldowp_`) at top of chat -> Tahoe Liquid Glass capsule */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_disclaimer_ldowp_"] {
+  border-radius: var(--lg-radius-pill) !important;
+  background: var(--lg-surface-control) !important;
+  background-image: none !important;
+  border: 1px solid var(--lg-border) !important;
+  padding: 6px 14px !important;
+  color: var(--lg-text-secondary) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: inset 0 1px 0 var(--lg-rim-top) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_disclaimer_ldowp_"] span {
+  font-family: var(--lg-font-sans) !important;
+  color: inherit !important;
+}
+
 /* Message avatar & action buttons: macOS Tahoe polish matching catalog cards */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageAvatarImage_"] {
   border-radius: 14px !important;

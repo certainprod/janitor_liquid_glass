@@ -41,8 +41,11 @@ export default defineConfig({
       gecko: {
         id: 'liquid-glass@janitorai.local',
         strict_min_version: '128.0',
+        data_collection_permissions: {
+          required: ['none'],
+        },
         ...(FIREFOX_UPDATE_URL ? { update_url: FIREFOX_UPDATE_URL } : {}),
-      },
+      } as any,
       gecko_android: {
         strict_min_version: '128.0',
       },
