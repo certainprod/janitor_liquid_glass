@@ -4,6 +4,7 @@ import {
   clampCardTagList,
   computeCardBodyBudget,
   syncCardDescriptionState,
+  syncCardTitleState,
   installCardTagsClamp,
 } from '@/adapters/card-tags-clamp';
 
@@ -196,5 +197,38 @@ describe('card-tags-clamp', () => {
     expect(computeCardBodyBudget(1, 6, false)).toEqual({ descLines: 1, maxTagRows: 5 });
     // Balanced card -> keeps default 3 lines / 4 tag rows
     expect(computeCardBodyBudget(4, 5, false)).toEqual({ descLines: 3, maxTagRows: 4 });
+  });
+
+  it('sets data-lg-title-clipped only when card title overflows horizontally and clears it on dispose', () => {
+    const card = document.createElement('div');
+    card.className = 'pp-cc-wrapper';
+    const title = document.createElement('div');
+    title.className = 'pp-cc-name';
+    title.textContent = 'Very Long Character Title That Overflows Horizontally';
+    Object.defineProperty(title, 'scrollWidth', { configurable: true, value: 320 });
+    Object.defineProperty(title, 'clientWidth', { configurable: true, value: 190 });
+    card.appendChild(title);
+    document.body.appendChild(card);
+
+    syncCardTitleState(title);
+    expect(title.getAttribute('data-lg-title-clipped')).toBe('true');
+
+    // Short title fitting cleanly removes attribute
+    Object.defineProperty(title, 'scrollWidth', { configurable: true, value: 190 });
+    syncCardTitleState(title);
+    expect(title.hasAttribute('data-lg-title-clipped')).toBe(false);
+
+    // Full lifecycle via installCardTagsClamp + dispose cleanup
+    Object.defineProperty(title, 'scrollWidth', { configurable: true, value: 260 });
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      cb(0);
+      return 1;
+    });
+    const dispose = installCardTagsClamp();
+    expect(title.getAttribute('data-lg-title-clipped')).toBe('true');
+
+    dispose();
+    expect(title.hasAttribute('data-lg-title-clipped')).toBe(false);
+    vi.restoreAllMocks();
   });
 });

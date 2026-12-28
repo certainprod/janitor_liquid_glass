@@ -14,9 +14,13 @@
 
 /* Design tokens (`--lg-*`) are defined once in src/styles/design-primitives.css */
 
-/* Tahoe backdrop base (preserve creator profile backgrounds) */
+/* Tahoe / Dark Gray backdrop base (preserve creator profile backgrounds) */
 html[data-lg-jai="on"][data-lg-site-backdrop="tahoe"] {
   background-color: #040812 !important;
+}
+
+html[data-lg-jai="on"][data-lg-site-backdrop="dark_gray"] {
+  background-color: #12141a !important;
 }
 
 html[data-lg-jai="on"][data-lg-site-backdrop] body,
@@ -46,6 +50,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   .pp-pg-total,
   .pp-pg-total *,
   .pp-pg-page-button,
+  .react-select__control,
   .react-select__placeholder,
   .react-select__single-value,
   .react-select__input,
@@ -371,8 +376,6 @@ html[data-lg-jai="on"][data-lg-route="settings"] button[class*="_signOutButton_r
   font-family: var(--lg-font-sans) !important;
   font-weight: 500 !important;
   padding: 9px 20px !important;
-  backdrop-filter: blur(18px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
     0 6px 18px rgba(0, 0, 0, 0.22) !important;
@@ -510,6 +513,39 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   padding-inline: 16px !important;
+}
+
+/* Protect header swirl logo intrinsic sizing from flex compression & seasonal hat overlays */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header :is([class*="_logoContainer_"], .profile-top-bar-logo-box) {
+  flex-shrink: 0 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header :is(.pp-top-bar-logo, .profile-top-bar-logo, a[class*="_compact_a2d0l_"]) {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header :is(.pp-top-bar-logo, .profile-top-bar-logo, a[class*="_compact_a2d0l_"]) > img {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  max-width: none !important;
+  flex-shrink: 0 !important;
+  object-fit: contain !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) header :is(.pp-top-bar-logo, .profile-top-bar-logo, a[class*="_compact_a2d0l_"]) [class*="_hat_"] {
+  position: absolute !important;
+  pointer-events: none !important;
 }
 
 /* Segmented nav tabs ("Home", "For you") */
@@ -913,11 +949,9 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   color: rgba(255, 255, 255, 0.94) !important;
 }
 
-/* Pagination & total characters pill */
+/* Pagination & total characters pill (Tier 3: calm dark glass, no blur) */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-pg-total {
-  background: var(--lg-surface-chrome) !important;
-  backdrop-filter: blur(18px) saturate(1.7) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.7) !important;
+  background: var(--lg-surface-floating-dark) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: 9999px !important;
   color: rgba(255, 255, 255, 0.88) !important;
@@ -1030,8 +1064,6 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(button[class*="_btnOutline_1fl1d_"], button[class*="_btn_1fl1d_"]:not([class*="_btnPrimary_1fl1d_"])) {
   background: var(--lg-surface-control) !important;
-  backdrop-filter: blur(14px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.5) !important;
   border: 1px solid var(--lg-border) !important;
   border-radius: 9999px !important;
   box-shadow: inset 0 1px 0 var(--lg-rim-top) !important;
@@ -1191,8 +1223,6 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   border-radius: 9999px !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   background: rgba(255, 255, 255, 0.1) !important;
-  backdrop-filter: blur(12px) saturate(1.4) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(1.4) !important;
   color: rgba(255, 255, 255, 0.92) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
   transition: background-color 150ms ease, border-color 150ms ease !important;

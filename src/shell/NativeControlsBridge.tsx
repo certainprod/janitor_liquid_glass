@@ -4,12 +4,18 @@ import { GlassTabs } from '@/components/liquid-glass';
 import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider';
 import { Switch } from '@/components/liquid-glass/controls/Switch';
 import { GlassSelect, type GlassSelectOption } from '@/components/liquid-glass/glass-select';
+import {
+  createSlotAfter,
+  isOptionActive,
+  REPLACED_ATTR,
+  REPLACED_SELECT_ATTR,
+  REPLACED_SWITCH_ATTR,
+  setNativeInputValue,
+  setNativeSelectValue,
+  SLOT_ATTR,
+} from './bridge-utils';
 
 const PANEL_SELECTOR = '[class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]';
-const SLOT_ATTR = 'data-lg-portal-slot';
-const REPLACED_ATTR = 'data-lg-replaced';
-const REPLACED_SELECT_ATTR = 'data-lg-replaced-select';
-const REPLACED_SWITCH_ATTR = 'data-lg-replaced-switch';
 
 type SlotKind = 'panel-tabs' | 'segmented' | 'select' | 'native-select' | 'slider' | 'switch';
 
@@ -24,82 +30,6 @@ interface PortalTarget {
 }
 
 let nextSlotId = 1;
-
-function createSlotAfter(anchor: HTMLElement, kind: SlotKind): HTMLDivElement {
-  let next = anchor.nextElementSibling;
-  while (next instanceof HTMLDivElement && next.getAttribute(SLOT_ATTR) === kind) {
-    const stale = next;
-    next = next.nextElementSibling;
-    stale.remove();
-  }
-  const slot = document.createElement('div');
-  slot.setAttribute(SLOT_ATTR, kind);
-  if (kind === 'select' || kind === 'native-select') {
-    // Prevent GlassPopupSurface from photographing and magnifying the trigger itself
-    slot.setAttribute('data-glass-skip', '');
-  }
-  anchor.insertAdjacentElement('afterend', slot);
-  return slot;
-}
-
-function setNativeInputValue(input: HTMLInputElement, value: number): void {
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
-  if (setter) {
-    setter.call(input, String(value));
-  } else {
-    input.value = String(value);
-  }
-  input.dispatchEvent(new Event('input', { bubbles: true }));
-  input.dispatchEvent(new Event('change', { bubbles: true }));
-}
-
-function setNativeSelectValue(select: HTMLSelectElement, value: string): void {
-  const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')?.set;
-  if (setter) {
-    setter.call(select, value);
-  } else {
-    select.value = value;
-  }
-  select.dispatchEvent(new Event('input', { bubbles: true }));
-  select.dispatchEvent(new Event('change', { bubbles: true }));
-}
-
-function isOptionActive(el: HTMLElement, siblings: HTMLElement[]): boolean {
-  if (
-    el.getAttribute('aria-selected') === 'true' ||
-    el.getAttribute('aria-pressed') === 'true' ||
-    el.getAttribute('aria-checked') === 'true' ||
-    el.getAttribute('data-state') === 'checked' ||
-    el.getAttribute('data-state') === 'active' ||
-    el.getAttribute('data-active') === 'true'
-  ) {
-    return true;
-  }
-  const radio = el.querySelector<HTMLInputElement>('input[type="radio"]');
-  if (radio?.checked) return true;
-
-  const cls = typeof el.className === 'string' ? el.className : '';
-  if (/active|selected|checked/i.test(cls)) return true;
-
-  // Fallback for CSS-module segmented buttons where active pill has a lighter background
-  if (siblings.length >= 2) {
-    const parseAlpha = (node: HTMLElement): number => {
-      const bg = getComputedStyle(node).backgroundColor;
-      const m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-      if (!m) return 0;
-      const lum = (Number(m[1]) + Number(m[2]) + Number(m[3])) / 3;
-      const a = m[4] === undefined ? 1 : Number(m[4]);
-      return lum * a;
-    };
-    const scores = siblings.map(parseAlpha);
-    const max = Math.max(...scores);
-    const min = Math.min(...scores);
-    if (max - min > 8 && parseAlpha(el) === max) {
-      return true;
-    }
-  }
-  return false;
-}
 
 /**
  * Bridges JanitorAI's Settings / Memory / Customize tabs (`_docsSectionTab_`)
@@ -659,7 +589,7 @@ export function NativeControlsBridge() {
             control.closest<HTMLElement>('[class*="-container"]') ?? control.parentElement;
           if (!container || registry.has(container)) return;
           container.setAttribute(REPLACED_SELECT_ATTR, 'true');
-          const slot = createSlotAfter(container, 'select');
+          const slot = createSlotAfter(container, 'select', { glassSkip: true });
           registry.set(container, {
             id: `lg-slot-${nextSlotId++}`,
             kind: 'select',
@@ -673,7 +603,7 @@ export function NativeControlsBridge() {
         panel.querySelectorAll<HTMLSelectElement>('select').forEach((select) => {
           if (select.closest(`[${SLOT_ATTR}]`) || registry.has(select)) return;
           select.setAttribute(REPLACED_ATTR, 'true');
-          const slot = createSlotAfter(select, 'native-select');
+          const slot = createSlotAfter(select, 'native-select', { glassSkip: true });
           registry.set(select, {
             id: `lg-slot-${nextSlotId++}`,
             kind: 'native-select',

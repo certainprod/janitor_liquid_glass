@@ -8,6 +8,7 @@ import {
 import { installDetailsAnimator } from '@/adapters/details-animator';
 import { installCardSpotlight } from '@/adapters/card-spotlight';
 import { installCardTagsClamp } from '@/adapters/card-tags-clamp';
+import { installChatStreaming } from '@/adapters/chat-streaming';
 import { installPopupExitAnimator } from '@/adapters/exit-animator';
 import { installMobileEnvFlags } from '@/adapters/mobile-env';
 import { installNativeSelectGlass } from '@/adapters/native-select-glass';
@@ -15,6 +16,7 @@ import { installPanelTransitions } from '@/adapters/panel-transitions';
 import { installScrollFadeObserver } from '@/adapters/scroll-fade';
 import { installSegmentedSliders } from '@/adapters/segmented-slider';
 import { installTagColorBridge } from '@/adapters/tag-colors';
+import { installTitleNormalizer } from '@/adapters/title-normalizer';
 import { findChatBotAvatarUrl } from '@/adapters/dom-bridge';
 import {
   classifyRoute,
@@ -103,12 +105,14 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
   let stopExitAnimator: (() => void) | null = null;
   let stopDetailsAnimator: (() => void) | null = null;
   let stopScrollFade: (() => void) | null = null;
+  let stopChatStreaming: (() => void) | null = null;
   let stopPanelTransitions: (() => void) | null = null;
   let stopCardSpotlight: (() => void) | null = null;
   let stopCardTagsClamp: (() => void) | null = null;
   let stopSegmentedSliders: (() => void) | null = null;
   let stopTagColorBridge: (() => void) | null = null;
   let stopNativeSelectGlass: (() => void) | null = null;
+  let stopTitleNormalizer: (() => void) | null = null;
 
   const clearDomFlags = () => {
     const html = document.documentElement;
@@ -195,6 +199,8 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
     stopDetailsAnimator = null;
     stopScrollFade?.();
     stopScrollFade = null;
+    stopChatStreaming?.();
+    stopChatStreaming = null;
     stopPanelTransitions?.();
     stopPanelTransitions = null;
     stopCardSpotlight?.();
@@ -207,6 +213,8 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
     stopTagColorBridge = null;
     stopNativeSelectGlass?.();
     stopNativeSelectGlass = null;
+    stopTitleNormalizer?.();
+    stopTitleNormalizer = null;
     reactRoot?.unmount();
     reactRoot = null;
     hostEl?.remove();
@@ -287,6 +295,8 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
       stopTagColorBridge = null;
       stopNativeSelectGlass?.();
       stopNativeSelectGlass = null;
+      stopTitleNormalizer?.();
+      stopTitleNormalizer = null;
       if (currentSettings.renderMode === 'lite') {
         if (!stopSegmentedSliders) {
           stopSegmentedSliders = installSegmentedSliders();
@@ -297,6 +307,9 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
       }
       if (!stopScrollFade) {
         stopScrollFade = installScrollFadeObserver();
+      }
+      if (!stopChatStreaming) {
+        stopChatStreaming = installChatStreaming();
       }
       if (!stopPanelTransitions) {
         stopPanelTransitions = installPanelTransitions();
@@ -314,6 +327,14 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
       if (!stopNativeSelectGlass) {
         stopNativeSelectGlass = installNativeSelectGlass();
       }
+      const useTitleNormalizer =
+        currentSettings.titleCaseMode === 'clean' && currentRoute !== 'create_character';
+      if (useTitleNormalizer && !stopTitleNormalizer) {
+        stopTitleNormalizer = installTitleNormalizer();
+      } else if (!useTitleNormalizer && stopTitleNormalizer) {
+        stopTitleNormalizer();
+        stopTitleNormalizer = null;
+      }
       const useSpotlight =
         currentRoute === 'catalog' ||
         currentRoute === 'my_chats' ||
@@ -329,6 +350,8 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
       }
       stopScrollFade?.();
       stopScrollFade = null;
+      stopChatStreaming?.();
+      stopChatStreaming = null;
       stopPanelTransitions?.();
       stopPanelTransitions = null;
     }

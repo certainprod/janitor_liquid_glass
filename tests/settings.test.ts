@@ -30,21 +30,26 @@ describe('migrateSettings', () => {
       artBlur: 14,
       artBrightness: 66,
       siteBackdrop: 'tahoe',
+      titleCaseMode: 'off',
     });
   });
 
-  it('preserves valid chatBackdrop and siteBackdrop values', () => {
+  it('preserves valid chatBackdrop, siteBackdrop, titleCaseMode, and migrates legacy backdrops to dark_gray', () => {
     expect(migrateSettings({ chatBackdrop: 'tahoe' }).chatBackdrop).toBe('tahoe');
     expect(migrateSettings({ chatBackdrop: 'grid' }).chatBackdrop).toBe('grid');
     expect(migrateSettings({ chatBackdrop: 'dots' }).chatBackdrop).toBe('dots');
     expect(migrateSettings({ chatBackdrop: 'plain' }).chatBackdrop).toBe('plain');
     expect(migrateSettings({ chatBackdrop: 'art' }).chatBackdrop).toBe('art');
     expect(migrateSettings({ siteBackdrop: 'tahoe' }).siteBackdrop).toBe('tahoe');
-    expect(migrateSettings({ siteBackdrop: 'dark_stock' }).siteBackdrop).toBe('dark_stock');
-    expect(migrateSettings({ siteBackdrop: 'ti_black' }).siteBackdrop).toBe('ti_black');
-    expect(migrateSettings({ siteBackdrop: 'ti_blue' }).siteBackdrop).toBe('ti_blue');
-    expect(migrateSettings({ siteBackdrop: 'bb_gray' }).siteBackdrop).toBe('bb_gray');
+    expect(migrateSettings({ siteBackdrop: 'dark_gray' }).siteBackdrop).toBe('dark_gray');
+    expect(migrateSettings({ siteBackdrop: 'dark_stock' }).siteBackdrop).toBe('dark_gray');
+    expect(migrateSettings({ siteBackdrop: 'ti_black' }).siteBackdrop).toBe('dark_gray');
+    expect(migrateSettings({ siteBackdrop: 'ti_blue' }).siteBackdrop).toBe('dark_gray');
+    expect(migrateSettings({ siteBackdrop: 'bb_gray' }).siteBackdrop).toBe('dark_gray');
     expect(migrateSettings({ siteBackdrop: 'invalid' }).siteBackdrop).toBe('tahoe');
+    expect(migrateSettings({ titleCaseMode: 'off' }).titleCaseMode).toBe('off');
+    expect(migrateSettings({ titleCaseMode: 'clean' }).titleCaseMode).toBe('clean');
+    expect(migrateSettings({ titleCaseMode: 'shout' }).titleCaseMode).toBe('off');
   });
 
   it('validates and clamps chat layout and art backdrop options', () => {

@@ -11,7 +11,10 @@ import {
   resetSettings,
   saveSettings,
   type SiteBackdrop,
+  SITE_BACKDROP_OPTIONS,
   subscribeSettings,
+  TITLE_CASE_OPTIONS,
+  type TitleCaseMode,
 } from '@/storage/settings';
 import {
   checkForUpdate,
@@ -310,14 +313,6 @@ const BLUR_OPTIONS: readonly SegmentedOption<GlassBlurPreset>[] = [
   { value: 'deep', label: 'Deep' },
 ];
 
-const SITE_BACKDROP_OPTIONS: readonly SegmentedOption<SiteBackdrop>[] = [
-  { value: 'tahoe', label: 'Tahoe' },
-  { value: 'dark_stock', label: 'Dark Stock' },
-  { value: 'ti_black', label: 'Ti Black' },
-  { value: 'ti_blue', label: 'Ti Blue' },
-  { value: 'bb_gray', label: 'BB Gray' },
-];
-
 const CHAT_WIDTH_OPTIONS: readonly SegmentedOption<ChatWidth>[] = [
   { value: 'compact', label: 'Compact' },
   { value: 'standard', label: 'Standard' },
@@ -512,15 +507,31 @@ export function App() {
         <section className="lg-popup-group" aria-label="Site">
           <div className="lg-popup-group-title">Site</div>
 
-          <div className="lg-popup-row-stack">
+          <div className="lg-popup-row">
             <span className="lg-popup-label">Site backdrop</span>
-            <SegmentedControl<SiteBackdrop>
-              aria-label="Site backdrop"
-              compact
-              value={settings.siteBackdrop}
-              onValueChange={(siteBackdrop) => update({ siteBackdrop })}
-              options={SITE_BACKDROP_OPTIONS}
-            />
+            <div className="lg-popup-control">
+              <SegmentedControl<SiteBackdrop>
+                aria-label="Site backdrop"
+                value={settings.siteBackdrop}
+                onValueChange={(siteBackdrop) => update({ siteBackdrop })}
+                options={SITE_BACKDROP_OPTIONS}
+              />
+            </div>
+          </div>
+
+          <div className="lg-popup-row">
+            <div className="min-w-0">
+              <div className="lg-popup-label">Title casing</div>
+              <div className="lg-popup-hint">Normalize ALL CAPS bot titles</div>
+            </div>
+            <div className="lg-popup-control">
+              <SegmentedControl<TitleCaseMode>
+                aria-label="Title casing"
+                value={settings.titleCaseMode}
+                onValueChange={(titleCaseMode) => update({ titleCaseMode })}
+                options={TITLE_CASE_OPTIONS}
+              />
+            </div>
           </div>
         </section>
 

@@ -8,10 +8,12 @@ const TAG_ROW_PITCH_PX = 27.5;
 const DESC_LINES_VAR = '--lg-card-desc-lines';
 
 const CARD_SELECTOR = '.pp-cc-wrapper';
+const TITLE_SELECTOR = '.pp-cc-name';
 const TAG_LIST_SELECTOR = '.pp-cc-tags .chakra-wrap__list, .pp-cc-tags ul';
 const DESC_SELECTOR = '.pp-cc-description';
 const HIDDEN_ATTR = 'data-lg-tag-hidden';
 const MORE_ATTR = 'data-lg-tag-more';
+const TITLE_CLIPPED_ATTR = 'data-lg-title-clipped';
 const DESC_EMPTY_ATTR = 'data-lg-desc-empty';
 const DESC_CLIPPED_ATTR = 'data-lg-desc-clipped';
 const ROW_TOLERANCE_PX = 3;
@@ -123,6 +125,19 @@ export function clampCardTagList(
 }
 
 /**
+ * Marks a card title container with `data-lg-title-clipped="true"` only when
+ * its single-line text actually overflows horizontally, so short titles stay crisp.
+ */
+export function syncCardTitleState(title: HTMLElement): void {
+  const clipped = title.clientWidth > 0 && title.scrollWidth > title.clientWidth + 1;
+  if (clipped) {
+    title.setAttribute(TITLE_CLIPPED_ATTR, 'true');
+  } else {
+    title.removeAttribute(TITLE_CLIPPED_ATTR);
+  }
+}
+
+/**
  * Marks a card description container with `data-lg-desc-empty` when it has no
  * visible text (even if it holds an empty `<p></p>`) or `data-lg-desc-clipped`
  * when its content overflows the 3-line CSS clamp box.
@@ -158,8 +173,13 @@ function measureNaturalDescLines(desc: HTMLElement): number {
 
 function processCard(card: HTMLElement): void {
   if (!card.isConnected) return;
+  const title = card.querySelector<HTMLElement>(TITLE_SELECTOR);
   const desc = card.querySelector<HTMLElement>(DESC_SELECTOR);
   const tagList = card.querySelector<HTMLElement>(TAG_LIST_SELECTOR);
+
+  if (title) {
+    syncCardTitleState(title);
+  }
 
   if (tagList) {
     restoreTagList(tagList);
@@ -300,6 +320,9 @@ export function installCardTagsClamp(): () => void {
     pendingCards.clear();
 
     document.querySelectorAll<HTMLElement>(TAG_LIST_SELECTOR).forEach(restoreTagList);
+    document.querySelectorAll<HTMLElement>(`[${TITLE_CLIPPED_ATTR}]`).forEach((el) => {
+      el.removeAttribute(TITLE_CLIPPED_ATTR);
+    });
     document
       .querySelectorAll<HTMLElement>(`[${DESC_EMPTY_ATTR}], [${DESC_CLIPPED_ATTR}]`)
       .forEach((el) => {

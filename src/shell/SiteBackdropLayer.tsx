@@ -34,23 +34,10 @@ const SITE_BACKDROP_STYLE: Record<SiteBackdrop, React.CSSProperties> = {
   tahoe: {
     backgroundColor: '#040812',
   },
-  dark_stock: {
-    backgroundColor: '#0b0c10',
-  },
-  ti_black: {
-    backgroundColor: '#08090d',
+  dark_gray: {
+    backgroundColor: '#12141a',
     backgroundImage:
-      'radial-gradient(110% 75% at 50% 0%, rgba(120, 130, 152, 0.09) 0%, rgba(8, 9, 13, 0) 68%)',
-  },
-  ti_blue: {
-    backgroundColor: '#070e1d',
-    backgroundImage:
-      'radial-gradient(100% 75% at 50% 0%, rgba(44, 112, 206, 0.18) 0%, rgba(7, 14, 29, 0) 70%)',
-  },
-  bb_gray: {
-    backgroundColor: '#14161d',
-    backgroundImage:
-      'radial-gradient(105% 70% at 50% 0%, rgba(154, 164, 184, 0.12) 0%, rgba(20, 22, 29, 0) 68%)',
+      'radial-gradient(105% 70% at 50% 0%, rgba(148, 160, 182, 0.08) 0%, rgba(18, 20, 26, 0) 68%)',
   },
 };
 

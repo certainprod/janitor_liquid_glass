@@ -97,8 +97,10 @@ const THUMB_CLASS = 'lg-sliding-thumb';
 const HOST_ATTR = 'data-lg-slider-host';
 const READY_ATTR = 'data-lg-slider-ready';
 const ORIENTATION_ATTR = 'data-lg-slider-orientation';
+const SKIPPED_HOST_SELECTOR = '[data-lg-replaced], [data-lg-portal-slot]';
 
-const IGNORED_SUBTREE_SELECTOR = '.pp-cc-wrapper, [class*="_chatCard_1qat4_"], [data-lg-exit-ghost]';
+const IGNORED_SUBTREE_SELECTOR =
+  '.pp-cc-wrapper, [class*="_chatCard_1qat4_"], [data-lg-exit-ghost], [data-lg-portal-slot], [data-lg-overlay-root]';
 const LEAF_SKIP_TAGS = new Set([
   'SPAN',
   'P',
@@ -125,6 +127,10 @@ interface HostEntry {
   lastW: number;
   lastH: number;
   lastVisible: boolean;
+}
+
+function isSkippedHost(host: HTMLElement): boolean {
+  return host.matches(SKIPPED_HOST_SELECTOR) || host.closest(SKIPPED_HOST_SELECTOR) !== null;
 }
 
 function prefersReducedMotion(): boolean {
@@ -264,7 +270,23 @@ export function installSegmentedSliders(): () => void {
     entry.lastVisible = true;
   };
 
+  const detachHost = (host: HTMLElement, entry: HostEntry) => {
+    resizeObserver?.unobserve(host);
+    entry.thumb.remove();
+    host.removeAttribute(HOST_ATTR);
+    host.removeAttribute(READY_ATTR);
+    host.removeAttribute(ORIENTATION_ATTR);
+    hosts.delete(host);
+    dirtyHosts.delete(host);
+  };
+
   const registerHost = (host: HTMLElement, spec: SliderSpec): HostEntry | null => {
+    if (isSkippedHost(host)) {
+      const existing = hosts.get(host);
+      if (existing) detachHost(host, existing);
+      return null;
+    }
+
     const existing = hosts.get(host);
     if (existing) return existing;
 
@@ -306,11 +328,13 @@ export function installSegmentedSliders(): () => void {
   };
 
   const pruneDetached = () => {
-    for (const [host] of hosts) {
+    for (const [host, entry] of hosts) {
       if (!host.isConnected) {
         resizeObserver?.unobserve(host);
         hosts.delete(host);
         dirtyHosts.delete(host);
+      } else if (isSkippedHost(host)) {
+        detachHost(host, entry);
       }
     }
   };
@@ -355,6 +379,10 @@ export function installSegmentedSliders(): () => void {
       }
       const entry = hosts.get(host);
       if (entry) {
+        if (isSkippedHost(host)) {
+          detachHost(host, entry);
+          continue;
+        }
         positionHost(host, entry);
       }
     }
@@ -412,6 +440,15 @@ export function installSegmentedSliders(): () => void {
         const target = m.target;
         if (!(target instanceof HTMLElement)) continue;
         if (target.classList.contains(THUMB_CLASS)) continue;
+        if (m.attributeName === 'data-lg-replaced') {
+          const tracked = hosts.get(target);
+          if (tracked && isSkippedHost(target)) {
+            detachHost(target, tracked);
+          } else if (!tracked && !isSkippedHost(target)) {
+            triggerDiscovery = true;
+          }
+          continue;
+        }
         // Fast-path: only react to attribute changes inside an already-tracked slider host.
         const host = target.closest<HTMLElement>(`[${HOST_ATTR}]`);
         if (host && hosts.has(host)) {
@@ -469,7 +506,15 @@ export function installSegmentedSliders(): () => void {
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ['class', 'aria-selected', 'aria-current', 'aria-pressed', 'aria-checked', 'checked'],
+    attributeFilter: [
+      'class',
+      'aria-selected',
+      'aria-current',
+      'aria-pressed',
+      'aria-checked',
+      'checked',
+      'data-lg-replaced',
+    ],
   });
 
   const onInteraction = (event: Event) => {

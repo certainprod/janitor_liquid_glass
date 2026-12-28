@@ -66,8 +66,8 @@
 
 /* Subtle dark-RGB alpha ensures liquid-glass's surfaceColorOf() resolves to dark-page tone
  * without forcing CSS borders/backgrounds onto GlassPopoverTrigger during morph animations.
- * Excluded on panel-tabs & segmented so GlassLens never samples an almost-black 0.01 pixel. */
-[data-lg-portal-slot]:not([data-lg-portal-slot="panel-tabs"]):not([data-lg-portal-slot="segmented"]),
+ * Excluded on GlassTabs slots so GlassLens never samples an almost-black 0.01 pixel. */
+[data-lg-portal-slot]:not([data-lg-portal-slot="panel-tabs"]):not([data-lg-portal-slot="segmented"]):not([data-lg-portal-slot^="catalog-"]),
 [data-lg-overlay-root] [data-lg-interactive] {
   background-color: rgba(16, 18, 26, 0.01);
 }
@@ -118,6 +118,66 @@
 [data-lg-portal-slot="segmented"] {
   display: block;
   width: 100%;
+}
+
+/* Catalog WebGL2 GlassTabs slots (All/Limited, Following/Trending/..., 24hrs/Weekly) */
+[data-lg-portal-slot="catalog-radio"],
+[data-lg-portal-slot="catalog-tabs"],
+[data-lg-portal-slot="catalog-period"] {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+[data-lg-portal-slot="catalog-radio"]::-webkit-scrollbar,
+[data-lg-portal-slot="catalog-tabs"]::-webkit-scrollbar,
+[data-lg-portal-slot="catalog-period"]::-webkit-scrollbar {
+  display: none;
+}
+
+[data-lg-portal-slot^="catalog-"] [data-glass-host] {
+  background-color: var(--lg-surface-chrome, rgba(24, 28, 40, 0.56)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 9999px !important;
+  padding: 4px !important;
+  gap: 3px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+[data-lg-portal-slot^="catalog-"] [data-glass-highlight] {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 3px 12px rgba(0, 0, 0, 0.22);
+}
+
+[data-lg-portal-slot^="catalog-"] button {
+  height: 34px !important;
+  padding-inline: 14px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+  border-radius: 9999px !important;
+  line-height: 1 !important;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+[data-lg-portal-slot^="catalog-"] button:hover {
+  color: rgba(255, 255, 255, 0.96);
+}
+
+[data-lg-portal-slot^="catalog-"] button[aria-checked="true"],
+[data-lg-portal-slot^="catalog-"] button[data-checked] {
+  color: rgba(255, 255, 255, 0.98) !important;
 }
 
 [data-lg-portal-slot="select"],

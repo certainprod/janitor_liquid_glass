@@ -7,9 +7,12 @@ import {
   GlassButtonGroupItem,
   GlassButtonGroupSeparator,
 } from '@/components/liquid-glass';
-
-const SLOT_ATTR = 'data-lg-portal-slot';
-const REPLACED_ATTR = 'data-lg-replaced';
+import {
+  createSlotAfter,
+  isInsideBridgeOverlay,
+  REPLACED_ATTR,
+  SLOT_ATTR,
+} from './bridge-utils';
 
 type CharSlotKind =
   | 'char-chat-cta'
@@ -26,21 +29,6 @@ interface CharPortalTarget {
 }
 
 let nextCharSlotId = 1;
-
-function createSlotAfter(anchor: HTMLElement, kind: CharSlotKind): HTMLDivElement {
-  // Always remove any stale slot left behind by a previous mount/reload so two
-  // React portals can never render side-by-side inside the same container.
-  let next = anchor.nextElementSibling;
-  while (next instanceof HTMLDivElement && next.getAttribute(SLOT_ATTR) === kind) {
-    const stale = next;
-    next = next.nextElementSibling;
-    stale.remove();
-  }
-  const slot = document.createElement('div');
-  slot.setAttribute(SLOT_ATTR, kind);
-  anchor.insertAdjacentElement('afterend', slot);
-  return slot;
-}
 
 function BlockIcon() {
   return (
@@ -303,10 +291,7 @@ export function CharacterControlsBridge() {
 
     const scheduleScan = (mutations?: MutationRecord[]) => {
       if (mutations && mutations.length > 0) {
-        const hasRelevant = mutations.some((m) => {
-          const el = m.target instanceof Element ? m.target : m.target.parentElement;
-          return !el?.closest(`[${SLOT_ATTR}], [data-lg-overlay-root]`);
-        });
+        const hasRelevant = mutations.some((m) => !isInsideBridgeOverlay(m.target));
         if (!hasRelevant) return;
       }
       if (rafId !== null) return;

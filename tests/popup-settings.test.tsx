@@ -57,12 +57,14 @@ describe('Extension Popup (SET-01)', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Tinted' }));
     fireEvent.click(screen.getByRole('radio', { name: 'Deep' }));
 
-    // Site backdrop (all 5 presets)
-    expect(screen.getByRole('radio', { name: 'Dark Stock' })).toBeTruthy();
-    expect(screen.getByRole('radio', { name: 'Ti Black' })).toBeTruthy();
-    expect(screen.getByRole('radio', { name: 'Ti Blue' })).toBeTruthy();
-    expect(screen.getByRole('radio', { name: 'BB Gray' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('radio', { name: 'Ti Blue' }));
+    // Site backdrop (2 presets: Tahoe & Dark Gray) and Title casing (Off & Clean)
+    expect(screen.getByRole('radio', { name: 'Dark Gray' })).toBeTruthy();
+    expect(screen.queryByRole('radio', { name: 'Dark Stock' })).toBeNull();
+    expect(screen.queryByRole('radio', { name: 'Ti Black' })).toBeNull();
+    expect(screen.queryByRole('radio', { name: 'Ti Blue' })).toBeNull();
+    expect(screen.queryByRole('radio', { name: 'BB Gray' })).toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: 'Dark Gray' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Clean' }));
 
     // Chat width & Bubble glass
     fireEvent.click(screen.getByRole('radio', { name: 'Wide' }));
@@ -85,7 +87,8 @@ describe('Extension Popup (SET-01)', () => {
       expect(data[STORAGE_KEY]).toMatchObject({
         material: 'tinted',
         glassBlur: 'deep',
-        siteBackdrop: 'ti_blue',
+        siteBackdrop: 'dark_gray',
+        titleCaseMode: 'clean',
         chatWidth: 'wide',
         chatBubbleGlass: false,
         artBlur: 24,

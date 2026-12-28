@@ -138,9 +138,7 @@ html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_container_14au1_"] {
   padding: 3px !important;
   box-sizing: border-box !important;
   border-radius: 9999px !important;
-  background: rgba(14, 18, 28, 0.56) !important;
-  backdrop-filter: blur(18px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.5) !important;
+  background: rgba(14, 18, 28, 0.72) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
@@ -161,11 +159,11 @@ html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_tabButton_14au1_"][cla
   content: none !important;
 }
 
-/* Left sidebar ("My scripts") */
+/* Left sidebar ("My scripts") — Tier 3 static workspace pane */
 html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_container_llo0i_"] {
-  background: rgba(14, 18, 28, 0.44) !important;
-  backdrop-filter: blur(20px) saturate(1.55) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(1.55) !important;
+  background: rgba(14, 18, 28, 0.68) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
@@ -264,9 +262,9 @@ html[data-lg-jai="on"][data-lg-route="scripts"] :is(
 
 /* Editor top header bar */
 html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_header_srhyr_"] {
-  background: rgba(14, 18, 28, 0.42) !important;
-  backdrop-filter: blur(18px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.5) !important;
+  background: rgba(14, 18, 28, 0.68) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
@@ -453,9 +451,9 @@ html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_panel_fobeb_"] {
   margin: 12px 24px 10px !important;
   padding: 12px 16px !important;
   border-radius: 16px !important;
-  background: rgba(14, 18, 28, 0.58) !important;
-  backdrop-filter: blur(18px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.5) !important;
+  background: rgba(14, 18, 28, 0.72) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
@@ -469,9 +467,9 @@ html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_entriesList_b9f6y_"] {
 
 html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_entryCard_b9f6y_"] {
   border-radius: 16px !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  backdrop-filter: blur(14px) saturate(1.4) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
+  background: rgba(16, 20, 30, 0.68) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
   transition: background-color 150ms ease, border-color 150ms ease !important;
@@ -565,9 +563,9 @@ html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_card_1p3xh_"] {
   padding: 16px 18px !important;
   border-radius: 16px !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  backdrop-filter: blur(14px) saturate(1.4) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
+  background: rgba(16, 20, 30, 0.68) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
   transition: background-color 150ms ease, border-color 150ms ease !important;
 }
@@ -599,9 +597,9 @@ html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_jsonEditorContainer_b9
   margin: 12px 24px 20px !important;
   border-radius: 18px !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  background: rgba(12, 16, 26, 0.48) !important;
-  backdrop-filter: blur(16px) saturate(1.4) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(1.4) !important;
+  background: rgba(12, 16, 26, 0.68) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
   overflow: hidden !important;
 }
@@ -897,9 +895,9 @@ html[data-lg-jai="on"][data-lg-route="scripts"] button[class*="_confirmButton_1n
 /* Public Script page (/scripts/<id>) & TipTap description editor */
 html[data-lg-jai="on"][data-lg-route="scripts"] article[class*="_pageShell_36tbc_"] {
   border-radius: 24px !important;
-  background: rgba(16, 22, 34, 0.48) !important;
-  backdrop-filter: blur(22px) saturate(1.55) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.55) !important;
+  background: rgba(16, 20, 30, 0.72) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
@@ -950,9 +948,9 @@ html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_statsRibbonBox_36tbc_"
   height: auto !important;
   min-height: 28px !important;
   padding: 5px 12px !important;
-  background: rgba(14, 22, 36, 0.72) !important;
-  backdrop-filter: blur(14px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.5) !important;
+  background: rgba(12, 16, 26, 0.78) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   border-radius: 9999px !important;
   clip-path: none !important;
@@ -1002,9 +1000,9 @@ html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_codeShell_13z9m_"] :is
 html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_menu_1ks50_"] {
   border-radius: 14px 14px 0 0 !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  background: rgba(255, 255, 255, 0.07) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
+  background: rgba(20, 24, 36, 0.74) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_bodyScriptInfo_iybwh_"] {
@@ -1124,9 +1122,9 @@ html[data-lg-jai="on"][data-lg-route="scripts"] .chakra-spinner {
 }
 
 html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_container_ghfyg_"] {
-  background: rgba(14, 18, 28, 0.44) !important;
-  backdrop-filter: blur(20px) saturate(1.55) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(1.55) !important;
+  background: rgba(14, 18, 28, 0.68) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
   min-width: 0 !important;
 }

@@ -143,9 +143,42 @@ html[data-lg-jai="on"][data-lg-route="character"] header span[class*="_pill_85eq
   pointer-events: none !important;
 }
 
+/* Protect header swirl logo intrinsic sizing from nav-tab padding & flex compression (with or without seasonal hat) */
+html[data-lg-jai="on"][data-lg-route="character"] header :is([class*="_logoContainer_"], .profile-top-bar-logo-box) {
+  flex-shrink: 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] header :is(.pp-top-bar-logo, .profile-top-bar-logo, a[class*="_compact_a2d0l_"]) {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] header :is(.pp-top-bar-logo, .profile-top-bar-logo, a[class*="_compact_a2d0l_"]) > img {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  max-width: none !important;
+  flex-shrink: 0 !important;
+  object-fit: contain !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] header :is(.pp-top-bar-logo, .profile-top-bar-logo, a[class*="_compact_a2d0l_"]) [class*="_hat_"] {
+  position: absolute !important;
+  pointer-events: none !important;
+}
+
 html[data-lg-jai="on"][data-lg-route="character"] header nav a[class*="_tab_85eqn_"],
 html[data-lg-jai="on"][data-lg-route="character"] header nav a,
-html[data-lg-jai="on"][data-lg-route="character"] header a[href="/"],
 html[data-lg-jai="on"][data-lg-route="character"] header a[href*="/for-you"] {
   position: relative !important;
   z-index: 1 !important;
@@ -157,7 +190,6 @@ html[data-lg-jai="on"][data-lg-route="character"] header a[href*="/for-you"] {
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] header nav a:hover,
-html[data-lg-jai="on"][data-lg-route="character"] header a[href="/"]:hover,
 html[data-lg-jai="on"][data-lg-route="character"] header a[href*="/for-you"]:hover {
   background: rgba(255, 255, 255, 0.12) !important;
   color: rgba(255, 255, 255, 0.98) !important;
@@ -677,8 +709,6 @@ html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) a[h
 html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) :is(div, span):has(> a[href*="/profiles/"]) {
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  backdrop-filter: blur(14px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.6) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 4px 14px rgba(0, 0, 0, 0.2) !important;
@@ -739,8 +769,6 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
   font-size: 12.5px !important;
   font-weight: 500 !important;
   line-height: 1.25 !important;
-  backdrop-filter: blur(12px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(1.5) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 2px 8px rgba(0, 0, 0, 0.16) !important;
@@ -804,9 +832,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
  * ============================================================================ */
 
 html[data-lg-jai="on"][data-lg-route="character"] a[href*="/lorebooks/"] {
-  background: var(--lg-surface-control) !important;
-  backdrop-filter: blur(18px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  background: var(--lg-surface-card) !important;
   border: 1px solid var(--lg-border) !important;
   border-radius: 20px !important;
   box-shadow:
@@ -827,9 +853,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordi
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] {
-  background: var(--lg-surface-control) !important;
-  backdrop-filter: blur(18px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  background: var(--lg-surface-card) !important;
   border: 1px solid var(--lg-border) !important;
   border-radius: 18px !important;
   box-shadow:
@@ -916,8 +940,6 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordi
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_formControl_1fzes_"] textarea,
 html[data-lg-jai="on"][data-lg-route="character"] textarea {
   background: rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(18px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
   border: 1px solid var(--lg-border) !important;
   border-radius: 18px !important;
   color: rgba(255, 255, 255, 0.95) !important;
@@ -948,11 +970,11 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_baseOverlay_gj1jh_"]
   pointer-events: none !important;
 }
 
-/* Main character hero card outer shell (`_card_isbad_`) — clean neutral macOS Tahoe Liquid Glass */
+/* Main character hero card outer shell (`_card_isbad_`) — clean neutral macOS Tahoe smoked glass (Tier 3) */
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_isbad_"] {
-  background: rgba(16, 19, 28, 0.54) !important;
-  backdrop-filter: blur(22px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
+  background: rgba(16, 19, 28, 0.74) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   border-radius: 26px !important;
   box-shadow:
@@ -978,8 +1000,6 @@ html[data-lg-jai="on"][data-lg-route="character"] [data-lg-portal-slot="char-sor
 /* Comment input (`Write something` — native contenteditable div `_editor_nrq6h_`) */
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_editor_nrq6h_"] {
   background: rgba(255, 255, 255, 0.07) !important;
-  backdrop-filter: blur(18px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: 18px !important;
   color: rgba(255, 255, 255, 0.94) !important;
@@ -1127,13 +1147,13 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoHeader_
   background: none !important;
 }
 
-/* Bio backdrop (`_description_isbad_`): clean neutral frosted glass + SF Pro base font
+/* Bio backdrop (`_description_isbad_`): clean neutral smoked glass + SF Pro base font (Tier 3)
  * while preserving any custom creator HTML/inline styles inside the bio. */
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_description_isbad_"] {
-  background: rgba(16, 19, 28, 0.56) !important;
+  background: rgba(16, 19, 28, 0.68) !important;
   background-image: none !important;
-  backdrop-filter: blur(18px) saturate(1.55) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.55) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-radius: 20px !important;
   box-shadow:
@@ -1159,9 +1179,9 @@ html[data-lg-jai="on"][data-lg-route="character"] .pp-cc-ribbon-wrap {
   padding: 3px 9px !important;
   border-radius: 9999px !important;
   clip-path: none !important;
-  background: rgba(14, 16, 24, 0.62) !important;
-  backdrop-filter: blur(14px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.6) !important;
+  background: rgba(12, 16, 26, 0.78) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   color: rgba(255, 255, 255, 0.94) !important;
   font-variant-numeric: tabular-nums !important;
@@ -1543,8 +1563,6 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_actions_kkcf6_"] [cl
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: 9999px !important;
   color: rgba(255, 255, 255, 0.92) !important;
-  backdrop-filter: blur(18px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
   font-family: var(--lg-font-sans) !important;
 }
@@ -1554,8 +1572,6 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_actions_kkcf6_"] but
   border: 1px solid rgba(255, 99, 91, 0.42) !important;
   border-radius: 9999px !important;
   color: #ff9c96 !important;
-  backdrop-filter: blur(18px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
   font-family: var(--lg-font-sans) !important;
 }
@@ -1586,8 +1602,6 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(.react-select__control, [c
   border-radius: 9999px !important;
   min-height: 36px !important;
   padding-inline: 6px !important;
-  backdrop-filter: blur(18px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
   font-family: var(--lg-font-sans) !important;
   transition: background-color 140ms ease, border-color 140ms ease !important;
@@ -1715,11 +1729,11 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordi
   padding: 0 !important;
 }
 
-/* Published chats cards (`_card_lixs0_`) on character pages -> macOS Tahoe Liquid Glass */
+/* Published chats cards (`_card_lixs0_`) on character pages -> Tier 3 smoked glass (no per-card blur) */
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_lixs0_"] {
-  background: rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(20px) saturate(1.75) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(1.75) !important;
+  background: var(--lg-surface-card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.17) !important;
   border-radius: 20px !important;
   font-family: var(--lg-font-sans, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif) !important;

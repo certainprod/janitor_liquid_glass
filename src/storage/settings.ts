@@ -6,7 +6,23 @@ export type DockPosition = 'bottom' | 'top';
 export type ChatBackdrop = 'art' | 'tahoe' | 'grid' | 'dots' | 'plain';
 export type ChatWidth = 'compact' | 'standard' | 'wide';
 export type GlassBlurPreset = 'soft' | 'standard' | 'deep';
-export type SiteBackdrop = 'tahoe' | 'dark_stock' | 'ti_black' | 'ti_blue' | 'bb_gray';
+export type SiteBackdrop = 'tahoe' | 'dark_gray';
+export type TitleCaseMode = 'off' | 'clean';
+
+export interface SettingOption<T extends string> {
+  value: T;
+  label: string;
+}
+
+export const SITE_BACKDROP_OPTIONS: readonly SettingOption<SiteBackdrop>[] = [
+  { value: 'tahoe', label: 'Tahoe' },
+  { value: 'dark_gray', label: 'Dark Gray' },
+];
+
+export const TITLE_CASE_OPTIONS: readonly SettingOption<TitleCaseMode>[] = [
+  { value: 'off', label: 'Off' },
+  { value: 'clean', label: 'Clean' },
+];
 
 export interface ExtensionSettings {
   schemaVersion: 1;
@@ -21,6 +37,7 @@ export interface ExtensionSettings {
   artBlur: number;
   artBrightness: number;
   siteBackdrop: SiteBackdrop;
+  titleCaseMode: TitleCaseMode;
 }
 
 export const STORAGE_KEY = 'lg_jai_settings';
@@ -38,6 +55,7 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
   artBlur: 14,
   artBrightness: 66,
   siteBackdrop: 'tahoe',
+  titleCaseMode: 'off',
 };
 
 function clampNumber(value: unknown, min: number, max: number, fallback: number): number {
@@ -92,13 +110,19 @@ export function migrateSettings(raw: unknown): ExtensionSettings {
     artBlur: clampNumber(raw.artBlur, 0, 32, DEFAULT_SETTINGS.artBlur),
     artBrightness: clampNumber(raw.artBrightness, 30, 100, DEFAULT_SETTINGS.artBrightness),
     siteBackdrop:
-      raw.siteBackdrop === 'tahoe' ||
-      raw.siteBackdrop === 'dark_stock' ||
-      raw.siteBackdrop === 'ti_black' ||
-      raw.siteBackdrop === 'ti_blue' ||
-      raw.siteBackdrop === 'bb_gray'
-        ? raw.siteBackdrop
-        : DEFAULT_SETTINGS.siteBackdrop,
+      raw.siteBackdrop === 'tahoe'
+        ? 'tahoe'
+        : raw.siteBackdrop === 'dark_gray' ||
+            raw.siteBackdrop === 'dark_stock' ||
+            raw.siteBackdrop === 'ti_black' ||
+            raw.siteBackdrop === 'ti_blue' ||
+            raw.siteBackdrop === 'bb_gray'
+          ? 'dark_gray'
+          : DEFAULT_SETTINGS.siteBackdrop,
+    titleCaseMode:
+      raw.titleCaseMode === 'off' || raw.titleCaseMode === 'clean'
+        ? raw.titleCaseMode
+        : DEFAULT_SETTINGS.titleCaseMode,
   };
 }
 

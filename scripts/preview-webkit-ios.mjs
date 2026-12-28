@@ -81,6 +81,7 @@ async function main() {
     const trigger = page.locator('.lg-dock-trigger').first();
     if (await trigger.count()) {
       await trigger.click();
+      await page.waitForSelector('.lg-settings-popover[data-state="open"]', { timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(450);
     }
   }

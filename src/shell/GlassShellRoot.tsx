@@ -2,6 +2,7 @@ import React from 'react';
 import type { JanitorRoute } from '@/adapters/route-observer';
 import { GlassStyles } from '@/components/liquid-glass';
 import type { ExtensionSettings } from '@/storage/settings';
+import { CatalogControlsBridge } from './CatalogControlsBridge';
 import { CharacterControlsBridge } from './CharacterControlsBridge';
 import { ChatFloatingDock } from './ChatFloatingDock';
 import { ShellErrorBoundary } from './ErrorBoundary';
@@ -24,13 +25,8 @@ export function GlassShellRoot({
   onUpdate,
   showFloatingDock = false,
 }: GlassShellRootProps) {
-  const useWebglBridges =
-    settings.renderMode === 'webgl' && (route === 'chat' || route === 'character');
-  const useSiteSwitches =
-    settings.renderMode === 'webgl' &&
-    route !== 'chat' &&
-    route !== 'character' &&
-    route !== 'other';
+  const isWebgl = settings.renderMode === 'webgl' && route !== 'other';
+  const useSiteSwitches = isWebgl && route !== 'chat' && route !== 'character';
 
   return (
     <>
@@ -39,7 +35,6 @@ export function GlassShellRoot({
         chatBackdrop={settings.chatBackdrop}
         route={route}
       />
-      {useSiteSwitches && <SiteSwitchesBridge />}
       {showFloatingDock && (
         <ChatFloatingDock
           settings={settings}
@@ -50,9 +45,11 @@ export function GlassShellRoot({
       )}
       {/* Keyed by render mode so switching WebGL2 -> Lite recovers from a crashed overlay. */}
       <ShellErrorBoundary key={settings.renderMode}>
-        {useWebglBridges && <GlassStyles />}
-        {useWebglBridges && route === 'chat' && <NativeControlsBridge />}
-        {useWebglBridges && route === 'character' && <CharacterControlsBridge />}
+        {isWebgl && <GlassStyles />}
+        {useSiteSwitches && <SiteSwitchesBridge />}
+        {isWebgl && route === 'chat' && <NativeControlsBridge />}
+        {isWebgl && route === 'character' && <CharacterControlsBridge />}
+        {isWebgl && route === 'catalog' && <CatalogControlsBridge />}
       </ShellErrorBoundary>
     </>
   );

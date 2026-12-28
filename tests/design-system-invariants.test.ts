@@ -206,6 +206,7 @@ describe('Design System Invariants (docs/design-system.md)', () => {
         '--lg-dock-top',
         '--lg-dock-left',
         '--lg-card-desc-lines',
+        '--lg-aura-angle',
       ]);
 
       const unknown: string[] = [];
@@ -324,6 +325,39 @@ describe('Design System Invariants (docs/design-system.md)', () => {
 
       expect(violations).toEqual([]);
     });
+
+    it('keeps Tier-3 content cards and static workspace sections free of backdrop-filter: blur(...)', () => {
+      const tier3Targets = [
+        /\.pp-cc-wrapper\b/,
+        /_chatCard_1qat4_/,
+        /_card_lixs0_/,
+        /_card_18kvw_/,
+        /_entryCard_b9f6y_/,
+        /_card_1p3xh_/,
+        /_section_zu1b3_/,
+        /_panel_1xgbr_/,
+        /_panel_15zpn_/,
+      ];
+
+      const violations: string[] = [];
+      for (const rule of ALL_RULES) {
+        const hasBlur = parseDeclarations(rule.body).some(
+          ({ prop, value }) =>
+            (prop === 'backdrop-filter' || prop === '-webkit-backdrop-filter') &&
+            /\bblur\s*\(/i.test(value),
+        );
+        if (!hasBlur) continue;
+
+        for (const sel of splitSelectors(rule.selector)) {
+          const subject = getSelectorSubject(sel);
+          if (tier3Targets.some((re) => re.test(subject))) {
+            violations.push(`${rule.file} :: Tier-3 blur -> ${sel}`);
+          }
+        }
+      }
+
+      expect(violations).toEqual([]);
+    });
   });
 
   describe('4. Chat virtualizer protection (_messageDisplayWrapper_ & _scroller_)', () => {
@@ -421,6 +455,7 @@ describe('Design System Invariants (docs/design-system.md)', () => {
         'src/adapters/segmented-slider.ts',
         'src/adapters/details-animator.ts',
         'src/adapters/exit-animator.ts',
+        'src/adapters/chat-streaming.ts',
         'src/shell/TahoeSilkCanvas.tsx',
       ];
 

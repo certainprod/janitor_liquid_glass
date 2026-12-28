@@ -332,6 +332,75 @@ describe('installSegmentedSliders vertical & perf filtering', () => {
 
     stop();
   });
+
+  it('skips [data-lg-replaced] hosts and [data-lg-portal-slot] descendants, detaching on replace and re-attaching on restore', async () => {
+    vi.useFakeTimers();
+
+    const radioFilter = document.createElement('div');
+    radioFilter.className = 'jn-radio-filter';
+    radioFilter.setAttribute('data-lg-replaced', 'true');
+    const opt = document.createElement('label');
+    opt.className = 'jn-radio-filter__option';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.checked = true;
+    const name = document.createElement('span');
+    name.className = 'jn-radio-filter__name';
+    name.textContent = 'All';
+    opt.append(input, name);
+    radioFilter.appendChild(opt);
+
+    const portalSlot = document.createElement('div');
+    portalSlot.setAttribute('data-lg-portal-slot', 'catalog-tabs');
+    const innerBar = document.createElement('div');
+    innerBar.className = 'jn-filter-bar';
+    portalSlot.appendChild(innerBar);
+
+    const liveToggle = document.createElement('div');
+    liveToggle.className = '_periodToggle_98mcy_1';
+    const b1 = document.createElement('button');
+    b1.className = '_periodButton_98mcy_59 _periodActive_98mcy_83';
+    b1.textContent = '24hrs';
+    liveToggle.appendChild(b1);
+
+    document.body.append(radioFilter, portalSlot, liveToggle);
+
+    radioFilter.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 160, height: 40, right: 160, bottom: 40, x: 0, y: 0, toJSON: () => ({}) });
+    name.getBoundingClientRect = () =>
+      ({ left: 4, top: 4, width: 60, height: 32, right: 64, bottom: 36, x: 4, y: 4, toJSON: () => ({}) });
+    liveToggle.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 150, height: 40, right: 150, bottom: 40, x: 0, y: 0, toJSON: () => ({}) });
+    b1.getBoundingClientRect = () =>
+      ({ left: 4, top: 4, width: 68, height: 32, right: 72, bottom: 36, x: 4, y: 4, toJSON: () => ({}) });
+
+    const stop = installSegmentedSliders();
+
+    // Already replaced & portal-slot elements must be skipped
+    expect(radioFilter.hasAttribute('data-lg-slider-host')).toBe(false);
+    expect(radioFilter.querySelector('.lg-sliding-thumb')).toBeNull();
+    expect(innerBar.hasAttribute('data-lg-slider-host')).toBe(false);
+    expect(innerBar.querySelector('.lg-sliding-thumb')).toBeNull();
+
+    // Non-replaced host gets its sliding thumb
+    expect(liveToggle.getAttribute('data-lg-slider-host')).toBe('true');
+    expect(liveToggle.querySelector('.lg-sliding-thumb')).not.toBeNull();
+
+    // When a WebGL bridge replaces liveToggle dynamically, segmented-slider detaches immediately
+    liveToggle.setAttribute('data-lg-replaced', 'true');
+    await Promise.resolve();
+    expect(liveToggle.hasAttribute('data-lg-slider-host')).toBe(false);
+    expect(liveToggle.querySelector('.lg-sliding-thumb')).toBeNull();
+
+    // When switching WebGL -> Lite removes data-lg-replaced, segmented-slider re-discovers it
+    radioFilter.removeAttribute('data-lg-replaced');
+    await Promise.resolve();
+    vi.advanceTimersByTime(100);
+    expect(radioFilter.getAttribute('data-lg-slider-host')).toBe('true');
+    expect(radioFilter.querySelector('.lg-sliding-thumb')).not.toBeNull();
+
+    stop();
+  });
 });
 
 describe('installPopupExitAnimator perf guard', () => {

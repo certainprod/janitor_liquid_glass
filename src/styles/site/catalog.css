@@ -10,12 +10,12 @@ html[data-lg-jai="on"][data-lg-route="catalog"] .hp-plus-card-slide {
   overflow: visible !important;
 }
 
-/* Promo banner: transform bright red holiday strip into calm macOS Tahoe frosted pill */
+/* Promo banner: transform bright red holiday strip into calm macOS Tahoe pill (Tier 3: no blur) */
 html[data-lg-jai="on"][data-lg-route="catalog"] .hp-plus-banner {
-  background: rgba(255, 255, 255, 0.06) !important;
+  background: var(--lg-surface-card) !important;
   background-image: none !important;
-  backdrop-filter: blur(22px) saturate(1.8) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.8) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-radius: 9999px !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow:
@@ -321,16 +321,16 @@ html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_chatCard_1qat4_"]:hove
     0 18px 40px rgba(0, 0, 0, 0.38) !important;
 }
 
-/* Published chat / Recently viewed cards across all site routes */
+/* Published chat / Recently viewed cards across all site routes (Tier 3 smoked surface, no per-card blur) */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_card_lixs0_"] {
-  background: var(--lg-surface-control) !important;
-  backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-sat)) !important;
-  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-sat)) !important;
-  border: 1px solid var(--lg-border) !important;
+  background: var(--lg-surface-card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 20px !important;
   font-family: var(--lg-font-sans) !important;
   box-shadow:
-    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
     var(--lg-shadow-md) !important;
   transition: transform 220ms var(--lg-ease-out), border-color 200ms ease, background-color 200ms ease !important;
 }
@@ -644,13 +644,30 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   box-shadow: none !important;
 }
 
-/* Crisp neutral Apple-style card typography */
+/* Crisp neutral Apple-style card typography: unified left alignment, tight title-to-avatar rhythm, overflow-gated fade mask */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-name {
   color: rgba(255, 255, 255, 0.96) !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.015em !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.018em !important;
   font-family: var(--lg-font-display) !important;
+  text-align: left !important;
+  padding: 1px 2px 0 !important;
+  margin: 0 0 -2px 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-name[data-lg-title-clipped="true"] {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 82%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, #000 0%, #000 82%, transparent 100%) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-name[data-lg-title-clipped="true"]:dir(rtl) {
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 82%, transparent 100%) !important;
+  mask-image: linear-gradient(to left, #000 0%, #000 82%, transparent 100%) !important;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .profile-character-card-name-box {
@@ -760,17 +777,17 @@ html[data-lg-jai="on"][data-lg-route="catalog"] .pp-fl-tags-filter :is(
   text-decoration: none !important;
 }
 
-/* Search tag filter bar wrapped in a single Tahoe glass capsule */
+/* Search tag filter bar wrapped in a single calm smoked Tahoe capsule (Tier 3: no blur) */
 html[data-lg-jai="on"][data-lg-route="catalog"] .pp-fl-tags-filter {
   border-radius: 9999px !important;
   padding: 5px 8px !important;
-  background: rgba(20, 26, 40, 0.52) !important;
+  background: rgba(16, 20, 30, 0.72) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     0 10px 28px rgba(0, 0, 0, 0.28) !important;
-  backdrop-filter: blur(20px) saturate(1.75) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(1.75) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* TAG-01: Reserve space for right scroll/expand chevrons so they never overlap the rightmost tag */
@@ -799,11 +816,16 @@ html[data-lg-jai="on"][data-lg-route="catalog"] .pp-fl-tags-filter :is(
   background-image: none !important;
 }
 
-/* Subtle glass hairline divider (replace purple line + sparkle image ONLY on default & unlinked preview cards; preserve event icons!) */
+/* Subtle 1px edge-fading hairline divider via background-color + mask-image (zero background linear-gradient; event cards preserved) */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) .pp-cc-star-line {
-  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-  background: none !important;
-  margin: 4px 10px 0 !important;
+  height: 1px !important;
+  min-height: 1px !important;
+  border: 0 !important;
+  background-image: none !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%) !important;
+  margin: 6px 10px 2px !important;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) .pp-cc-star {
@@ -1185,9 +1207,9 @@ html[data-lg-jai="on"][data-lg-route="catalog"] :is(
   [class*="_storyCard_12xdy_"],
   [class*="_commentsTeaser_12xdy_"]
 ) {
-  background: var(--lg-surface-card) !important;
-  backdrop-filter: blur(18px) saturate(1.55) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.55) !important;
+  background: rgba(16, 20, 30, 0.76) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 22px !important;
   box-shadow:

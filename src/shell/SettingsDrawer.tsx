@@ -1,14 +1,17 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { JanitorRoute } from '@/adapters/route-observer';
-import type {
-  ChatBackdrop,
-  ChatWidth,
-  DockPosition,
-  ExtensionSettings,
-  GlassBlurPreset,
-  GlassMaterial,
-  RenderMode,
-  SiteBackdrop,
+import {
+  type ChatBackdrop,
+  type ChatWidth,
+  type DockPosition,
+  type ExtensionSettings,
+  type GlassBlurPreset,
+  type GlassMaterial,
+  type RenderMode,
+  type SiteBackdrop,
+  SITE_BACKDROP_OPTIONS,
+  TITLE_CASE_OPTIONS,
+  type TitleCaseMode,
 } from '@/storage/settings';
 import {
   checkForUpdate,
@@ -495,22 +498,34 @@ export function SettingsPopover({ settings, route, onUpdate }: SettingsPopoverPr
                 </div>
 
                 {route !== 'chat' && (
-                  <div className="lg-ui-row-stack">
-                    <span className="lg-ui-label">Site backdrop</span>
-                    <PopoverSegmented<SiteBackdrop>
-                      aria-label="Site backdrop"
-                      compact
-                      value={settings.siteBackdrop}
-                      onValueChange={(value) => onUpdate({ siteBackdrop: value })}
-                      options={[
-                        { value: 'tahoe', label: 'Tahoe' },
-                        { value: 'dark_stock', label: 'Dark' },
-                        { value: 'ti_black', label: 'Ti Black' },
-                        { value: 'ti_blue', label: 'Ti Blue' },
-                        { value: 'bb_gray', label: 'BB Gray' },
-                      ]}
-                    />
-                  </div>
+                  <>
+                    <div className="lg-ui-row">
+                      <span className="lg-ui-label">Site backdrop</span>
+                      <div className="lg-ui-control">
+                        <PopoverSegmented<SiteBackdrop>
+                          aria-label="Site backdrop"
+                          value={settings.siteBackdrop}
+                          onValueChange={(value) => onUpdate({ siteBackdrop: value })}
+                          options={SITE_BACKDROP_OPTIONS}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="lg-ui-row">
+                      <div className="min-w-0">
+                        <div className="lg-ui-label">Title casing</div>
+                        <div className="lg-ui-hint">Normalize ALL CAPS titles</div>
+                      </div>
+                      <div className="lg-ui-control">
+                        <PopoverSegmented<TitleCaseMode>
+                          aria-label="Title casing"
+                          value={settings.titleCaseMode}
+                          onValueChange={(value) => onUpdate({ titleCaseMode: value })}
+                          options={TITLE_CASE_OPTIONS}
+                        />
+                      </div>
+                    </div>
+                  </>
                 )}
 
                 {route === 'chat' && (
