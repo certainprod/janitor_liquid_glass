@@ -734,7 +734,8 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 /* Custom tags — Tahoe Tinted Glass preset (radius: 9999px, tint: 14%, rim: 34%, sat: 68%) */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(
   .pp-cc-tags-custom,
-  button[class*="_tag_fgxac_"][data-lg-tag-accent][style*="--tag-accent"]
+  button[class*="_tag_fgxac_"][data-lg-tag-accent][style*="--tag-accent"],
+  .pp-fl-tags-filter :is([class*="_sm"][class*="_1sxu6_"], [class*="_md"][class*="_1sxu6_"], [class*="_lg"][class*="_1sxu6_"])
 ) {
   border-radius: 9999px !important;
   background: color-mix(in srgb, var(--tag-accent, currentColor) 14%, rgba(255, 255, 255, 0.06)) !important;
@@ -742,6 +743,20 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   border: 1px solid color-mix(in srgb, var(--tag-accent, currentColor) 34%, rgba(255, 255, 255, 0.12)) !important;
   color: color-mix(in srgb, var(--tag-accent, #ffffff) 68%, #ffffff) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Match regular filter-bar pill sizing for custom #tags inside .pp-fl-tags-filter */
+html[data-lg-jai="on"][data-lg-route="catalog"] .pp-fl-tags-filter :is(
+  [class*="_sm"][class*="_1sxu6_"],
+  [class*="_md"][class*="_1sxu6_"],
+  [class*="_lg"][class*="_1sxu6_"]
+) {
+  padding: 5px 12px !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
 }
 
 /* Search tag filter bar wrapped in a single Tahoe glass capsule */

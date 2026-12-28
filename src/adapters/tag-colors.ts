@@ -1,6 +1,6 @@
 const HEX_CLASS_RE = /_(?:sm|md|lg)?([0-9A-Fa-f]{6})_/;
 const PROCESSED_ATTR = 'data-lg-tag-accent';
-const TAG_SELECTOR = `.pp-cc-tags-custom:not([${PROCESSED_ATTR}]), button[class*="_tag_fgxac_"]:not([${PROCESSED_ATTR}]), [class*="customTag" i]:not([${PROCESSED_ATTR}])`;
+const TAG_SELECTOR = `.pp-cc-tags-custom:not([${PROCESSED_ATTR}]), button[class*="_tag_fgxac_"]:not([${PROCESSED_ATTR}]), [class*="customTag" i]:not([${PROCESSED_ATTR}]), .pp-fl-tags-filter [class*="_1sxu6_"]:not([${PROCESSED_ATTR}])`;
 
 function extractTagHex(el: HTMLElement): string | null {
   for (const cls of el.classList) {

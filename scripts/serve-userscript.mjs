@@ -30,7 +30,7 @@ const debugScriptUrl = `${serverBaseUrl}/ios-debug.user.js`;
 
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const BASE_VERSION = String(PKG.version || '0.1.4').replace(/^v/i, '');
-let buildSeq = Math.floor(Date.now() / 1000) % 100000;
+let buildSeq = Math.floor(Date.now() / 1000);
 let currentVersion = `${BASE_VERSION}.${buildSeq}`;
 let isBuilding = false;
 let pendingRebuild = false;
@@ -43,6 +43,7 @@ function buildOnce() {
   isBuilding = true;
   const nextSeq = buildSeq + 1;
   const nextVersion = `${BASE_VERSION}.${nextSeq}`;
+  const backupCode = fs.existsSync(BUNDLE_PATH) ? fs.readFileSync(BUNDLE_PATH, 'utf8') : null;
   try {
     console.log(`[userscript] building v${nextVersion}...`);
     execSync('npm run build:userscript', {
@@ -58,6 +59,11 @@ function buildOnce() {
     currentVersion = nextVersion;
     console.log(`[userscript] ready v${currentVersion} -> ${scriptUrl}`);
   } catch (err) {
+    if (backupCode !== null && !fs.existsSync(BUNDLE_PATH)) {
+      fs.mkdirSync(path.dirname(BUNDLE_PATH), { recursive: true });
+      fs.writeFileSync(BUNDLE_PATH, backupCode, 'utf8');
+      console.log('[userscript] restored previous bundle after failed build');
+    }
     console.error('[userscript] build failed (keeping v' + currentVersion + '):', err?.message ?? err);
   } finally {
     isBuilding = false;
@@ -70,7 +76,7 @@ function buildOnce() {
 
 function getBundleVersion() {
   try {
-    const mtimeSeq = Math.floor(fs.statSync(BUNDLE_PATH).mtimeMs / 1000) % 100000;
+    const mtimeSeq = Math.floor(fs.statSync(BUNDLE_PATH).mtimeMs / 1000);
     return `${BASE_VERSION}.${Math.max(buildSeq, mtimeSeq)}`;
   } catch {
     return currentVersion;

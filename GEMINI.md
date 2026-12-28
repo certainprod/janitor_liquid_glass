@@ -10,7 +10,8 @@
 - `npm test` — `vitest run` (13 files / 82 tests, incl. `tests/design-system-invariants.test.ts` and `tests/card-tags-clamp.test.ts`)
 - `npm run build:chrome` — builds `.output/chrome-mv3/manifest.json` (1.65 MB)
 - `npm run build:firefox` — builds `.output/firefox-mv2/manifest.json` (1.65 MB, `gecko.id: liquid-glass@janitorai.local`, `gecko_android >= 128.0`)
-- `npm run build:userscript` — builds single-file `.output/userscript/janitorai-liquid-glass.user.js` (1.21 MB, Safari iOS Userscripts/Stay)
+- `npm run build:userscript` — builds single-file `.output/userscript/janitorai-liquid-glass.user.js` (1.29 MB, Safari iOS Userscripts/Stay)
+- `npm run preview:ios` — opens `janitorai.com` in Playwright WebKit (`iPhone 15 Pro`) with the compiled userscript injected
 - `npm run build:all` — builds Firefox, Chrome, and Userscript targets
 
 ## Architecture
