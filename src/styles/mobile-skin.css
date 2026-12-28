@@ -117,19 +117,85 @@ html[data-lg-jai="on"][data-lg-mobile="on"][data-lg-blur="deep"] {
     font-size: 13px !important;
   }
 
-  /* Horizontal scroll for /profile-settings tab bar so the Liquid Glass tab fits cleanly in one row */
-  html[data-lg-jai="on"][data-lg-route="settings"] :is([role="tablist"], [class*="_navWrapper_smz2k_"]) {
+  /* Clean floating horizontal pill strip for /profile-settings nav (never clips icons or bleeds content) */
+  html[data-lg-jai="on"][data-lg-route="settings"] [class*="_pageSidebar_smz2k_"] {
+    position: relative !important;
+    z-index: 20 !important;
+    margin: 6px 8px 12px !important;
+    padding: 4px !important;
+    border-radius: 18px !important;
+    background: rgba(14, 18, 28, 0.86) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 8px 24px rgba(0, 0, 0, 0.28) !important;
+    overflow: hidden !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="settings"] :is(
+    [class*="_navWrapper_smz2k_"],
+    [class*="_pageSidebar_smz2k_"] [role="tablist"]
+  ) {
     display: flex !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
     gap: 6px !important;
+    padding: 4px 8px !important;
+    scroll-padding-inline: 10px !important;
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch !important;
     scrollbar-width: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
   }
 
-  html[data-lg-jai="on"][data-lg-route="settings"] :is([role="tablist"], [class*="_navWrapper_smz2k_"])::-webkit-scrollbar {
+  html[data-lg-jai="on"][data-lg-route="settings"] :is(
+    [class*="_navWrapper_smz2k_"],
+    [class*="_pageSidebar_smz2k_"] [role="tablist"]
+  )::-webkit-scrollbar {
     display: none;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="settings"] [class*="_navLink_smz2k_"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    border-radius: 9999px !important;
+    padding: 6px 12px !important;
+  }
+
+  /* Inner segmented tablists inside /profile-settings (e.g. Blocked characters | Blocked tags) */
+  html[data-lg-jai="on"][data-lg-route="settings"] [role="tablist"]:not([class*="_pageSidebar_smz2k_"] *) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    border-radius: 9999px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    overflow: hidden !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="settings"] :has(> [role="tablist"]:not([class*="_pageSidebar_smz2k_"] *)) {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  html[data-lg-jai="on"][data-lg-route="settings"] [role="tablist"]:not([class*="_pageSidebar_smz2k_"] *) [role="tab"] {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    border-radius: 9999px !important;
+    padding: 7px 12px !important;
+    white-space: nowrap !important;
   }
 
   html[data-lg-jai="on"][data-lg-route="settings"] .lg-settings-nav-btn {

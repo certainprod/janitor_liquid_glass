@@ -710,6 +710,13 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
   display: inline-flex !important;
   border-radius: 9999px !important;
   text-decoration: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] :is(
@@ -719,8 +726,8 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
   span[class*="_limitlessLg_"],
   a[href*="/tags/"] > span:not(.pp-cc-tags-custom),
   a[href*="tag_id="] > span:not(.pp-cc-tags-custom),
-  .box:has(img.avatar-image) [class*="tag" i]:not(.pp-cc-tags-custom):not([class*="_description_"] *),
-  .box:has(img.avatar-image) .chakra-tag:not(.pp-cc-tags-custom):not([class*="_description_"] *)
+  .box:has(img.avatar-image) [class*="tag" i]:not(.pp-cc-tags-custom):not(a):not(:has(> span)):not([class*="list" i]):not([class*="wrapper" i]):not([class*="container" i]):not([class*="group" i]):not([class*="row" i]):not([class*="_description_"] *),
+  .box:has(img.avatar-image) .chakra-tag:not(.pp-cc-tags-custom):not(:has(> span)):not([class*="_description_"] *)
 ):not([class*="_description_"] *) {
   background: rgba(255, 255, 255, 0.08) !important;
   background-image: none !important;
