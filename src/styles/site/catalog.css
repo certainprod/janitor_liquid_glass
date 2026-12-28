@@ -561,8 +561,9 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   pointer-events: none !important;
 }
 
-/* Rounded artwork frame with subtle specular rim, cheap dark placeholder during fast scroll (VIS-01) & smooth hover zoom */
+/* Rounded artwork frame with subtle specular rim, locked 1:1 aspect ratio, cheap dark placeholder during fast scroll (VIS-01) & smooth hover zoom */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper [class*="_avatarRatio_"] {
+  aspect-ratio: 1 / 1 !important;
   border-radius: 14px !important;
   overflow: hidden !important;
   background: rgba(255, 255, 255, 0.04) !important;
@@ -667,11 +668,60 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   color: rgba(255, 255, 255, 0.9) !important;
 }
 
+/* Strict Magazine Grid: uniform 3-line description slot across every card in a row */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper [class*="_descriptionBox_"] {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description {
   margin: 0 !important;
   color: rgba(255, 255, 255, 0.78) !important;
   font-size: 12px !important;
-  line-height: 1.45 !important;
+  line-height: 1.42 !important;
+  min-height: calc(var(--lg-card-desc-lines, 3) * 12px * 1.42) !important;
+  max-height: calc(var(--lg-card-desc-lines, 3) * 12px * 1.42) !important;
+  overflow: hidden !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: var(--lg-card-desc-lines, 3) !important;
+  word-break: break-word !important;
+}
+
+/* Keep multi-paragraph / heading markdown compact inside the 3-line card slot */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description :is(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol) {
+  margin: 0 0 2px 0 !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description :is(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol):last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Hide inline banners/images & horizontal rules inside card descriptions so they never inflate row height */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description :is(img, picture, figure, video, iframe, hr) {
+  display: none !important;
+}
+
+/* Soft bottom fade only on descriptions that actually overflow 3 lines */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description[data-lg-desc-clipped="true"] {
+  -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 66%, transparent 100%) !important;
+}
+
+/* Subtle italic placeholder for empty descriptions so the 3-line slot feels intentional */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description[data-lg-desc-empty="true"] > * {
+  display: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description[data-lg-desc-empty="true"]::before {
+  content: "No description" !important;
+  display: block !important;
+  font-size: 11.5px !important;
+  font-style: italic !important;
+  color: rgba(255, 255, 255, 0.28) !important;
 }
 
 /* Ensure inline creator colors inside card summaries remain readable on any card backdrop */
@@ -737,6 +787,7 @@ html[data-lg-jai="on"][data-lg-route="catalog"] .pp-fl-tags-filter :is(
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) .pp-cc-star-line {
   border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
   background: none !important;
+  margin: 4px 10px 0 !important;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) .pp-cc-star {
@@ -838,6 +889,18 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   color: rgba(255, 214, 226, 0.96) !important;
 }
 
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-tags-wrap, li[class*="_tagsItemLimitless_"])[data-lg-tag-hidden="true"] {
+  display: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-tags-item.lg-tag-more-pill {
+  background: rgba(10, 132, 255, 0.22) !important;
+  border: 1px solid rgba(10, 132, 255, 0.45) !important;
+  color: #cce5ff !important;
+  font-variant-numeric: tabular-nums !important;
+  pointer-events: none !important;
+}
+
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-tokens-count {
   color: rgba(255, 255, 255, 0.54) !important;
   font-variant-numeric: tabular-nums !important;
@@ -846,7 +909,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper [class*="_tags_1lzk6_"] {
   margin: 0 !important;
-  padding: 8px 10px 30px !important;
+  padding: 8px 10px 42px !important;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper [class*="_tokensBox_"] {

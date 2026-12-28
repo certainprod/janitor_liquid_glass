@@ -7,6 +7,7 @@ import {
 } from '@/adapters/firefox-webgl-bridge';
 import { installDetailsAnimator } from '@/adapters/details-animator';
 import { installCardSpotlight } from '@/adapters/card-spotlight';
+import { installCardTagsClamp } from '@/adapters/card-tags-clamp';
 import { installPopupExitAnimator } from '@/adapters/exit-animator';
 import { installMobileEnvFlags } from '@/adapters/mobile-env';
 import { installNativeSelectGlass } from '@/adapters/native-select-glass';
@@ -104,6 +105,7 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
   let stopScrollFade: (() => void) | null = null;
   let stopPanelTransitions: (() => void) | null = null;
   let stopCardSpotlight: (() => void) | null = null;
+  let stopCardTagsClamp: (() => void) | null = null;
   let stopSegmentedSliders: (() => void) | null = null;
   let stopTagColorBridge: (() => void) | null = null;
   let stopNativeSelectGlass: (() => void) | null = null;
@@ -197,6 +199,8 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
     stopPanelTransitions = null;
     stopCardSpotlight?.();
     stopCardSpotlight = null;
+    stopCardTagsClamp?.();
+    stopCardTagsClamp = null;
     stopSegmentedSliders?.();
     stopSegmentedSliders = null;
     stopTagColorBridge?.();
@@ -277,6 +281,8 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
     if (currentRoute === 'chat') {
       stopCardSpotlight?.();
       stopCardSpotlight = null;
+      stopCardTagsClamp?.();
+      stopCardTagsClamp = null;
       stopTagColorBridge?.();
       stopTagColorBridge = null;
       stopNativeSelectGlass?.();
@@ -301,6 +307,9 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
       }
       if (!stopTagColorBridge) {
         stopTagColorBridge = installTagColorBridge();
+      }
+      if (!stopCardTagsClamp) {
+        stopCardTagsClamp = installCardTagsClamp();
       }
       if (!stopNativeSelectGlass) {
         stopNativeSelectGlass = installNativeSelectGlass();
