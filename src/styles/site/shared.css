@@ -807,7 +807,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   color: rgba(255, 255, 255, 0.98) !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.chakra-popover__content, .chakra-modal__content, [role="dialog"]:not([data-glass-popup]), [class*="_modalContent_1nhc3_"]) {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.chakra-popover__content, .chakra-modal__content, [role="dialog"]:not([data-glass-popup]):not([data-lg-settings-popover]), [class*="_modalContent_1nhc3_"]) {
   background: rgba(18, 22, 34, 0.68) !important;
   backdrop-filter: blur(28px) saturate(1.9) !important;
   -webkit-backdrop-filter: blur(28px) saturate(1.9) !important;
@@ -1095,7 +1095,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 }
 
 /* react-select dropdowns (sort dropdowns, filter selects, settings selects) */
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__control, [class$="-control"]) {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__control, [class$="-control"]:not(.lg-ui-control)) {
   background: var(--lg-surface-control) !important;
   border: 1px solid var(--lg-border) !important;
   border-radius: 14px !important;
@@ -1104,7 +1104,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   transition: background-color 140ms ease, border-color 140ms ease !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__control, [class$="-control"]):hover {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is(.react-select__control, [class$="-control"]:not(.lg-ui-control)):hover {
   background: var(--lg-surface-control-hover) !important;
   border-color: var(--lg-border-strong) !important;
 }

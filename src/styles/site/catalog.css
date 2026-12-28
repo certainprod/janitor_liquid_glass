@@ -757,6 +757,7 @@ html[data-lg-jai="on"][data-lg-route="catalog"] .pp-fl-tags-filter :is(
   font-weight: 500 !important;
   line-height: 1.25 !important;
   letter-spacing: -0.01em !important;
+  text-decoration: none !important;
 }
 
 /* Search tag filter bar wrapped in a single Tahoe glass capsule */

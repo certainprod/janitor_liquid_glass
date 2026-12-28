@@ -19,8 +19,8 @@
   box-sizing: border-box;
 }
 
-[data-lg-overlay-root] button,
-[data-lg-portal-slot] button {
+:where([data-lg-overlay-root] button,
+[data-lg-portal-slot] button) {
   font: inherit;
   cursor: pointer;
 }
@@ -573,6 +573,8 @@ html[data-lg-material="tinted"] .lg-settings-popover {
   width: 168px;
   max-width: 56%;
   flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .lg-ui-label {
@@ -911,6 +913,21 @@ html[data-lg-material="tinted"] .lg-settings-popover {
     height: 44px;
   }
 
+  .lg-floating-dock:has(.lg-settings-popover) {
+    z-index: 2147483000 !important;
+  }
+
+  /* Fade out floating mobile tab bar while the iOS settings sheet is open */
+  html[data-lg-jai="on"]:has(.lg-settings-popover[data-state="open"]) :is(nav.pp-mnb-wrapper, nav[class*="_navWeb_"]) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .lg-settings-scrim {
+    background: rgba(0, 0, 0, 0.58) !important;
+  }
+
+  html[data-lg-jai="on"] .lg-settings-popover,
   .lg-settings-popover {
     position: fixed !important;
     left: max(10px, env(safe-area-inset-left)) !important;
@@ -922,9 +939,14 @@ html[data-lg-material="tinted"] .lg-settings-popover {
     max-width: none !important;
     max-height: calc(86dvh - env(safe-area-inset-bottom)) !important;
     overflow: hidden !important;
+    background: rgba(14, 18, 28, 0.94) !important;
+    background-color: rgba(14, 18, 28, 0.94) !important;
+    backdrop-filter: blur(28px) saturate(1.85) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(1.85) !important;
     border-radius: 26px !important;
     padding: 0 !important;
-    z-index: 9999 !important;
+    z-index: 2147483001 !important;
+    isolation: isolate;
     transform-origin: bottom center !important;
     transform: translate3d(0, 24px, 0) scale(0.98);
   }

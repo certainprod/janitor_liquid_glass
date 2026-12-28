@@ -504,7 +504,7 @@ export function SettingsPopover({ settings, route, onUpdate }: SettingsPopoverPr
                       onValueChange={(value) => onUpdate({ siteBackdrop: value })}
                       options={[
                         { value: 'tahoe', label: 'Tahoe' },
-                        { value: 'dark_stock', label: 'Dark Stock' },
+                        { value: 'dark_stock', label: 'Dark' },
                         { value: 'ti_black', label: 'Ti Black' },
                         { value: 'ti_blue', label: 'Ti Blue' },
                         { value: 'bb_gray', label: 'BB Gray' },
