@@ -63,6 +63,7 @@ jobs:
         run: |
           mkdir -p dist-release
           cp .output/userscript/janitorai-liquid-glass.user.js dist-release/
+          cp scripts/JanitorAI-Liquid-Glass-Chrome-Updater.bat dist-release/
           (cd .output/firefox-mv2 && zip -qry ../../dist-release/janitorai-liquid-glass-firefox.zip .)
           (cd .output/chrome-mv3 && zip -qry ../../dist-release/janitorai-liquid-glass-chrome.zip .)
           node scripts/generate-release-manifests.mjs
@@ -77,5 +78,6 @@ jobs:
             dist-release/janitorai-liquid-glass.user.js
             dist-release/janitorai-liquid-glass-firefox.zip
             dist-release/janitorai-liquid-glass-chrome.zip
+            dist-release/JanitorAI-Liquid-Glass-Chrome-Updater.bat
             dist-release/version.json
             dist-release/updates.json

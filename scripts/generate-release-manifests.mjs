@@ -42,4 +42,17 @@ fs.writeFileSync(
   'utf8',
 );
 
-console.log(`[release] Generated version.json and updates.json for v${VERSION} -> ${OUT_DIR}`);
+const CHROME_EXT_ID = (process.env.CHROME_EXTENSION_ID || '').trim();
+if (CHROME_EXT_ID) {
+  const chromeUpdateXml = `<?xml version='1.0' encoding='UTF-8'?>
+<gupdate xmlns='http://www.google.com/update2/response' protocol='2.0'>
+  <app appid='${CHROME_EXT_ID}'>
+    <updatecheck codebase='${BASE_URL}/janitorai-liquid-glass-chrome.crx' version='${VERSION.split('.').slice(0, 3).join('.')}' />
+  </app>
+</gupdate>
+`;
+  fs.writeFileSync(path.join(OUT_DIR, 'updates-chrome.xml'), chromeUpdateXml, 'utf8');
+  console.log(`[release] Generated version.json, updates.json, and updates-chrome.xml for v${VERSION} -> ${OUT_DIR}`);
+} else {
+  console.log(`[release] Generated version.json and updates.json for v${VERSION} -> ${OUT_DIR}`);
+}

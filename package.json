@@ -13,6 +13,8 @@
     "preview:ios": "node scripts/preview-webkit-ios.mjs",
     "build:all": "npm run build:firefox && npm run build:chrome && npm run build:userscript",
     "zip:firefox": "wxt zip -b firefox",
+    "zip:chrome": "wxt zip -b chrome",
+    "update:chrome": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/update-chrome.ps1",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "postinstall": "wxt prepare"
