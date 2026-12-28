@@ -990,6 +990,81 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
     0 18px 38px rgba(0, 0, 0, 0.36) !important;
 }
 
+/* Event cards (Christmas, Spring Fever, Halloween, 2025, etc.) — Tahoe Tinted Event Glass:
+ * soften saturated gradients & neon dividers so they harmonize with regular cards while
+ * preserving each event's color identity and subtle flair. */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:not([class*="_wrapperDefault_"]):not([class*="_wrapperUnlinked_"]) {
+  background: rgba(16, 20, 30, 0.84) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 10px 26px rgba(0, 0, 0, 0.3) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:not([class*="_wrapperDefault_"]):not([class*="_wrapperUnlinked_"]):hover {
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 18px 38px rgba(0, 0, 0, 0.36) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:not([class*="_wrapperDefault_"]):not([class*="_wrapperUnlinked_"]) :is(.pp-cc-gradient-1, .pp-cc-gradient-2, .pp-cc-gradient-3) {
+  opacity: 0.34 !important;
+  filter: saturate(0.62) brightness(0.75) !important;
+  pointer-events: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:not([class*="_wrapperDefault_"]):not([class*="_wrapperUnlinked_"]) :is([class*="_stack_1lzk6_"], .profile-character-card-stack, [class*="_descriptionBox_"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:not([class*="_wrapperDefault_"]):not([class*="_wrapperUnlinked_"]) .pp-cc-star-line {
+  opacity: 0.45 !important;
+  filter: saturate(0.55) brightness(0.9) !important;
+  margin: 4px 10px 0 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:not([class*="_wrapperDefault_"]):not([class*="_wrapperUnlinked_"]) .pp-cc-star {
+  opacity: 0.52 !important;
+  filter: saturate(0.6) brightness(0.9) drop-shadow(0 0 4px rgba(255, 255, 255, 0.12)) !important;
+  transform: scale(0.7) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:not([class*="_wrapperDefault_"]):not([class*="_wrapperUnlinked_"]) :is(.pp-cc-name, .pp-cc-creator-name) {
+  text-shadow: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:not([class*="_wrapperDefault_"]):not([class*="_wrapperUnlinked_"]) .pp-cc-creator-name {
+  color: rgba(255, 255, 255, 0.64) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:not([class*="_wrapperDefault_"]):not([class*="_wrapperUnlinked_"]) .pp-cc-description,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:not([class*="_wrapperDefault_"]):not([class*="_wrapperUnlinked_"]) .pp-cc-description * {
+  color: rgba(255, 255, 255, 0.8) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  text-shadow: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:not([class*="_wrapperDefault_"]):not([class*="_wrapperUnlinked_"]) [class*="_tokensBox_"] {
+  background: rgba(12, 16, 26, 0.58) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  z-index: 3 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:not([class*="_wrapperDefault_"]):not([class*="_wrapperUnlinked_"]) .pp-cc-tokens-count {
+  position: relative !important;
+  z-index: 2 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important;
+}
+
 /* PERF-01: GPU-composited cursor spotlight on `.pp-cc-wrapper` — ZERO transition delay on transform,
  * only opacity fades in/out so spotlight tracks cursor instantaneously at 60+ fps with zero repaint. */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper::after {

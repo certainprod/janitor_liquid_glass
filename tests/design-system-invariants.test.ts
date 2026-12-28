@@ -434,17 +434,23 @@ describe('Design System Invariants (docs/design-system.md)', () => {
   });
 
   describe('7. Event card palette preservation (_wrapperDefault_ guard)', () => {
-    it('scopes gradient and star stripping strictly to _wrapperDefault_ or _wrapperUnlinked_ cards', () => {
+    it('never strips event gradients or stars (only softens them via opacity/filter)', () => {
       const violations: string[] = [];
 
       for (const file of ROUTE_SKIN_FILES) {
         const rules = parseCssRules(file, readProjectFile(file));
         for (const rule of rules) {
+          const stripsVisual =
+            /\bdisplay\s*:\s*none\b/i.test(rule.body) ||
+            /\bopacity\s*:\s*0(?:\.0+)?(?:\s*!important)?\s*(?:;|$)/i.test(rule.body) ||
+            /\bbackground(?:-image)?\s*:\s*none\b/i.test(rule.body);
+          if (!stripsVisual) continue;
+
           for (const sel of splitSelectors(rule.selector)) {
             if (
               /\.pp-cc-gradient-[123]|\.pp-cc-star\b(?!-line)/.test(sel) &&
-              !sel.includes('_wrapperDefault_') &&
-              !sel.includes('_wrapperUnlinked_')
+              (sel.includes(':not([class*="_wrapperDefault_"])') ||
+                (!sel.includes('_wrapperDefault_') && !sel.includes('_wrapperUnlinked_')))
             ) {
               violations.push(`${file} :: ${sel}`);
             }
