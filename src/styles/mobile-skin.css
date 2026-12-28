@@ -500,10 +500,12 @@ html[data-lg-jai="on"][data-lg-mobile="on"][data-lg-blur="deep"] {
 @media (max-width: 768px) {
   html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header,
   html[data-lg-jai="on"]:not([data-lg-route="chat"]) header[class*="_headerWeb_"] {
+    display: flex !important;
+    align-items: center !important;
     top: max(8px, env(safe-area-inset-top)) !important;
     width: calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)) !important;
     margin: max(8px, env(safe-area-inset-top)) auto 6px !important;
-    padding: 4px 10px !important;
+    padding: 5px 6px !important;
     min-height: 46px !important;
     border-radius: 9999px !important;
     background: rgba(20, 24, 36, 0.62) !important;
@@ -517,15 +519,43 @@ html[data-lg-jai="on"][data-lg-mobile="on"][data-lg-blur="deep"] {
       0 12px 32px rgba(0, 0, 0, 0.38) !important;
   }
 
-  /* Strip nested inline backdrop-filter on inner bar (fixes iOS WebKit double-blur glitch) */
+  /* Strip nested inline backdrop-filter & extra side padding on inner bar */
   html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header :is(
     .pp-top-bar,
     [class*="_barWeb_"]
   ) {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 34px !important;
+    padding: 0 !important;
     background: transparent !important;
     background-color: transparent !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+
+  /* Symmetric horizontal & vertical centering for mobile logo and action buttons */
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header [class*="_slot_1lb3z_"] {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 0 0 4px !important;
+  }
+
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header .j-header-logo-container {
+    align-items: center !important;
+    padding: 0 !important;
+  }
+
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header [class*="_actions_z2e90_"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    padding: 0 !important;
+  }
+
+  html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header [class*="_actions_z2e90_"] > div:empty {
+    display: none !important;
   }
 
   html[data-lg-jai="on"]:not([data-lg-route="chat"]) header.pp-top-header :is(
