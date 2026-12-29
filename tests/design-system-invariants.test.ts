@@ -217,6 +217,8 @@ describe('Design System Invariants (docs/design-system.md)', () => {
         '--lg-dock-left',
         '--lg-card-desc-lines',
         '--lg-aura-angle',
+        '--lg-title-scroll',
+        '--lg-title-scroll-dur',
       ]);
 
       const unknown: string[] = [];

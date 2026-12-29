@@ -240,6 +240,46 @@ function BridgedGlassButton({
   );
 }
 
+const CHAR_TITLE_SPLIT_RE = /^([^|:—–]{2,28}?)\s*[|:—–]\s*(.+)$/;
+const CHAR_TITLE_SPLIT_ATTR = 'data-lg-title-split';
+const CHAR_TITLE_LEN_ATTR = 'data-lg-title-len';
+
+function applyHeroTitleLayout(titleEl: HTMLElement): string | null {
+  if (titleEl.hasAttribute(CHAR_TITLE_SPLIT_ATTR) || titleEl.hasAttribute(CHAR_TITLE_LEN_ATTR)) {
+    return null;
+  }
+  const raw = (titleEl.textContent ?? '').replace(/\s+/g, ' ').trim();
+  if (!raw) return null;
+
+  titleEl.setAttribute('title', raw);
+
+  const match = raw.match(CHAR_TITLE_SPLIT_RE);
+  if (match) {
+    const eyebrow = document.createElement('span');
+    eyebrow.className = 'lg-char-title-eyebrow';
+    eyebrow.textContent = match[1].trim();
+
+    const main = document.createElement('span');
+    main.className = 'lg-char-title-main';
+    main.textContent = match[2].trim();
+
+    titleEl.replaceChildren(eyebrow, main);
+    titleEl.setAttribute(CHAR_TITLE_SPLIT_ATTR, 'true');
+  } else {
+    const lenBucket = raw.length > 42 ? 'long' : raw.length > 26 ? 'med' : 'short';
+    titleEl.setAttribute(CHAR_TITLE_LEN_ATTR, lenBucket);
+  }
+  return raw;
+}
+
+function restoreHeroTitleLayout(titleEl: HTMLElement, raw: string): void {
+  if (titleEl.hasAttribute(CHAR_TITLE_SPLIT_ATTR)) {
+    titleEl.textContent = raw;
+    titleEl.removeAttribute(CHAR_TITLE_SPLIT_ATTR);
+  }
+  titleEl.removeAttribute(CHAR_TITLE_LEN_ATTR);
+}
+
 /**
  * Scans the character detail page DOM (`/characters/<slug>`) and bridges
  * primary controls to real WebGL2 Liquid Glass components via React Portals.
@@ -249,6 +289,7 @@ export function CharacterControlsBridge() {
 
   useEffect(() => {
     const registry = new Map<HTMLElement, CharPortalTarget>();
+    const enhancedTitles = new Map<HTMLElement, string>();
     let rafId: number | null = null;
 
     const scan = () => {
@@ -264,6 +305,22 @@ export function CharacterControlsBridge() {
           changed = true;
         }
       }
+
+      for (const [titleEl, raw] of Array.from(enhancedTitles.entries())) {
+        if (!titleEl.isConnected) {
+          restoreHeroTitleLayout(titleEl, raw);
+          enhancedTitles.delete(titleEl);
+        }
+      }
+
+      // 0. Hero card title (`_title_isbad_`) -> layout A4 (split eyebrow/name, centered)
+      document.querySelectorAll<HTMLElement>('[class*="_card_isbad_"] [class*="_title_isbad_"]').forEach((titleEl) => {
+        if (enhancedTitles.has(titleEl)) return;
+        const raw = applyHeroTitleLayout(titleEl);
+        if (raw !== null) {
+          enhancedTitles.set(titleEl, raw);
+        }
+      });
 
       // 1. Primary "Chat with <Name>" CTA -> GlassActionButton
       document.querySelectorAll<HTMLElement>('button[class*="_chatButton_"]').forEach((btn) => {
@@ -417,6 +474,10 @@ export function CharacterControlsBridge() {
         entry.hiddenHeaderEl?.removeAttribute(CHAR_HEADER_HIDDEN_ATTR);
         entry.slot.remove();
       }
+      for (const [titleEl, raw] of enhancedTitles.entries()) {
+        restoreHeroTitleLayout(titleEl, raw);
+      }
+      enhancedTitles.clear();
       registry.clear();
     };
   }, []);

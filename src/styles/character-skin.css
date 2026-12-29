@@ -989,17 +989,75 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_isbad_"] a[href
   border-color: rgba(255, 255, 255, 0.2) !important;
 }
 
-/* Main character hero card title & author (replace native pink/purple text) */
+/* Main character hero card title & author (layout A4: split eyebrow/name, centered) */
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_title_isbad_"] {
   color: rgba(255, 255, 255, 0.96) !important;
   font-family: var(--lg-font-display) !important;
+  font-size: 20px !important;
+  font-weight: 650 !important;
   letter-spacing: -0.02em !important;
-  line-height: 1.25 !important;
-  padding-inline: 18px !important;
-  margin-top: 6px !important;
+  line-height: 1.18 !important;
+  text-align: center !important;
+  text-wrap: balance !important;
+  padding: 16px 18px 10px !important;
+  margin-top: 0 !important;
+  min-height: 56px !important;
   box-sizing: border-box !important;
   max-width: 100% !important;
+  width: 100% !important;
   overflow-wrap: break-word !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_title_isbad_"][data-lg-title-split="true"] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_title_isbad_"] .lg-char-title-eyebrow {
+  display: block !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.52) !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_title_isbad_"] .lg-char-title-main {
+  display: block !important;
+  font-family: var(--lg-font-display) !important;
+  font-size: 20px !important;
+  font-weight: 650 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+  color: rgba(255, 255, 255, 0.97) !important;
+  text-wrap: balance !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_title_isbad_"][data-lg-title-len="med"],
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_title_isbad_"][data-lg-title-len="long"] {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_title_isbad_"][data-lg-title-len="med"] {
+  font-size: 17.5px !important;
+  line-height: 1.22 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_title_isbad_"][data-lg-title-len="long"] {
+  font-size: 15.5px !important;
+  line-height: 1.26 !important;
 }
 
 /* Fix `ещё` ("more") button/toggle and owner `Редактировать` + Trash buttons */
@@ -1241,13 +1299,35 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp
   transform: scale(1.03);
 }
 
-/* Crisp neutral Apple-style card typography */
+/* Crisp neutral Apple-style card typography: short titles centered, overflowing left-aligned w/ fade mask */
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-name {
   color: rgba(255, 255, 255, 0.96) !important;
   font-size: 14px !important;
   font-weight: 500 !important;
   letter-spacing: -0.015em !important;
   font-family: var(--lg-font-display) !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-name[data-lg-title-clipped="true"] {
+  text-align: left !important;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 82%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, #000 0%, #000 82%, transparent 100%) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-name[data-lg-title-clipped="true"] {
+    transition: transform var(--lg-title-scroll-dur, 2.2s) ease-in-out;
+  }
+  html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper:hover .pp-cc-name[data-lg-title-clipped="true"] {
+    overflow: visible !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    transform: translateX(var(--lg-title-scroll, -32%));
+  }
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] :is(

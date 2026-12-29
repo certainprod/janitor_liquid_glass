@@ -131,11 +131,18 @@ export function clampCardTagList(
  * its single-line text actually overflows horizontally, so short titles stay crisp.
  */
 export function syncCardTitleState(title: HTMLElement): void {
-  const clipped = title.clientWidth > 0 && title.scrollWidth > title.clientWidth + 1;
+  const overflow = title.scrollWidth - title.clientWidth;
+  const clipped = title.clientWidth > 0 && overflow > 1;
   if (clipped) {
     title.setAttribute(TITLE_CLIPPED_ATTR, 'true');
+    const shift = Math.ceil(overflow) + 12;
+    const dur = Math.max(1.6, Math.min(5.0, shift / 55)).toFixed(2);
+    title.style.setProperty('--lg-title-scroll', `-${shift}px`);
+    title.style.setProperty('--lg-title-scroll-dur', `${dur}s`);
   } else {
     title.removeAttribute(TITLE_CLIPPED_ATTR);
+    title.style.removeProperty('--lg-title-scroll');
+    title.style.removeProperty('--lg-title-scroll-dur');
   }
 }
 
