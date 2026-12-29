@@ -2414,6 +2414,70 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_
     0 8px 22px rgba(10, 132, 255, 0.44) !important;
 }
 
+/* Rebuild "This reply is taking a while." chat nudge banner in Liquid Glass */
+html[data-lg-jai="on"][data-lg-route="chat"] aside[class*="_nudge_c4gzv_"] {
+  position: relative !important;
+  overflow: hidden !important;
+  background: var(--lg-surface-control, rgba(255, 255, 255, 0.06)) !important;
+  border: 1px solid var(--lg-border, rgba(255, 255, 255, 0.16)) !important;
+  border-radius: 20px !important;
+  backdrop-filter: blur(var(--lg-blur-surface, 20px)) saturate(var(--lg-sat, 1.75)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-surface, 20px)) saturate(var(--lg-sat, 1.75)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 28px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] aside[class*="_nudge_c4gzv_"] [class*="_nebula_"] {
+  opacity: 0.14 !important;
+  filter: blur(2px) saturate(0.75) !important;
+  mask-image: linear-gradient(to left, #000 0%, transparent 78%) !important;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 78%) !important;
+  pointer-events: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] aside[class*="_nudge_c4gzv_"] [class*="_title_c4gzv_"] {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] aside[class*="_nudge_c4gzv_"] [class*="_info_c4gzv_"] {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] aside[class*="_nudge_c4gzv_"] [class*="_cta_c4gzv_"] {
+  background: var(--lg-accent) !important;
+  border: 1px solid rgba(120, 186, 255, 0.45) !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 6px 18px rgba(10, 132, 255, 0.34) !important;
+  transition: background-color 160ms ease, transform 140ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] aside[class*="_nudge_c4gzv_"] [class*="_cta_c4gzv_"]:hover {
+  background: var(--lg-accent-hover) !important;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 8px 22px rgba(10, 132, 255, 0.44) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] aside[class*="_nudge_c4gzv_"] [class*="_dismiss_c4gzv_"] {
+  border-radius: 9999px !important;
+  color: rgba(255, 255, 255, 0.66) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] aside[class*="_nudge_c4gzv_"] [class*="_dismiss_c4gzv_"]:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+
 /* Keep GlassTabs highlight crisp & evenly inset inside our Glass settings section */
 html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-panel-slot] [data-glass-host] {
   background-color: rgba(255, 255, 255, 0.06) !important;
