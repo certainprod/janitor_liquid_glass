@@ -145,8 +145,16 @@
 
 /* Catalog WebGL2 GlassTabs slots (All/Limited, Following/Trending/..., 24hrs/Weekly) */
 [data-lg-portal-slot="catalog-radio"],
-[data-lg-portal-slot="catalog-tabs"],
 [data-lg-portal-slot="catalog-period"] {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+[data-lg-portal-slot="catalog-tabs"] {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -158,9 +166,7 @@
   -webkit-overflow-scrolling: touch;
 }
 
-[data-lg-portal-slot="catalog-radio"]::-webkit-scrollbar,
-[data-lg-portal-slot="catalog-tabs"]::-webkit-scrollbar,
-[data-lg-portal-slot="catalog-period"]::-webkit-scrollbar {
+[data-lg-portal-slot="catalog-tabs"]::-webkit-scrollbar {
   display: none;
 }
 

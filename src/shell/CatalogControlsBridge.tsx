@@ -215,6 +215,7 @@ export function CatalogControlsBridge() {
 
       for (const [nativeRoot, entry] of Array.from(registry.entries())) {
         if (!nativeRoot.isConnected || !entry.slot.isConnected) {
+          nativeRoot.removeAttribute(REPLACED_ATTR);
           entry.slot.remove();
           registry.delete(nativeRoot);
           changed = true;

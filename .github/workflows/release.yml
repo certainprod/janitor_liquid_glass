@@ -61,13 +61,12 @@ jobs:
         env:
           LG_BUILD_VERSION: ${{ steps.ver.outputs.version }}
         run: |
-          mkdir -p dist-release .pkg/janitorai-liquid-glass-firefox .pkg/janitorai-liquid-glass-chrome
+          mkdir -p dist-release .pkg/janitorai-liquid-glass-chrome
           cp .output/userscript/janitorai-liquid-glass.user.js dist-release/
           cp scripts/JanitorAI-Liquid-Glass-Chrome-Updater.bat dist-release/
           cp scripts/JanitorAI-Liquid-Glass-Chrome-Updater.bat dist-release/JanitorAI-Liquid-Glass-Updater.bat
-          cp -r .output/firefox-mv2/. .pkg/janitorai-liquid-glass-firefox/
+          (cd .output/firefox-mv2 && zip -qry ../../dist-release/janitorai-liquid-glass-firefox.zip .)
           cp -r .output/chrome-mv3/. .pkg/janitorai-liquid-glass-chrome/
-          (cd .pkg && zip -qry ../dist-release/janitorai-liquid-glass-firefox.zip janitorai-liquid-glass-firefox)
           (cd .pkg && zip -qry ../dist-release/janitorai-liquid-glass-chrome.zip janitorai-liquid-glass-chrome)
           rm -rf .pkg
           node scripts/generate-release-manifests.mjs
