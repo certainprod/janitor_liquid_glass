@@ -3,7 +3,9 @@ import { mountJanitorLiquidGlass } from '@/shell/mount-shell';
 
 export default defineContentScript({
   matches: ['https://janitorai.com/*', 'https://*.janitorai.com/*'],
-  runAt: 'document_idle',
+  // Use `document_end` instead of `document_idle` so hanging third-party scripts/images
+  // (e.g. Turnstile or throttled CDN avatars) never block the Liquid Glass skin from mounting.
+  runAt: 'document_end',
   main(ctx) {
     const cleanup = mountJanitorLiquidGlass({
       isInvalid: () => ctx.isInvalid,

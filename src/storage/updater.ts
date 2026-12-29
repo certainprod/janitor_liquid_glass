@@ -3,6 +3,15 @@ declare const __LG_UPDATE_URL__: string | undefined;
 
 export type PlatformTarget = 'userscript' | 'firefox' | 'chrome';
 
+export const NATIVE_UPDATER_HOST = 'com.janitorai.liquid_glass.updater';
+export const DEFAULT_UPDATER_BAT_URL =
+  'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/JanitorAI-Liquid-Glass-Updater.bat';
+
+export type NativeUpdateResult =
+  | { status: 'updated'; version: string }
+  | { status: 'host_missing'; fallbackUrl: string }
+  | { status: 'error'; message: string };
+
 export interface UpdateManifest {
   version: string;
   url?: string;
@@ -40,7 +49,7 @@ export function getCurrentVersion(): string {
   if (typeof __LG_BUILD_VERSION__ !== 'undefined' && __LG_BUILD_VERSION__) {
     return __LG_BUILD_VERSION__;
   }
-  return '0.2.2';
+  return '0.2.3';
 }
 
 export function getDefaultUpdateUrl(): string {
@@ -338,6 +347,127 @@ export async function checkForUpdate(
     currentVersion,
     message: lastError,
   };
+}
+
+function isHostMissingError(message: string): boolean {
+  const lower = message.toLowerCase();
+  return (
+    lower.includes('not found') ||
+    lower.includes('no such native application') ||
+    lower.includes('forbidden') ||
+    lower.includes('cannot find') ||
+    lower.includes('invalid host') ||
+    lower.includes('not installed')
+  );
+}
+
+export async function triggerNativeBrowserUpdate(
+  target: 'chrome' | 'firefox',
+  downloadUrl?: string,
+  fallbackBatUrl: string = DEFAULT_UPDATER_BAT_URL,
+): Promise<NativeUpdateResult> {
+  const g = globalThis as {
+    browser?: {
+      runtime?: {
+        sendNativeMessage?: (app: string, msg: unknown) => Promise<unknown>;
+      };
+    };
+    chrome?: {
+      runtime?: {
+        lastError?: { message?: string };
+        sendNativeMessage?: (
+          app: string,
+          msg: unknown,
+          cb?: (response: unknown) => void,
+        ) => Promise<unknown> | void;
+      };
+    };
+  };
+
+  const payload = {
+    action: 'update',
+    browser: target,
+    url: downloadUrl || '',
+  };
+
+  const parseResponse = (res: unknown): NativeUpdateResult => {
+    if (res && typeof res === 'object') {
+      const rec = res as { ok?: unknown; version?: unknown; error?: unknown };
+      if (rec.ok === true) {
+        return {
+          status: 'updated',
+          version: typeof rec.version === 'string' ? rec.version : '',
+        };
+      }
+      if (typeof rec.error === 'string' && rec.error.trim()) {
+        return { status: 'error', message: rec.error.trim() };
+      }
+    }
+    return { status: 'error', message: 'Unexpected updater response' };
+  };
+
+  // Firefox WebExtension Promise API (`browser.runtime.sendNativeMessage`)
+  if (typeof g.browser?.runtime?.sendNativeMessage === 'function') {
+    try {
+      const res = await g.browser.runtime.sendNativeMessage(NATIVE_UPDATER_HOST, payload);
+      return parseResponse(res);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err || 'Native messaging error');
+      if (isHostMissingError(msg)) {
+        return { status: 'host_missing', fallbackUrl: fallbackBatUrl };
+      }
+      return { status: 'error', message: msg };
+    }
+  }
+
+  // Chromium callback API (`chrome.runtime.sendNativeMessage`)
+  if (typeof g.chrome?.runtime?.sendNativeMessage === 'function') {
+    return new Promise((resolve) => {
+      try {
+        g.chrome!.runtime!.sendNativeMessage!(NATIVE_UPDATER_HOST, payload, (res) => {
+          const lastErr = g.chrome?.runtime?.lastError?.message;
+          if (lastErr) {
+            if (isHostMissingError(lastErr)) {
+              resolve({ status: 'host_missing', fallbackUrl: fallbackBatUrl });
+            } else {
+              resolve({ status: 'error', message: lastErr });
+            }
+            return;
+          }
+          resolve(parseResponse(res));
+        });
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err || 'Native messaging error');
+        if (isHostMissingError(msg)) {
+          resolve({ status: 'host_missing', fallbackUrl: fallbackBatUrl });
+        } else {
+          resolve({ status: 'error', message: msg });
+        }
+      }
+    });
+  }
+
+  return { status: 'host_missing', fallbackUrl: fallbackBatUrl };
+}
+
+export function reloadExtensionRuntime(): boolean {
+  const g = globalThis as {
+    browser?: { runtime?: { reload?: () => void } };
+    chrome?: { runtime?: { reload?: () => void } };
+  };
+  try {
+    if (typeof g.browser?.runtime?.reload === 'function') {
+      g.browser.runtime.reload();
+      return true;
+    }
+    if (typeof g.chrome?.runtime?.reload === 'function') {
+      g.chrome.runtime.reload();
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
 }
 
 export async function triggerManualUpdate(downloadUrl?: string): Promise<boolean> {

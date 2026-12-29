@@ -18,9 +18,12 @@ import {
 } from '@/storage/settings';
 import {
   checkForUpdate,
+  detectPlatformTarget,
   getCurrentVersion,
   getDefaultUpdateUrl,
+  reloadExtensionRuntime,
   triggerManualUpdate,
+  triggerNativeBrowserUpdate,
   type UpdateCheckResult,
 } from '@/storage/updater';
 
@@ -339,10 +342,14 @@ const RENDER_MODE_OPTIONS: readonly SegmentedOption<RenderMode>[] = [
 export function App() {
   const [settings, setSettings] = useState<ExtensionSettings>(DEFAULT_SETTINGS);
   const [loaded, setLoaded] = useState(false);
-  const [updateState, setUpdateState] = useState<'idle' | 'checking' | 'done'>('idle');
+  const [updateState, setUpdateState] = useState<
+    'idle' | 'checking' | 'updating' | 'reloading' | 'done'
+  >('idle');
   const [updateResult, setUpdateResult] = useState<UpdateCheckResult | null>(null);
+  const [updateNotice, setUpdateNotice] = useState<string | null>(null);
   const [justReset, setJustReset] = useState(false);
   const resetTimerRef = useRef<number | null>(null);
+  const reloadTimerRef = useRef<number | null>(null);
   const revRef = useRef(0);
 
   useEffect(() => {
@@ -373,6 +380,9 @@ export function App() {
       unsubscribe();
       if (resetTimerRef.current !== null) {
         window.clearTimeout(resetTimerRef.current);
+      }
+      if (reloadTimerRef.current !== null) {
+        window.clearTimeout(reloadTimerRef.current);
       }
     };
   }, []);
@@ -419,6 +429,30 @@ export function App() {
 
   const handleUpdateClick = useCallback(async () => {
     if (updateResult?.status === 'update_available') {
+      const target = detectPlatformTarget();
+      if (target === 'chrome' || target === 'firefox') {
+        setUpdateState('updating');
+        setUpdateNotice(null);
+        const nativeRes = await triggerNativeBrowserUpdate(target, updateResult.downloadUrl);
+        if (nativeRes.status === 'updated') {
+          const verLabel = nativeRes.version || updateResult.latestVersion;
+          setUpdateState('reloading');
+          setUpdateNotice(`Updated to v${verLabel} — reloading…`);
+          reloadTimerRef.current = window.setTimeout(() => {
+            reloadExtensionRuntime();
+          }, 500);
+          return;
+        }
+        if (nativeRes.status === 'host_missing') {
+          await triggerManualUpdate(nativeRes.fallbackUrl);
+          setUpdateState('done');
+          setUpdateNotice('Run downloaded .bat once to enable 1-click updates');
+          return;
+        }
+        setUpdateState('done');
+        setUpdateNotice(nativeRes.message);
+        return;
+      }
       await triggerManualUpdate(updateResult.downloadUrl);
       return;
     }
@@ -442,6 +476,7 @@ export function App() {
       setUpdateState('done');
       return;
     }
+    setUpdateNotice(null);
     setUpdateState('checking');
     const res = await checkForUpdate(url);
     setUpdateResult(res);
@@ -453,15 +488,19 @@ export function App() {
   const updateHint =
     updateState === 'checking'
       ? 'Checking for updates…'
-      : updateResult?.status === 'update_available'
-        ? `v${updateResult.latestVersion} available`
-        : updateResult?.status === 'up_to_date'
-          ? `Up to date (v${currentVersion})`
-          : updateResult?.status === 'unconfigured'
-            ? `v${currentVersion} · no update URL`
-            : updateResult?.status === 'error'
-              ? updateResult.message
-              : `Installed v${currentVersion}`;
+      : updateState === 'updating'
+        ? 'Downloading & installing…'
+        : updateNotice
+          ? updateNotice
+          : updateResult?.status === 'update_available'
+            ? `v${updateResult.latestVersion} available`
+            : updateResult?.status === 'up_to_date'
+              ? `Up to date (v${currentVersion})`
+              : updateResult?.status === 'unconfigured'
+                ? `v${currentVersion} · no update URL`
+                : updateResult?.status === 'error'
+                  ? updateResult.message
+                  : `Installed v${currentVersion}`;
 
   return (
     <main className="lg-popup" data-material={settings.material}>
@@ -639,7 +678,11 @@ export function App() {
             </div>
             <button
               type="button"
-              disabled={updateState === 'checking'}
+              disabled={
+                updateState === 'checking' ||
+                updateState === 'updating' ||
+                updateState === 'reloading'
+              }
               onClick={() => void handleUpdateClick()}
               className={`lg-popup-btn ${
                 updateResult?.status === 'update_available' ? 'lg-popup-btn-primary' : ''
@@ -647,9 +690,13 @@ export function App() {
             >
               {updateState === 'checking'
                 ? 'Checking…'
-                : updateResult?.status === 'update_available'
-                  ? 'Update'
-                  : 'Check'}
+                : updateState === 'updating'
+                  ? 'Updating…'
+                  : updateState === 'reloading'
+                    ? 'Reloading…'
+                    : updateResult?.status === 'update_available'
+                      ? 'Update'
+                      : 'Check'}
             </button>
           </div>
         </section>

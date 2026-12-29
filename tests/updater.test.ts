@@ -2,8 +2,12 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   checkForUpdate,
   compareVersions,
+  DEFAULT_UPDATER_BAT_URL,
   deriveGithubApiUrl,
   extractUserscriptVersion,
+  NATIVE_UPDATER_HOST,
+  reloadExtensionRuntime,
+  triggerNativeBrowserUpdate,
 } from '@/storage/updater';
 
 describe('updater', () => {
@@ -254,6 +258,104 @@ describe('updater', () => {
     } finally {
       g.GM = origGm;
       g.GM_xmlhttpRequest = origGmXhr;
+    }
+  });
+
+  it('triggers Chrome native messaging update and handles host_missing fallback', async () => {
+    const g = globalThis as {
+      browser?: { runtime?: Record<string, unknown> };
+      chrome?: { runtime?: Record<string, unknown> };
+    };
+    const origBrowser = g.browser;
+    const origChrome = g.chrome;
+    g.browser = undefined;
+
+    try {
+      const sendNativeMessage = vi.fn(
+        (app: string, msg: unknown, cb?: (res: unknown) => void) => {
+          expect(app).toBe(NATIVE_UPDATER_HOST);
+          expect(msg).toEqual({
+            action: 'update',
+            browser: 'chrome',
+            url: 'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/janitorai-liquid-glass-chrome.zip',
+          });
+          cb?.({ ok: true, version: '0.2.4' });
+        },
+      );
+      g.chrome = { runtime: { sendNativeMessage, lastError: undefined } };
+
+      const okRes = await triggerNativeBrowserUpdate(
+        'chrome',
+        'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/janitorai-liquid-glass-chrome.zip',
+      );
+      expect(okRes).toEqual({ status: 'updated', version: '0.2.4' });
+
+      // Host not installed -> returns host_missing with .bat fallback URL
+      g.chrome = {
+        runtime: {
+          lastError: { message: 'Specified native messaging host not found.' },
+          sendNativeMessage: (_app: string, _msg: unknown, cb?: (res: unknown) => void) => {
+            cb?.(undefined);
+          },
+        },
+      };
+      const missingRes = await triggerNativeBrowserUpdate('chrome', '');
+      expect(missingRes).toEqual({
+        status: 'host_missing',
+        fallbackUrl: DEFAULT_UPDATER_BAT_URL,
+      });
+    } finally {
+      g.browser = origBrowser;
+      g.chrome = origChrome;
+    }
+  });
+
+  it('triggers Firefox Promise-based native messaging update and runtime reload', async () => {
+    const g = globalThis as {
+      browser?: { runtime?: Record<string, unknown> };
+      chrome?: { runtime?: Record<string, unknown> };
+    };
+    const origBrowser = g.browser;
+    const origChrome = g.chrome;
+    g.chrome = undefined;
+
+    try {
+      const sendNativeMessage = vi.fn(async (app: string, msg: unknown) => {
+        expect(app).toBe(NATIVE_UPDATER_HOST);
+        expect(msg).toEqual({
+          action: 'update',
+          browser: 'firefox',
+          url: 'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/janitorai-liquid-glass-firefox.zip',
+        });
+        return { ok: true, version: '0.2.4' };
+      });
+      const reload = vi.fn();
+      g.browser = { runtime: { sendNativeMessage, reload } };
+
+      const res = await triggerNativeBrowserUpdate(
+        'firefox',
+        'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/janitorai-liquid-glass-firefox.zip',
+      );
+      expect(res).toEqual({ status: 'updated', version: '0.2.4' });
+      expect(reloadExtensionRuntime()).toBe(true);
+      expect(reload).toHaveBeenCalledTimes(1);
+
+      // Missing host in Firefox rejects with "No such native application"
+      g.browser = {
+        runtime: {
+          sendNativeMessage: vi.fn(async () => {
+            throw new Error('No such native application com.janitorai.liquid_glass.updater');
+          }),
+        },
+      };
+      const missing = await triggerNativeBrowserUpdate('firefox');
+      expect(missing).toEqual({
+        status: 'host_missing',
+        fallbackUrl: DEFAULT_UPDATER_BAT_URL,
+      });
+    } finally {
+      g.browser = origBrowser;
+      g.chrome = origChrome;
     }
   });
 });

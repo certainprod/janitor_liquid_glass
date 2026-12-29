@@ -10,6 +10,10 @@ const DEFAULT_UPDATE_URL =
   'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/version.json';
 const UPDATE_URL = process.env.LG_UPDATE_URL || DEFAULT_UPDATE_URL;
 const FIREFOX_UPDATE_URL = process.env.LG_FIREFOX_UPDATE_URL || '';
+// Deterministic RSA-2048 public key so Chrome unpacked installs share a fixed
+// Extension ID (`lkgocopcaklnpdnkidpeonkbadgidofd`) required by Native Messaging `allowed_origins`.
+const CHROME_EXTENSION_PUBLIC_KEY =
+  'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAy6MQSl6ixzz3SZQdYL6oMHr5eHlVn5X81HLunoCwi4gbH/5tE7xzF8GGQA6UsBZ2xXb7kzfv6mKAL/5Y66ouoIp0I2pW8NGYiaeaVVQPP4mYxtD5fIuIV53bZeH30Of8Ser60YQrm9E9OCcfqbBD6euEW0Vj7lLbifySDkdpB+4lRygFFOLit8Zs+jXdCxBms3ZAE8sqIYtIxactjw4ud/uhOlTrK8F2bWqPsvm+318QxddwlJ/c8LQrmKkKi8FUbWqkdsjnidzAgH3ijyI45W3gaeWipikbLL8bFJMWo6PkA8DtqR9hfqQieZ32fCTk0/+65pfYU5jXx7qNZblUzwIDAQAB';
 
 export default defineConfig({
   srcDir: 'src',
@@ -36,7 +40,7 @@ export default defineConfig({
         128: 'icon/128.png',
       },
     },
-    permissions: ['storage'],
+    permissions: ['storage', 'nativeMessaging'],
     host_permissions: ['https://janitorai.com/*', 'https://*.janitorai.com/*'],
     ...(browser === 'firefox'
       ? {
@@ -54,7 +58,9 @@ export default defineConfig({
             },
           },
         }
-      : {}),
+      : {
+          key: CHROME_EXTENSION_PUBLIC_KEY,
+        }),
   }),
   vite: () => ({
     // @tailwindcss/vite resolves against root vite types while wxt@0.19 bundles its own vite types
