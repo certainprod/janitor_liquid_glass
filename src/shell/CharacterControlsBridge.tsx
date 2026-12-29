@@ -24,9 +24,14 @@ interface CharPortalTarget {
   kind: CharSlotKind;
   slot: HTMLDivElement;
   nativeRoot: HTMLElement;
+  hiddenHeaderEl?: HTMLElement;
+  isFooter?: boolean;
   blockEl?: HTMLElement;
   reportEl?: HTMLElement;
 }
+
+const CHAR_HEADER_HIDDEN_ATTR = 'data-lg-char-header-hidden';
+const CHAR_ACTIONS_FOOTER_ATTR = 'data-lg-char-actions-footer';
 
 let nextCharSlotId = 1;
 
@@ -109,9 +114,11 @@ function BridgedChatActionButton({ nativeButton }: { nativeButton: HTMLElement }
 function BridgedCharacterActions({
   blockEl,
   reportEl,
+  inFooter = false,
 }: {
   blockEl: HTMLElement;
   reportEl: HTMLElement;
+  inFooter?: boolean;
 }) {
   const readLabels = () => ({
     block: (blockEl.textContent ?? '').replace(/\s+/g, ' ').trim() || 'Block',
@@ -139,17 +146,17 @@ function BridgedCharacterActions({
     clickable.click();
   };
 
-  return (
+  const group = (
     <GlassButtonGroup
       aria-label="Character actions"
-      size="md"
+      size={inFooter ? 'sm' : 'md'}
       material="clear"
-      tint={0.05}
+      tint={inFooter ? 0.035 : 0.05}
       className="!text-white"
     >
       <GlassButtonGroupItem
         onClick={() => clickNative(blockEl)}
-        className="gap-1.5 text-white/90 hover:text-white"
+        className="gap-1.5 text-white/75 hover:text-white"
       >
         <BlockIcon />
         <span>{labels.block}</span>
@@ -157,12 +164,21 @@ function BridgedCharacterActions({
       <GlassButtonGroupSeparator />
       <GlassButtonGroupItem
         onClick={() => clickNative(reportEl)}
-        className="gap-1.5 text-rose-300 hover:text-rose-200"
+        className="gap-1.5 text-rose-300/90 hover:text-rose-200"
       >
         <ReportIcon />
         <span>{labels.report}</span>
       </GlassButtonGroupItem>
     </GlassButtonGroup>
+  );
+
+  if (!inFooter) return group;
+
+  return (
+    <>
+      <span className="lg-char-mod-label">Модерация</span>
+      {group}
+    </>
   );
 }
 
@@ -241,6 +257,8 @@ export function CharacterControlsBridge() {
 
       for (const [nativeRoot, entry] of Array.from(registry.entries())) {
         if (!nativeRoot.isConnected || !entry.slot.isConnected) {
+          nativeRoot.removeAttribute(REPLACED_ATTR);
+          entry.hiddenHeaderEl?.removeAttribute(CHAR_HEADER_HIDDEN_ATTR);
           entry.slot.remove();
           registry.delete(nativeRoot);
           changed = true;
@@ -261,19 +279,51 @@ export function CharacterControlsBridge() {
         changed = true;
       });
 
-      // 2. "Block" + "Report" toolbar -> GlassButtonGroup
+      // 2. "Block" + "Report" toolbar -> GlassButtonGroup relocated to left card footer (layout A2)
       document.querySelectorAll<HTMLElement>('[class*="_actions_kkcf6_"]').forEach((bar) => {
         if (bar.closest(`[${SLOT_ATTR}]`) || registry.has(bar)) return;
         const blockEl = bar.querySelector<HTMLElement>('[class*="_blockAction_"]');
         const reportEl = bar.querySelector<HTMLElement>('button[class*="_buttonRed_"]');
         if (!blockEl || !reportEl) return;
+
+        const leftFooterHost =
+          document.querySelector<HTMLElement>('[class*="_card_isbad_"] [class*="_actions_isbad_"]') ??
+          document.querySelector<HTMLElement>('[class*="_card_isbad_"] [class*="_stack_isbad_"]');
+
         bar.setAttribute(REPLACED_ATTR, 'true');
-        const slot = createSlotAfter(bar, 'char-actions');
+
+        let slot: HTMLDivElement;
+        let hiddenHeaderEl: HTMLElement | undefined;
+        let isFooter = false;
+
+        if (leftFooterHost) {
+          slot = document.createElement('div');
+          slot.setAttribute(SLOT_ATTR, 'char-actions');
+          slot.setAttribute(CHAR_ACTIONS_FOOTER_ATTR, 'true');
+          leftFooterHost.appendChild(slot);
+          isFooter = true;
+
+          const headerRoot = bar.closest<HTMLElement>('[class*="_root_kkcf6_"]');
+          const headerRow = bar.closest<HTMLElement>('[class*="_header_kkcf6_"]');
+          const hideTarget =
+            headerRoot && headerRow && headerRoot.children.length === 1
+              ? headerRoot
+              : headerRow ?? headerRoot;
+          if (hideTarget) {
+            hideTarget.setAttribute(CHAR_HEADER_HIDDEN_ATTR, 'true');
+            hiddenHeaderEl = hideTarget;
+          }
+        } else {
+          slot = createSlotAfter(bar, 'char-actions');
+        }
+
         registry.set(bar, {
           id: `lg-char-${nextCharSlotId++}`,
           kind: 'char-actions',
           slot,
           nativeRoot: bar,
+          hiddenHeaderEl,
+          isFooter,
           blockEl,
           reportEl,
         });
@@ -364,6 +414,7 @@ export function CharacterControlsBridge() {
       mo.disconnect();
       for (const [nativeRoot, entry] of registry.entries()) {
         nativeRoot.removeAttribute(REPLACED_ATTR);
+        entry.hiddenHeaderEl?.removeAttribute(CHAR_HEADER_HIDDEN_ATTR);
         entry.slot.remove();
       }
       registry.clear();
@@ -384,7 +435,11 @@ export function CharacterControlsBridge() {
           case 'char-actions':
             return t.blockEl && t.reportEl
               ? createPortal(
-                  <BridgedCharacterActions blockEl={t.blockEl} reportEl={t.reportEl} />,
+                  <BridgedCharacterActions
+                    blockEl={t.blockEl}
+                    reportEl={t.reportEl}
+                    inFooter={t.isFooter}
+                  />,
                   t.slot,
                   t.id,
                 )

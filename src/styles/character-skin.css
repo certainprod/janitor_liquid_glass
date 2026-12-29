@@ -587,7 +587,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [role="dialog"]:not([data-glas
 }
 
 /* Hover description & stats tooltip (`40 / 2,2 тыс. / Всего: 40 чатов, 2273 сообщений`) */
-html[data-lg-jai="on"][data-lg-route="character"] :is([role="tooltip"], .chakra-tooltip, .profile-character-card-stats-tooltip, [class*="_tooltip_"]) {
+html[data-lg-jai="on"][data-lg-route="character"] :is([role="tooltip"]:not([class*="_srOnly_"]), .chakra-tooltip, .profile-character-card-stats-tooltip, [class*="_tooltip_"]:not([class*="_srOnly_"])) {
   background: rgba(16, 20, 30, 0.9) !important;
   backdrop-filter: blur(22px) saturate(1.8) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.8) !important;
@@ -892,6 +892,14 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_baseOverlay_gj1jh_"]
   background-color: transparent !important;
   opacity: 0 !important;
   pointer-events: none !important;
+}
+
+/* Layout A2: collapse empty right-column "more" header once Block / Report moves to left card footer */
+html[data-lg-jai="on"][data-lg-route="character"] [data-lg-char-header-hidden="true"] {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* Main character hero card outer shell (`_card_isbad_`) — clean neutral macOS Tahoe smoked glass (Tier 3) */

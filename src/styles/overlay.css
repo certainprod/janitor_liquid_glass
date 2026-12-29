@@ -240,6 +240,30 @@
   align-items: center;
 }
 
+[data-lg-portal-slot="char-actions"][data-lg-char-actions-footer="true"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-lg-portal-slot="char-actions"][data-lg-char-actions-footer="true"] .lg-char-mod-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.48);
+  white-space: nowrap;
+}
+
+[data-lg-portal-slot="char-actions"][data-lg-char-actions-footer="true"] [data-glass-host] {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+}
+
 /* Hide empty GlassSelect label when JanitorAI already renders the field heading */
 [data-lg-portal-slot="select"] label:empty,
 [data-lg-portal-slot="select"] span[id$="-label"]:empty,

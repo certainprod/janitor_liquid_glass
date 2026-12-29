@@ -14,22 +14,7 @@
 
 /* Design tokens (`--lg-*`) are defined once in src/styles/design-primitives.css */
 
-/* Tahoe / Dark Gray backdrop base (preserve creator profile backgrounds) */
-html[data-lg-jai="on"][data-lg-site-backdrop="tahoe"] {
-  background-color: #040812 !important;
-}
-
-html[data-lg-jai="on"][data-lg-site-backdrop="dark_gray"] {
-  background-color: #12141a !important;
-}
-
-html[data-lg-jai="on"][data-lg-site-backdrop] body,
-html[data-lg-jai="on"][data-lg-site-backdrop] #root,
-html[data-lg-jai="on"][data-lg-site-backdrop] [class*="_wrapper_13xo6_"],
-html[data-lg-jai="on"][data-lg-site-backdrop] [class*="_viewport_1fn9h_"] {
-  background: transparent !important;
-  background-color: transparent !important;
-}
+/* Tahoe / Dark Gray backdrop base rules live in src/styles/design-primitives.css so character pages share them. */
 
 
 /* Global SF Pro typography across tooltips, popovers, counters, pagination, headers, react-select & controls (replaces native Jura) */
@@ -800,7 +785,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   border-color: rgba(255, 255, 255, 0.28) !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([role="tooltip"], .chakra-tooltip) {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([role="tooltip"]:not([class*="_srOnly_"]), .chakra-tooltip) {
   background: rgba(24, 28, 40, 0.84) !important;
   backdrop-filter: blur(20px) saturate(1.75) !important;
   -webkit-backdrop-filter: blur(20px) saturate(1.75) !important;
@@ -812,7 +797,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
     0 14px 36px rgba(0, 0, 0, 0.42) !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([role="tooltip"], .chakra-tooltip) * {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([role="tooltip"]:not([class*="_srOnly_"]), .chakra-tooltip) *:not([class*="_srOnly_"]) {
   color: rgba(255, 255, 255, 0.94) !important;
 }
 

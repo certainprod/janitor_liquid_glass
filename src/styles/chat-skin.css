@@ -1787,7 +1787,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [clas
 }
 
 /* Native / Chakra tooltips (e.g. "Only you can see this chat") */
-html[data-lg-jai="on"][data-lg-route="chat"] [role="tooltip"],
+html[data-lg-jai="on"][data-lg-route="chat"] [role="tooltip"]:not([class*="_srOnly_"]),
 html[data-lg-jai="on"][data-lg-route="chat"] .chakra-tooltip {
   border-radius: 12px !important;
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
