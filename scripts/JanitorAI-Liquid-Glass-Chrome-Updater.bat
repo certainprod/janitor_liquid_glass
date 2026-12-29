@@ -45,15 +45,17 @@ function Update-BrowserFiles {
     New-Item -ItemType Directory -Path $tmp -Force | Out-Null
     Invoke-WebRequest -Uri $ZipUrl -OutFile $zip -UseBasicParsing
     Expand-Archive -Path $zip -DestinationPath $ext -Force
-    if (-not (Test-Path (Join-Path $ext 'manifest.json'))) {
-      throw "manifest.json not found in $Browser archive."
+    $payloadDir = $ext
+    if (-not (Test-Path (Join-Path $payloadDir 'manifest.json'))) {
+      $found = Get-ChildItem -Path $ext -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName 'manifest.json') } | Select-Object -First 1
+      if ($found) { $payloadDir = $found.FullName } else { throw "manifest.json not found in $Browser archive." }
     }
     if (Test-Path $TargetDir) {
       Get-ChildItem -Path $TargetDir -Force | Remove-Item -Recurse -Force
     } else {
       New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
     }
-    Copy-Item -Path (Join-Path $ext '*') -Destination $TargetDir -Recurse -Force
+    Copy-Item -Path (Join-Path $payloadDir '*') -Destination $TargetDir -Recurse -Force
 
     if ($Browser -eq 'firefox') {
       $profileRoots = @(
@@ -65,7 +67,13 @@ function Update-BrowserFiles {
         Get-ChildItem -Path $root -Directory -ErrorAction SilentlyContinue | ForEach-Object {
           $xpiPath = Join-Path $_.FullName ("extensions\$firefoxExtId.xpi")
           if (Test-Path $xpiPath) {
-            Copy-Item -Path $zip -Destination $xpiPath -Force
+            if ($payloadDir -eq $ext) {
+              Copy-Item -Path $zip -Destination $xpiPath -Force
+            } else {
+              Add-Type -AssemblyName System.IO.Compression.FileSystem
+              Remove-Item -LiteralPath $xpiPath -Force
+              [IO.Compression.ZipFile]::CreateFromDirectory($payloadDir, $xpiPath)
+            }
           }
         }
       }
@@ -173,15 +181,17 @@ try {
     New-Item -ItemType Directory -Path $tmp -Force | Out-Null
     Invoke-WebRequest -Uri $zipUrl -OutFile $zip -UseBasicParsing
     Expand-Archive -Path $zip -DestinationPath $ext -Force
-    if (-not (Test-Path (Join-Path $ext 'manifest.json'))) {
-      throw 'manifest.json missing in downloaded archive'
+    $payloadDir = $ext
+    if (-not (Test-Path (Join-Path $payloadDir 'manifest.json'))) {
+      $found = Get-ChildItem -Path $ext -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName 'manifest.json') } | Select-Object -First 1
+      if ($found) { $payloadDir = $found.FullName } else { throw 'manifest.json missing in downloaded archive' }
     }
     if (Test-Path $targetDir) {
       Get-ChildItem -Path $targetDir -Force | Remove-Item -Recurse -Force
     } else {
       New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
     }
-    Copy-Item -Path (Join-Path $ext '*') -Destination $targetDir -Recurse -Force
+    Copy-Item -Path (Join-Path $payloadDir '*') -Destination $targetDir -Recurse -Force
 
     if ($browser -eq 'firefox') {
       $profileRoots = @(
@@ -193,7 +203,13 @@ try {
         Get-ChildItem -Path $root -Directory -ErrorAction SilentlyContinue | ForEach-Object {
           $xpiPath = Join-Path $_.FullName 'extensions\liquid-glass@janitorai.local.xpi'
           if (Test-Path $xpiPath) {
-            Copy-Item -Path $zip -Destination $xpiPath -Force
+            if ($payloadDir -eq $ext) {
+              Copy-Item -Path $zip -Destination $xpiPath -Force
+            } else {
+              Add-Type -AssemblyName System.IO.Compression.FileSystem
+              Remove-Item -LiteralPath $xpiPath -Force
+              [IO.Compression.ZipFile]::CreateFromDirectory($payloadDir, $xpiPath)
+            }
           }
         }
       }

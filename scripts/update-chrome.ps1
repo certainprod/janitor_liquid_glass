@@ -38,8 +38,14 @@ try {
   Write-Host "[update:chrome] Extracting to $TargetDir..."
   Expand-Archive -Path $zipPath -DestinationPath $extractDir -Force
 
-  if (-not (Test-Path (Join-Path $extractDir "manifest.json"))) {
-    throw "Downloaded archive does not contain manifest.json."
+  $payloadDir = $extractDir
+  if (-not (Test-Path (Join-Path $payloadDir "manifest.json"))) {
+    $found = Get-ChildItem -Path $extractDir -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName "manifest.json") } | Select-Object -First 1
+    if ($found) {
+      $payloadDir = $found.FullName
+    } else {
+      throw "Downloaded archive does not contain manifest.json."
+    }
   }
 
   if (Test-Path $TargetDir) {
@@ -48,7 +54,7 @@ try {
     New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
   }
 
-  Copy-Item -Path (Join-Path $extractDir "*") -Destination $TargetDir -Recurse -Force
+  Copy-Item -Path (Join-Path $payloadDir "*") -Destination $TargetDir -Recurse -Force
 
   Write-Host "[update:chrome] Done! Updated to v$latestVersion in: $TargetDir" -ForegroundColor Green
   Write-Host "[update:chrome] Now click Reload (↻) on JanitorAI Liquid Glass in chrome://extensions."
