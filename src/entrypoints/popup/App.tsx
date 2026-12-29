@@ -430,7 +430,13 @@ export function App() {
   const handleUpdateClick = useCallback(async () => {
     if (updateResult?.status === 'update_available') {
       const target = detectPlatformTarget();
-      if (target === 'chrome' || target === 'firefox') {
+      if (target === 'firefox' && updateResult.downloadUrl) {
+        await triggerManualUpdate(updateResult.downloadUrl);
+        setUpdateState('done');
+        setUpdateNotice('Opened Firefox update (.xpi) — confirm install in browser');
+        return;
+      }
+      if (target === 'chrome') {
         setUpdateState('updating');
         setUpdateNotice(null);
         const nativeRes = await triggerNativeBrowserUpdate(target, updateResult.downloadUrl);
@@ -444,12 +450,6 @@ export function App() {
           return;
         }
         if (nativeRes.status === 'host_missing') {
-          if (target === 'firefox' && updateResult.downloadUrl) {
-            await triggerManualUpdate(updateResult.downloadUrl);
-            setUpdateState('done');
-            setUpdateNotice('Opened Firefox update (.xpi) — confirm install in browser');
-            return;
-          }
           await triggerManualUpdate(nativeRes.fallbackUrl);
           setUpdateState('done');
           setUpdateNotice('Run downloaded .bat once to enable 1-click updates');
