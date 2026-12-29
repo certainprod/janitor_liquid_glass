@@ -125,7 +125,7 @@ html[data-lg-jai="on"][data-lg-mobile="on"][data-lg-blur="deep"] {
     max-width: 100% !important;
     box-sizing: border-box !important;
     margin: 0 0 14px !important;
-    padding: 0 12px !important;
+    padding: 0 !important;
     background: transparent !important;
     border: 0 !important;
     border-radius: 0 !important;
@@ -140,14 +140,32 @@ html[data-lg-jai="on"][data-lg-mobile="on"][data-lg-blur="deep"] {
   }
 
   html[data-lg-jai="on"][data-lg-route="settings"] [class*="_navWrapper_smz2k_"] {
+    position: relative !important;
     width: 100% !important;
     max-width: 100% !important;
+    box-sizing: border-box !important;
     padding: 0 !important;
     margin: 0 !important;
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
     overflow: visible !important;
+  }
+
+  /* Strip JanitorAI's native dark edge-fade pseudo-elements and fade overlay divs */
+  html[data-lg-jai="on"][data-lg-route="settings"] [class*="_navWrapper_smz2k_"]::before,
+  html[data-lg-jai="on"][data-lg-route="settings"] [class*="_navWrapper_smz2k_"]::after,
+  html[data-lg-jai="on"][data-lg-route="settings"] [class*="_navList_smz2k_"]::before,
+  html[data-lg-jai="on"][data-lg-route="settings"] [class*="_navList_smz2k_"]::after,
+  html[data-lg-jai="on"][data-lg-route="settings"] [class*="_navWrapper_smz2k_"] > :is(
+    [class*="fade" i],
+    [class*="gradient" i],
+    [class*="shadow" i],
+    [class*="mask" i],
+    [aria-hidden="true"]
+  ) {
+    display: none !important;
+    content: none !important;
   }
 
   html[data-lg-jai="on"][data-lg-route="settings"] [class*="_pageSidebar_smz2k_"] :is(
@@ -162,6 +180,7 @@ html[data-lg-jai="on"][data-lg-mobile="on"][data-lg-blur="deep"] {
     gap: 6px !important;
     width: 100% !important;
     max-width: 100% !important;
+    margin: 0 !important;
     box-sizing: border-box !important;
     padding: 5px 6px !important;
     scroll-padding-inline: 10px !important;
@@ -199,7 +218,11 @@ html[data-lg-jai="on"][data-lg-mobile="on"][data-lg-blur="deep"] {
     max-width: none !important;
   }
 
-  html[data-lg-jai="on"][data-lg-route="settings"] [class*="_navLink_smz2k_"] {
+  html[data-lg-jai="on"][data-lg-route="settings"] [class*="_pageSidebar_smz2k_"] [class*="_navList_smz2k_"] :is(
+    a,
+    button,
+    [class*="_navLink_smz2k_"]
+  ) {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -217,6 +240,11 @@ html[data-lg-jai="on"][data-lg-mobile="on"][data-lg-blur="deep"] {
     overflow: visible !important;
     box-sizing: border-box !important;
     position: relative !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    color: rgba(255, 255, 255, 0.78) !important;
   }
 
   html[data-lg-jai="on"][data-lg-route="settings"] [class*="_navLink_smz2k_"] :is(svg, [class*="icon" i]) {

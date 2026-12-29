@@ -1,8 +1,7 @@
 /**
  * Mobile & iOS Safari environment detection.
- * Used to activate mobile CSS/safe-area rules, default to Lite glass mode
- * (avoiding WebKit WebGL2 context limits & Jetsam RAM spikes on DPR=3),
- * and keep TahoeSilkCanvas battery-friendly on phones.
+ * Used to activate mobile CSS/safe-area rules and keep TahoeSilkCanvas
+ * battery-friendly on phones.
  */
 
 export interface MobileEnvInput {

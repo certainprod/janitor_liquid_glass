@@ -359,7 +359,7 @@ export function SettingsPopover({ settings, route, onUpdate }: SettingsPopoverPr
 
   const isTop = settings.dockPosition === 'top';
   const isTinted = settings.material === 'tinted';
-  const hasWebglControls = route === 'chat' || route === 'character';
+  const hasWebglControls = route === 'chat' || route === 'character' || route === 'catalog';
   const buildVer = getCurrentVersion();
 
   return (

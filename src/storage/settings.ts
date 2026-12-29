@@ -1,5 +1,3 @@
-import { isTouchMobile } from '@/adapters/mobile-env';
-
 export type RenderMode = 'webgl' | 'lite';
 export type GlassMaterial = 'clear' | 'tinted';
 export type DockPosition = 'bottom' | 'top';
@@ -175,7 +173,6 @@ function writeLocalFallback(next: ExtensionSettings): void {
 function defaultForCurrentDevice(): ExtensionSettings {
   return {
     ...DEFAULT_SETTINGS,
-    renderMode: isTouchMobile() ? 'lite' : DEFAULT_SETTINGS.renderMode,
   };
 }
 

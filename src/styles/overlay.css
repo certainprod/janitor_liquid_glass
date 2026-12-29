@@ -23,6 +23,10 @@
 [data-lg-portal-slot] button) {
   font: inherit;
   cursor: pointer;
+  border: 0;
+  background-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 [data-lg-overlay-root] svg,
@@ -329,10 +333,29 @@ html[data-lg-material="tinted"] [data-lg-portal-slot="char-load-more"] [data-gla
 [data-lg-portal-slot="slider"] {
   display: flex;
   flex: 1 1 auto;
+  width: 100%;
   min-width: 120px;
   align-items: center;
   overflow: visible;
   padding-block: 4px;
+}
+
+[data-lg-portal-slot="chat-button"] {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+[data-lg-portal-slot="chat-button-full"] {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* Keep at least 8px between adjacent glass buttons so their bodies never melt together */
+[data-lg-portal-slot="chat-button"] + [data-lg-portal-slot="chat-button"] {
+  margin-left: 8px;
 }
 
 /* Popover surface styling:

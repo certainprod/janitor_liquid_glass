@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { GlassTabs } from '@/components/liquid-glass';
+import { GlassButton, GlassTabs } from '@/components/liquid-glass';
 import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider';
 import { Switch } from '@/components/liquid-glass/controls/Switch';
 import { GlassSelect, type GlassSelectOption } from '@/components/liquid-glass/glass-select';
 import {
   createSlotAfter,
+  isInsideBridgeOverlay,
   isOptionActive,
   REPLACED_ATTR,
   REPLACED_SELECT_ATTR,
@@ -15,9 +16,24 @@ import {
   SLOT_ATTR,
 } from './bridge-utils';
 
-const PANEL_SELECTOR = '[class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]';
+const PANEL_SELECTOR = [
+  '[class*="_panel_rum1c_"]',
+  '[class*="_panel_"][class*="_docs_"]',
+  '[class*="_dockedPanel_"]',
+  '[class*="_popover_cmayf_"]',
+  '[role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup])',
+].join(', ');
 
-type SlotKind = 'panel-tabs' | 'segmented' | 'select' | 'native-select' | 'slider' | 'switch';
+type SlotKind =
+  | 'panel-tabs'
+  | 'segmented'
+  | 'select'
+  | 'native-select'
+  | 'slider'
+  | 'aria-slider'
+  | 'switch'
+  | 'chat-button'
+  | 'chat-button-full';
 
 interface PortalTarget {
   id: string;
@@ -25,6 +41,7 @@ interface PortalTarget {
   slot: HTMLDivElement;
   nativeRoot: HTMLElement;
   input?: HTMLInputElement;
+  ariaSlider?: HTMLElement;
   select?: HTMLSelectElement;
   switchControl?: HTMLElement;
 }
@@ -305,7 +322,8 @@ function BridgedNativeSelect({ select }: { select: HTMLSelectElement }) {
 }
 
 /**
- * Bridges JanitorAI's native `<input type="range" class="_panelSliderInput_">`
+ * Bridges JanitorAI's native `<input type="range">` sliders (Font size, Background
+ * opacity/blur, Generation Settings: Temperature, Max tokens, Context size, etc.)
  * to `RangeSlider` from Liquid Glass UI with emphasized clear glass refraction.
  */
 function BridgedRangeSlider({ input }: { input: HTMLInputElement }) {
@@ -368,6 +386,226 @@ function BridgedRangeSlider({ input }: { input: HTMLInputElement }) {
       />
     </div>
   );
+}
+
+/**
+ * Bridges discrete ARIA sliders (`[role="slider"]`, e.g. Chakra/Radix sliders in
+ * Thinking level popovers or Generation Settings dialogs) to Liquid Glass `RangeSlider`.
+ */
+function BridgedAriaRangeSlider({ slider }: { slider: HTMLElement }) {
+  const readNum = (attr: string, fallback: number) => {
+    const parsed = Number(slider.getAttribute(attr));
+    return Number.isFinite(parsed) ? parsed : fallback;
+  };
+
+  const min = readNum('aria-valuemin', 0);
+  const max = readNum('aria-valuemax', 100);
+  const span = max - min;
+  const rawStep = Number(slider.getAttribute('data-step') ?? slider.getAttribute('step'));
+  const step = Number.isFinite(rawStep) && rawStep > 0 ? rawStep : span <= 10 ? 1 : span <= 2 ? 0.05 : 1;
+
+  const readVal = () => readNum('aria-valuenow', min);
+  const readDisabled = () =>
+    slider.getAttribute('aria-disabled') === 'true' || slider.hasAttribute('data-disabled');
+
+  const [val, setVal] = useState<number>(readVal);
+  const [disabled, setDisabled] = useState<boolean>(readDisabled);
+
+  useEffect(() => {
+    const sync = () => {
+      setVal(readVal());
+      setDisabled(readDisabled());
+    };
+    const mo = new MutationObserver(sync);
+    mo.observe(slider, {
+      attributes: true,
+      attributeFilter: ['aria-valuenow', 'aria-disabled', 'data-disabled'],
+    });
+    return () => mo.disconnect();
+  }, [slider]);
+
+  const stepToTarget = (next: number) => {
+    const current = readVal();
+    const diff = next - current;
+    if (Math.abs(diff) < step * 0.5) return;
+    if (next <= min) {
+      slider.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
+      return;
+    }
+    if (next >= max) {
+      slider.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
+      return;
+    }
+    const steps = Math.min(40, Math.max(1, Math.round(Math.abs(diff) / step)));
+    const key = diff > 0 ? 'ArrowRight' : 'ArrowLeft';
+    for (let i = 0; i < steps; i++) {
+      slider.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    }
+  };
+
+  return (
+    <div className={disabled ? 'w-full opacity-45 pointer-events-none' : 'w-full'}>
+      <RangeSlider
+        label=""
+        showValue={false}
+        size="sm"
+        theme="dark"
+        color="#0A84FF"
+        restFrost={0.18}
+        refraction={56}
+        dispersion={0.28}
+        rimIntensity={0.85}
+        pressSpeed={32}
+        min={min}
+        max={max}
+        step={step}
+        value={val}
+        onChange={(next) => {
+          if (disabled) return;
+          setVal(next);
+          stepToTarget(next);
+        }}
+      />
+    </div>
+  );
+}
+
+type ChatButtonTone = 'primary' | 'destructive' | 'secondary';
+
+function classifyChatButton(btn: HTMLElement): { tone: ChatButtonTone; fullWidth: boolean } {
+  const text = (btn.textContent ?? '').replace(/\s+/g, ' ').trim();
+  const cls = typeof btn.className === 'string' ? btn.className : '';
+  const inFooter = Boolean(btn.closest('[class*="_footer_"]'));
+
+  const isDestructive =
+    /danger|destructive|delete|remove|red/i.test(cls) ||
+    /^(delete|clear|reset|remove|discard|удалить|сбросить|очистить)\b/i.test(text);
+
+  const isPrimary =
+    !isDestructive &&
+    ((btn instanceof HTMLButtonElement && btn.type === 'submit') ||
+      /_save|_primary|primary/i.test(cls) ||
+      /^(save|apply|confirm|submit|create|generate|auto[- ]?summary|update|сохранить|применить|создать|обновить)\b/i.test(
+        text,
+      ) ||
+      (inFooter && !/^(cancel|close|back|отмена|закрыть|назад)\b/i.test(text)));
+
+  const tone: ChatButtonTone = isPrimary ? 'primary' : isDestructive ? 'destructive' : 'secondary';
+  const fullWidth = inFooter && isPrimary;
+  return { tone, fullWidth };
+}
+
+/**
+ * Bridges labeled action buttons inside Chat Settings (`_panel_rum1c_`, `_panel_ _docs_`,
+ * settings dialogs) to `GlassButton` from Liquid Glass UI.
+ * Uses `material="tinted"` so buttons stay crisp over flat dark panels (per liquid-glass skill).
+ */
+function BridgedChatButton({
+  nativeButton,
+  fullWidth,
+}: {
+  nativeButton: HTMLElement;
+  fullWidth: boolean;
+}) {
+  const readState = () => {
+    const label = (nativeButton.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const disabled =
+      nativeButton.hasAttribute('disabled') ||
+      nativeButton.getAttribute('aria-disabled') === 'true';
+    const { tone } = classifyChatButton(nativeButton);
+    return { label, disabled, tone };
+  };
+
+  const [state, setState] = useState(readState);
+
+  useEffect(() => {
+    const sync = () => setState(readState());
+    sync();
+    const mo = new MutationObserver(sync);
+    mo.observe(nativeButton, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['disabled', 'aria-disabled', 'class'],
+    });
+    return () => mo.disconnect();
+  }, [nativeButton]);
+
+  if (!state.label) return null;
+
+  const toneClass =
+    state.tone === 'primary'
+      ? 'bg-[#0a84ff] text-white'
+      : state.tone === 'destructive'
+        ? 'bg-[#ff453a]/85 text-white'
+        : 'bg-white/[0.12] text-white';
+
+  return (
+    <GlassButton
+      material="tinted"
+      size="sm"
+      disabled={state.disabled}
+      className={`${fullWidth ? 'w-full justify-center' : ''} ${toneClass}`}
+      onClick={() => {
+        if (!state.disabled) nativeButton.click();
+      }}
+    >
+      {state.label}
+    </GlassButton>
+  );
+}
+
+function isBridgeableChatButton(btn: HTMLButtonElement): boolean {
+  if (
+    btn.closest(`[${SLOT_ATTR}]`) ||
+    btn.closest('[data-lg-overlay-root]') ||
+    btn.closest('[data-lg-chat-settings-panel-slot]') ||
+    btn.closest(`[${REPLACED_ATTR}]`) ||
+    btn.closest(`[${REPLACED_SELECT_ATTR}]`) ||
+    btn.closest(`[${REPLACED_SWITCH_ATTR}]`) ||
+    btn.closest('[class*="_modal_4i2wy_"]') ||
+    btn.closest('[class*="_card_13y95_"]') ||
+    btn.closest('.image-input-dropzone, [class*="_dropzone_"]') ||
+    btn.closest('.custom-select__control, .custom-select__menu') ||
+    btn.closest('[role="tablist"], [role="radiogroup"], [role="menu"], [role="listbox"]')
+  ) {
+    return false;
+  }
+
+  if (
+    btn.hasAttribute(REPLACED_ATTR) ||
+    btn.hasAttribute(REPLACED_SWITCH_ATTR) ||
+    btn.hasAttribute(REPLACED_SELECT_ATTR)
+  ) {
+    return false;
+  }
+
+  const role = btn.getAttribute('role');
+  if (role === 'tab' || role === 'radio' || role === 'switch' || role === 'menuitem' || role === 'option') {
+    return false;
+  }
+
+  if (
+    btn.hasAttribute('aria-checked') ||
+    btn.hasAttribute('aria-pressed') ||
+    btn.hasAttribute('aria-expanded') ||
+    btn.hasAttribute('aria-haspopup')
+  ) {
+    return false;
+  }
+
+  const cls = typeof btn.className === 'string' ? btn.className : '';
+  if (/_docsSectionTab_|_iconButton_|_genToggle|_menuItem_/i.test(cls)) {
+    return false;
+  }
+
+  if (btn.querySelector('input, select, textarea')) return false;
+
+  const text = (btn.textContent ?? '').replace(/\s+/g, ' ').trim();
+  if (text.length < 2) return false;
+
+  return true;
 }
 
 function isSwitchOnByStyle(el: HTMLElement): boolean {
@@ -542,6 +780,7 @@ export function NativeControlsBridge() {
 
       const panels = document.querySelectorAll<HTMLElement>(PANEL_SELECTOR);
       panels.forEach((panel) => {
+        if (panel.closest('[data-lg-overlay-root], [data-glass-popup]')) return;
         // 1. Top tabs: Settings | Memory | Customize | Glass
         const firstTab = panel.querySelector<HTMLElement>('button[class*="_docsSectionTab_"]');
         const tabBar = firstTab?.parentElement;
@@ -614,13 +853,20 @@ export function NativeControlsBridge() {
           changed = true;
         });
 
-        // 4. Range sliders (Font size, Background opacity, Background blur)
+        // 4. Range sliders (Font size, Background opacity/blur, Generation Settings:
+        //    Temperature, Max tokens, Context size, Repetition penalty, etc.)
         panel
-          .querySelectorAll<HTMLInputElement>('input[type="range"][class*="_panelSliderInput_"]')
+          .querySelectorAll<HTMLInputElement>('input[type="range"]')
           .forEach((input) => {
-            if (input.closest(`[${SLOT_ATTR}]`)) return;
+            if (
+              input.closest(`[${SLOT_ATTR}]`) ||
+              input.closest('[data-lg-overlay-root]') ||
+              input.closest('[data-lg-chat-settings-panel-slot]')
+            ) {
+              return;
+            }
             const track =
-              input.closest<HTMLElement>('[class*="_panelSliderTrack_"]') ?? input.parentElement;
+              input.closest<HTMLElement>('[class*="_panelSliderTrack_"]') ?? input;
             if (!track || registry.has(track)) return;
             track.setAttribute(REPLACED_ATTR, 'true');
             const slot = createSlotAfter(track, 'slider');
@@ -633,6 +879,43 @@ export function NativeControlsBridge() {
             });
             changed = true;
           });
+
+        // 4b. Discrete ARIA sliders ([role="slider"], e.g. Thinking level popover / Chakra sliders)
+        panel.querySelectorAll<HTMLElement>('[role="slider"]').forEach((slider) => {
+          if (
+            slider.closest(`[${SLOT_ATTR}]`) ||
+            slider.closest('[data-lg-overlay-root]') ||
+            slider.closest('[data-lg-chat-settings-panel-slot]') ||
+            slider.closest(`[${REPLACED_ATTR}]`)
+          ) {
+            return;
+          }
+          const min = Number(slider.getAttribute('aria-valuemin'));
+          const max = Number(slider.getAttribute('aria-valuemax'));
+          if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) return;
+
+          const container = slider.closest<HTMLElement>(
+            '.chakra-slider, [data-orientation="horizontal"], [class*="sliderTrack" i]',
+          );
+          const anchor =
+            container &&
+            !container.querySelector('input[type="range"], label, p, h1, h2, h3, h4') &&
+            (container.textContent ?? '').trim().length === 0
+              ? container
+              : slider;
+
+          if (registry.has(anchor)) return;
+          anchor.setAttribute(REPLACED_ATTR, 'true');
+          const slot = createSlotAfter(anchor, 'slider');
+          registry.set(anchor, {
+            id: `lg-slot-${nextSlotId++}`,
+            kind: 'aria-slider',
+            slot,
+            nativeRoot: anchor,
+            ariaSlider: slider,
+          });
+          changed = true;
+        });
 
         // 5. Toggle switches (Customize Options/Themes, Memory toggles, Prefill toggle)
         const switchPairs: Array<{ anchor: HTMLElement; control: HTMLElement }> = [];
@@ -706,6 +989,22 @@ export function NativeControlsBridge() {
           });
           changed = true;
         }
+
+        // 6. Action buttons (Save Settings footer CTA, Reset, Clear, Auto-Summary, etc.) -> GlassButton
+        panel.querySelectorAll<HTMLButtonElement>('button').forEach((btn) => {
+          if (registry.has(btn) || !isBridgeableChatButton(btn)) return;
+          const { fullWidth } = classifyChatButton(btn);
+          const kind: SlotKind = fullWidth ? 'chat-button-full' : 'chat-button';
+          btn.setAttribute(REPLACED_ATTR, 'true');
+          const slot = createSlotAfter(btn, kind);
+          registry.set(btn, {
+            id: `lg-slot-${nextSlotId++}`,
+            kind,
+            slot,
+            nativeRoot: btn,
+          });
+          changed = true;
+        });
       });
 
       if (changed) {
@@ -714,21 +1013,34 @@ export function NativeControlsBridge() {
     };
 
     const scheduleScan = (mutations?: MutationRecord[]) => {
-      if (mutations && registry.size === 0) {
-        let relevant = false;
-        for (const m of mutations) {
-          for (const node of m.addedNodes) {
+      if (mutations && mutations.length > 0) {
+        if (registry.size === 0) {
+          let relevant = false;
+          for (const m of mutations) {
+            if (isInsideBridgeOverlay(m.target)) continue;
             if (
-              node instanceof HTMLElement &&
-              (node.matches(PANEL_SELECTOR) || node.querySelector(PANEL_SELECTOR) !== null)
+              m.target instanceof Element &&
+              (m.target.matches(PANEL_SELECTOR) || m.target.closest(PANEL_SELECTOR) !== null)
             ) {
               relevant = true;
               break;
             }
+            for (const node of m.addedNodes) {
+              if (
+                node instanceof HTMLElement &&
+                (node.matches(PANEL_SELECTOR) || node.querySelector(PANEL_SELECTOR) !== null)
+              ) {
+                relevant = true;
+                break;
+              }
+            }
+            if (relevant) break;
           }
-          if (relevant) break;
+          if (!relevant) return;
+        } else {
+          const hasRelevant = mutations.some((m) => !isInsideBridgeOverlay(m.target));
+          if (!hasRelevant) return;
         }
-        if (!relevant) return;
       }
       if (rafId !== null) return;
       rafId = requestAnimationFrame(scan);
@@ -786,9 +1098,27 @@ export function NativeControlsBridge() {
             target.id,
           );
         }
+        if (target.kind === 'aria-slider' && target.ariaSlider) {
+          return createPortal(
+            <BridgedAriaRangeSlider key={target.id} slider={target.ariaSlider} />,
+            target.slot,
+            target.id,
+          );
+        }
         if (target.kind === 'switch' && target.switchControl) {
           return createPortal(
             <BridgedSwitch key={target.id} control={target.switchControl} />,
+            target.slot,
+            target.id,
+          );
+        }
+        if (target.kind === 'chat-button' || target.kind === 'chat-button-full') {
+          return createPortal(
+            <BridgedChatButton
+              key={target.id}
+              nativeButton={target.nativeRoot}
+              fullWidth={target.kind === 'chat-button-full'}
+            />,
             target.slot,
             target.id,
           );
