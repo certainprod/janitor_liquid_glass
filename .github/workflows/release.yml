@@ -66,6 +66,7 @@ jobs:
           cp scripts/JanitorAI-Liquid-Glass-Chrome-Updater.bat dist-release/
           cp scripts/JanitorAI-Liquid-Glass-Chrome-Updater.bat dist-release/JanitorAI-Liquid-Glass-Updater.bat
           (cd .output/firefox-mv2 && zip -qry ../../dist-release/janitorai-liquid-glass-firefox.zip .)
+          cp dist-release/janitorai-liquid-glass-firefox.zip dist-release/janitorai-liquid-glass-firefox.xpi
           cp -r .output/chrome-mv3/. .pkg/janitorai-liquid-glass-chrome/
           (cd .pkg && zip -qry ../dist-release/janitorai-liquid-glass-chrome.zip janitorai-liquid-glass-chrome)
           rm -rf .pkg
@@ -80,6 +81,7 @@ jobs:
           files: |
             dist-release/janitorai-liquid-glass.user.js
             dist-release/janitorai-liquid-glass-firefox.zip
+            dist-release/janitorai-liquid-glass-firefox.xpi
             dist-release/janitorai-liquid-glass-chrome.zip
             dist-release/JanitorAI-Liquid-Glass-Updater.bat
             dist-release/JanitorAI-Liquid-Glass-Chrome-Updater.bat

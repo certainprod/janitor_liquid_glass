@@ -8,8 +8,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BUILD_VERSION = process.env.LG_BUILD_VERSION || pkg.version;
 const DEFAULT_UPDATE_URL =
   'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/version.json';
+const DEFAULT_FIREFOX_UPDATE_URL =
+  'https://github.com/certainprod/janitor_liquid_glass/releases/latest/download/updates.json';
 const UPDATE_URL = process.env.LG_UPDATE_URL || DEFAULT_UPDATE_URL;
-const FIREFOX_UPDATE_URL = process.env.LG_FIREFOX_UPDATE_URL || '';
+const FIREFOX_UPDATE_URL = process.env.LG_FIREFOX_UPDATE_URL || DEFAULT_FIREFOX_UPDATE_URL;
 // Deterministic RSA-2048 public key so Chrome unpacked installs share a fixed
 // Extension ID (`lkgocopcaklnpdnkidpeonkbadgidofd`) required by Native Messaging `allowed_origins`.
 const CHROME_EXTENSION_PUBLIC_KEY =

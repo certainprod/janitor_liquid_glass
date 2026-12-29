@@ -49,7 +49,7 @@ export function getCurrentVersion(): string {
   if (typeof __LG_BUILD_VERSION__ !== 'undefined' && __LG_BUILD_VERSION__) {
     return __LG_BUILD_VERSION__;
   }
-  return '0.2.5';
+  return '0.2.6';
 }
 
 export function getDefaultUpdateUrl(): string {
@@ -120,22 +120,28 @@ function pickGithubAssetUrl(
   target: PlatformTarget,
 ): string {
   if (!Array.isArray(assets)) return fallbackUrl;
-  const matcher = (name: string): boolean => {
-    const lower = name.toLowerCase();
-    if (target === 'userscript') return lower.endsWith('.user.js');
-    if (target === 'firefox') return lower.includes('firefox') && (lower.endsWith('.zip') || lower.endsWith('.xpi'));
-    return lower.includes('chrome') && lower.endsWith('.zip');
-  };
-  for (const item of assets) {
-    if (!item || typeof item !== 'object') continue;
-    const rec = item as { name?: unknown; browser_download_url?: unknown };
-    if (
-      typeof rec.name === 'string' &&
-      matcher(rec.name) &&
-      typeof rec.browser_download_url === 'string' &&
-      rec.browser_download_url.trim()
-    ) {
-      return rec.browser_download_url.trim();
+  const matchers: Array<(name: string) => boolean> =
+    target === 'userscript'
+      ? [(n) => n.endsWith('.user.js')]
+      : target === 'firefox'
+        ? [
+            (n) => n.includes('firefox') && n.endsWith('.xpi'),
+            (n) => n.includes('firefox') && n.endsWith('.zip'),
+          ]
+        : [(n) => n.includes('chrome') && n.endsWith('.zip')];
+
+  for (const matcher of matchers) {
+    for (const item of assets) {
+      if (!item || typeof item !== 'object') continue;
+      const rec = item as { name?: unknown; browser_download_url?: unknown };
+      if (
+        typeof rec.name === 'string' &&
+        matcher(rec.name.toLowerCase()) &&
+        typeof rec.browser_download_url === 'string' &&
+        rec.browser_download_url.trim()
+      ) {
+        return rec.browser_download_url.trim();
+      }
     }
   }
   return fallbackUrl;

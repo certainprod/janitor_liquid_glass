@@ -444,6 +444,12 @@ export function App() {
           return;
         }
         if (nativeRes.status === 'host_missing') {
+          if (target === 'firefox' && updateResult.downloadUrl) {
+            await triggerManualUpdate(updateResult.downloadUrl);
+            setUpdateState('done');
+            setUpdateNotice('Opened Firefox update (.xpi) — confirm install in browser');
+            return;
+          }
           await triggerManualUpdate(nativeRes.fallbackUrl);
           setUpdateState('done');
           setUpdateNotice('Run downloaded .bat once to enable 1-click updates');
