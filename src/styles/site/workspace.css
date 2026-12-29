@@ -322,13 +322,6 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   gap: 4px !important;
 }
 
-/* Clean borderless rows inside Tags & generic [role="listbox"] dropdowns (macOS Tahoe menu style) */
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [role="listbox"] [role="option"] {
-  border: none !important;
-  box-shadow: none !important;
-  border-radius: 12px !important;
-}
-
 html[data-lg-jai="on"][data-lg-route="create_character"] button[class*="_modeButton_1f0iu_"] {
   border-radius: 9999px !important;
 }
@@ -339,14 +332,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   transform: translateY(-1px);
 }
 
-/* P3 scripts / lorebooks: recolor purple & green Lorebook / usage badges to crisp white glass */
-html[data-lg-jai="on"] :is(
-  [class*="lorebook" i][class*="badge" i],
-  [class*="lorebook" i][class*="pill" i],
-  [class*="lorebook" i][class*="tag" i],
-  [class*="scriptBadge" i],
-  [class*="scriptType" i]
-),
+/* P3 scripts usage badges (lorebook/scriptType badges live in site/shared.css) */
 html[data-lg-jai="on"][data-lg-route="scripts"] :is(
   [class*="badge" i],
   [class*="pill" i],
@@ -363,13 +349,6 @@ html[data-lg-jai="on"][data-lg-route="scripts"] :is(
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
 
-html[data-lg-jai="on"] :is(
-  [class*="lorebook" i][class*="badge" i],
-  [class*="lorebook" i][class*="pill" i],
-  [class*="lorebook" i][class*="tag" i],
-  [class*="scriptBadge" i],
-  [class*="scriptType" i]
-) :is(svg, span),
 html[data-lg-jai="on"][data-lg-route="scripts"] :is(
   [class*="badge" i],
   [class*="pill" i],
@@ -443,38 +422,7 @@ html[data-lg-jai="on"][data-lg-route="settings"] [class*="_toggleSwitch_1fy6c_"]
   transform: translateX(20px) !important;
 }
 
-/* Hide native visual track when replaced by WebGL2 Liquid Glass Switch (`SiteSwitchesBridge`) */
-html[data-lg-jai="on"] [data-lg-site-switch-replaced="true"] > [class*="_toggleTrack_1fy6c_"] {
-  display: none !important;
-}
-
-html[data-lg-jai="on"] [data-lg-site-switch-replaced="true"] > input[type="checkbox"] {
-  position: absolute !important;
-  opacity: 0 !important;
-  width: 0 !important;
-  height: 0 !important;
-  pointer-events: none !important;
-}
-
-/* Sonner toast notifications — true translucent macOS Tahoe Liquid Glass + SF Pro font on all children */
-html[data-lg-jai="on"] [data-sonner-toaster] [data-sonner-toast] {
-  background: rgba(255, 255, 255, 0.09) !important;
-  background-image: none !important;
-  backdrop-filter: blur(32px) saturate(1.95) brightness(1.06) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(1.95) brightness(1.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
-  border-radius: 22px !important;
-  color: rgba(255, 255, 255, 0.96) !important;
-  font-family: var(--lg-font-sans) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-    0 18px 42px rgba(0, 0, 0, 0.36) !important;
-}
-
-html[data-lg-jai="on"] [data-sonner-toaster] [data-sonner-toast] * {
-  font-family: var(--lg-font-sans) !important;
-}
+/* Site switch replacement & Sonner toast rules live in site/shared.css and design-primitives.css */
 
 /* Following, Subscriptions & Blocks (`_14s0l_`, SUB-01): segmented pills, clean glass search, responsive card grid */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_tabsWrap_14s0l_"] {
@@ -614,67 +562,7 @@ html[data-lg-jai="on"][data-lg-route="settings"] button[class*="_trigger_16pja_"
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
 }
 
-/* Site-wide janitor+ promo / upsell boxes (Make your username shine, etc.) -> clean Liquid Glass without starry nebula image */
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_goldNudge_"] {
-  border-radius: 22px !important;
-  border: 1px solid var(--lg-border) !important;
-  background: var(--lg-surface-card) !important;
-  background-image: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow:
-    inset 0 1px 0 var(--lg-rim-top),
-    var(--lg-shadow-md) !important;
-  overflow: hidden !important;
-}
-
-/* `_upsellBody_` is an inner wrapper inside an already-framed card — keep it transparent so there is no double box */
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) [class*="_upsellBody_"] {
-  background: transparent !important;
-  background-image: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-}
-
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_goldNudge_"], [class*="_upsellBody_"]) :is(h1, h2, h3) {
-  font-family: var(--lg-font-display) !important;
-  letter-spacing: -0.02em !important;
-}
-
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_goldNudge_"], [class*="_upsellBody_"]) :is(p, span, div, button, a) {
-  font-family: var(--lg-font-sans) !important;
-}
-
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_goldNudge_"], [class*="_upsellBody_"])::before,
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_goldNudge_"], [class*="_upsellBody_"])::after {
-  display: none !important;
-  content: none !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) :is([class*="_nebula_"], img[src*="premium-nebula-bg"]) {
-  display: none !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_goldNudgeCta_"] {
-  border-radius: 9999px !important;
-  background: var(--lg-accent) !important;
-  background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    0 10px 24px var(--lg-accent-glow) !important;
-}
-
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) button[class*="_goldNudgeCta_"]:hover {
-  background: var(--lg-accent-hover) !important;
-}
+/* Site-wide janitor+ promo / upsell rules live in site/shared.css */
 
 /* Billing (`/billing`) & Janitor+ (`/plus`) macOS Tahoe Liquid Glass styling */
 html[data-lg-jai="on"]:is([data-lg-route="settings"], [data-lg-route="plus"]) [class*="_navPageTitle_smz2k_"],

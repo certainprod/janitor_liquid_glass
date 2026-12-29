@@ -611,3 +611,416 @@ html[data-lg-jai="on"] :where(
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================================
+ * 10. Cross-Route Global Rules (always active across chat, character, & site)
+ * ============================================================================ */
+
+html[data-lg-jai="on"] {
+  font-family: var(--lg-font-sans);
+}
+
+html[data-lg-jai="on"] body,
+html[data-lg-jai="on"] button,
+html[data-lg-jai="on"] input,
+html[data-lg-jai="on"] textarea,
+html[data-lg-jai="on"] select,
+html[data-lg-jai="on"] [role="dialog"],
+html[data-lg-jai="on"] [role="menu"] {
+  font-family: var(--lg-font-sans) !important;
+}
+
+html[data-lg-jai="on"] h1,
+html[data-lg-jai="on"] h2,
+html[data-lg-jai="on"] h3,
+html[data-lg-jai="on"] h4 {
+  font-family: var(--lg-font-display) !important;
+  letter-spacing: -0.014em;
+}
+
+html[data-lg-jai="on"] code,
+html[data-lg-jai="on"] pre {
+  font-family: var(--lg-font-mono) !important;
+}
+
+html[data-lg-jai="on"] kbd {
+  font-family: var(--lg-font-sans) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Search bar shortcut badge: display "Ctrl + K" in SF Pro */
+html[data-lg-jai="on"] header kbd {
+  font-size: 0 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+}
+
+html[data-lg-jai="on"] header kbd::after {
+  content: "Ctrl + K";
+  font-family: var(--lg-font-sans) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1 !important;
+}
+
+/* Calm SF Pro font-weight on tooltips across all non-chat routes */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
+  [role="tooltip"],
+  [role="tooltip"] *,
+  .chakra-tooltip,
+  .chakra-tooltip *,
+  [class*="_tooltip"],
+  [class*="_tooltip"] *,
+  .profile-character-card-stats-tooltip
+) {
+  font-weight: 400 !important;
+}
+
+/* Breathing room between chevron/icon and label on Back & icon-flush buttons across non-chat routes */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
+  .pp-top-bar-back-button,
+  .profile-top-bar-back-button,
+  .j-header-back-link,
+  button:has(> [class*="_iconStartFlush_"]),
+  button:has(> [class*="_iconEndFlush_"]),
+  a:has(> [class*="_iconStartFlush_"]),
+  a:has(> [class*="_iconEndFlush_"])
+) {
+  gap: 6px !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
+  .pp-top-bar-back-button,
+  .profile-top-bar-back-button,
+  .j-header-back-link
+) {
+  padding-inline: 11px 15px !important;
+}
+
+/* Header mobile actions spacing (`[Search] [Notifications]`) across all non-chat routes */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) [class*="_actions_z2e90_"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+/* Notifications popover across all non-chat routes (including /characters/*) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-popover, [class*="_notificationsPopover_ubrhm_"]) {
+  font-family: var(--lg-font-sans) !important;
+  background: rgba(16, 18, 26, 0.84) !important;
+  backdrop-filter: blur(28px) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 24px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 24px 60px rgba(0, 0, 0, 0.5) !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-jai="on"][data-lg-material="tinted"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-popover, [class*="_notificationsPopover_ubrhm_"]) {
+  background: rgba(10, 12, 20, 0.92) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-popover-header, [class*="_popoverHeader_ubrhm_"]),
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-view-all, [class*="_viewAllLink_ubrhm_"]) {
+  font-family: var(--lg-font-sans) !important;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-popover-title, [class*="_popoverTitle_ubrhm_"]) {
+  font-family: var(--lg-font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-view-all, [class*="_viewAllLink_ubrhm_"]) {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-view-all, [class*="_viewAllLink_ubrhm_"]):hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
+  .pp-top-bar-notifications-close,
+  [class*="_closeButton_ubrhm_"],
+  .pp-top-bar-notifications-popover-actions button,
+  [class*="_headerActions_ubrhm_"] button
+) {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
+  .pp-top-bar-notifications-close,
+  [class*="_closeButton_ubrhm_"],
+  .pp-top-bar-notifications-popover-actions button,
+  [class*="_headerActions_ubrhm_"] button
+):hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-list, [class*="_notificationsList_ubrhm_"]) {
+  background: transparent !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-popover, [class*="_notificationsPopover_ubrhm_"]) a[href*="/profiles/"],
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(.pp-top-bar-notifications-popover, [class*="_notificationsPopover_ubrhm_"]) [class*="username" i] {
+  color: #70b5ff !important;
+}
+
+/* Native <select> dark trigger & custom Liquid Glass dropdown menu (desktop fine pointer) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) select:not([data-lg-overlay-root] *) {
+  color-scheme: dark !important;
+  font-family: var(--lg-font-sans) !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 12px rgba(0, 0, 0, 0.18) !important;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) select:not([data-lg-overlay-root] *):hover {
+  background-color: rgba(255, 255, 255, 0.13) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) select:not([data-lg-overlay-root] *):focus,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) select:not([data-lg-overlay-root] *):focus-visible {
+  outline: none !important;
+  border-color: rgba(10, 132, 255, 0.78) !important;
+  box-shadow:
+    0 0 0 3px rgba(10, 132, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) select:not([data-lg-overlay-root] *) option {
+  background-color: #161923 !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+[data-lg-select-menu="true"] {
+  position: fixed !important;
+  z-index: 3300 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding: 6px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  border-radius: 18px !important;
+  background: rgba(16, 20, 30, 0.88) !important;
+  backdrop-filter: blur(26px) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 20px 48px rgba(0, 0, 0, 0.5) !important;
+  font-family: var(--lg-font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif) !important;
+  animation: lg-select-pop-in 140ms var(--lg-ease-out) !important;
+}
+
+@keyframes lg-select-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-lg-select-menu="true"][data-side="top"] {
+  animation-name: lg-select-pop-in-up !important;
+}
+
+@keyframes lg-select-pop-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+html[data-lg-jai="on"] [data-lg-select-menu="true"] button.lg-select-option {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 8px 12px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  transition: background-color 110ms ease, color 110ms ease !important;
+}
+
+html[data-lg-jai="on"] [data-lg-select-menu="true"] button.lg-select-option:disabled {
+  opacity: 0.42 !important;
+  cursor: not-allowed !important;
+}
+
+html[data-lg-jai="on"] [data-lg-select-menu="true"] button.lg-select-option[data-active="true"],
+html[data-lg-jai="on"] [data-lg-select-menu="true"] button.lg-select-option:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+html[data-lg-jai="on"] [data-lg-select-menu="true"] button.lg-select-option[aria-selected="true"] {
+  background: rgba(10, 132, 255, 0.28) !important;
+  color: #a8d4ff !important;
+  font-weight: 600 !important;
+}
+
+html[data-lg-jai="on"] [data-lg-select-menu="true"] button.lg-select-option[aria-selected="true"][data-active="true"] {
+  background: var(--lg-accent) !important;
+  color: #ffffff !important;
+}
+
+[data-lg-select-menu="true"] .lg-select-group-label {
+  padding: 6px 12px 2px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.48) !important;
+}
+
+/* Global modal stacking (above floating header z-index: 3000) across all non-chat routes */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) .chakra-modal__overlay {
+  z-index: 3200 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) .chakra-modal__content-container {
+  z-index: 3201 !important;
+}
+
+/* Sonner toast notifications — true translucent macOS Tahoe Liquid Glass across all routes */
+html[data-lg-jai="on"] [data-sonner-toaster] [data-sonner-toast] {
+  background: rgba(255, 255, 255, 0.09) !important;
+  background-image: none !important;
+  backdrop-filter: blur(32px) saturate(1.95) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(1.95) brightness(1.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 22px !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+  font-family: var(--lg-font-sans) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 42px rgba(0, 0, 0, 0.36) !important;
+}
+
+html[data-lg-jai="on"] [data-sonner-toaster] [data-sonner-toast] * {
+  font-family: var(--lg-font-sans) !important;
+}
+
+/* Persona Picker Modal (`_modal_4i2wy_`) — shared across /characters/* and /chats/* */
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] {
+  background: rgba(18, 22, 34, 0.72) !important;
+  backdrop-filter: blur(28px) saturate(1.85) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 26px 26px 0 0 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 24px 64px rgba(0, 0, 0, 0.52) !important;
+  font-family: var(--lg-font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_handle_4i2wy_"] {
+  background: rgba(255, 255, 255, 0.28) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] :is(button[class*="_createBtn_y5n6g_"], button[class*="_saveButton_1l5g1_"], button[class*="_btnPrimary_1fl1d_"]) {
+  background: var(--lg-accent) !important;
+  background-image: none !important;
+  border: 1px solid rgba(120, 186, 255, 0.5) !important;
+  border-radius: 9999px !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 6px 18px rgba(10, 132, 255, 0.34) !important;
+  transition: background-color 160ms ease, transform 140ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] :is(button[class*="_createBtn_y5n6g_"], button[class*="_saveButton_1l5g1_"], button[class*="_btnPrimary_1fl1d_"]):hover {
+  background: var(--lg-accent-hover) !important;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 22px rgba(10, 132, 255, 0.44) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_row_1l5g1_"] {
+  border-radius: 16px !important;
+  border: 1px solid transparent !important;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_row_1l5g1_"]:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_rowSelected_1l5g1_"],
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_pickerRowActive_y5n6g_"] {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_rowAvatar_1l5g1_"] {
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] :is([class*="_rowDefaultBadge_1l5g1_"], [class*="_rowPronouns_1l5g1_"]) {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  padding: 1px 8px !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_createRow_y5n6g_"] {
+  border-radius: 14px !important;
+  border: 1px solid transparent !important;
+  transition: background-color 160ms ease, border-color 160ms ease !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_createRow_y5n6g_"]:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_footer_4i2wy_"] {
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}

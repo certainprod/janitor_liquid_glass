@@ -31,12 +31,12 @@ import {
   subscribeSettings,
 } from '@/storage/settings';
 import { GlassShellRoot } from '@/shell/GlassShellRoot';
+import {
+  createRouteStyleManager,
+  removeStaleAdoptedStyleSheets,
+  ROUTE_STYLE_ATTR,
+} from '@/shell/route-styles';
 import '@/styles/overlay.css';
-import '@/styles/design-primitives.css';
-import '@/styles/chat-skin.css';
-import '@/styles/character-skin.css';
-import '@/styles/site-skin.css';
-import '@/styles/mobile-skin.css';
 
 const OVERLAY_ATTR = 'data-lg-overlay-root';
 const LOG_PREFIX = '[JanitorAI Liquid Glass]';
@@ -48,8 +48,22 @@ export interface MountShellOptions {
   isInvalid?: () => boolean;
 }
 
+function setAttrIfChanged(el: Element, name: string, value: string): void {
+  if (el.getAttribute(name) !== value) {
+    el.setAttribute(name, value);
+  }
+}
+
+function removeAttrIfPresent(el: Element, name: string): void {
+  if (el.hasAttribute(name)) {
+    el.removeAttribute(name);
+  }
+}
+
 /** Overlays and portal slots left by a previous (reloaded/updated) instance of this script. */
 function removeStaleOverlays() {
+  removeStaleAdoptedStyleSheets(document);
+  document.querySelectorAll(`style[${ROUTE_STYLE_ATTR}]`).forEach((el) => el.remove());
   document.querySelectorAll(`[${OVERLAY_ATTR}]`).forEach((el) => el.remove());
   document.querySelectorAll('[data-lg-portal-slot]').forEach((el) => el.remove());
   document.querySelectorAll('[data-lg-site-switch-slot]').forEach((el) => el.remove());
@@ -123,6 +137,7 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
   const restoreWebGLGuard = installFirefoxWebGLGuard();
   const stopMobileEnv = installMobileEnvFlags();
   removeStaleOverlays();
+  const routeStyles = createRouteStyleManager();
 
   let currentRoute: JanitorRoute = classifyRoute(window.location.pathname);
   let currentPath = window.location.pathname;
@@ -262,18 +277,21 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
       !isCloudflareChallenge(document);
 
     if (!active || !currentSettings) {
+      routeStyles.sync(currentRoute, false);
       clearDomFlags();
       unmountOverlay();
       return;
     }
 
+    routeStyles.sync(currentRoute, true);
+
     const html = document.documentElement;
-    html.setAttribute('data-lg-jai', 'on');
-    html.setAttribute('data-lg-route', currentRoute);
-    html.setAttribute('data-lg-mode', currentSettings.renderMode);
-    html.setAttribute('data-lg-material', currentSettings.material);
-    html.setAttribute('data-lg-bubbles', currentSettings.chatBubbleGlass ? 'on' : 'off');
-    html.setAttribute('data-lg-blur', currentSettings.glassBlur);
+    setAttrIfChanged(html, 'data-lg-jai', 'on');
+    setAttrIfChanged(html, 'data-lg-route', currentRoute);
+    setAttrIfChanged(html, 'data-lg-mode', currentSettings.renderMode);
+    setAttrIfChanged(html, 'data-lg-material', currentSettings.material);
+    setAttrIfChanged(html, 'data-lg-bubbles', currentSettings.chatBubbleGlass ? 'on' : 'off');
+    setAttrIfChanged(html, 'data-lg-blur', currentSettings.glassBlur);
 
     if (currentRoute === 'chat') {
       if (lastChatPath !== currentPath) {
@@ -284,11 +302,17 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
         lastArtUrl = '';
         html.style.removeProperty('--lg-jai-art-url');
       }
-      html.setAttribute('data-lg-backdrop', currentSettings.chatBackdrop);
-      html.setAttribute('data-lg-chat-width', currentSettings.chatWidth);
-      html.style.setProperty('--lg-jai-art-blur', `${currentSettings.artBlur}px`);
-      html.style.setProperty('--lg-jai-art-brightness', `${currentSettings.artBrightness / 100}`);
-      html.removeAttribute('data-lg-site-backdrop');
+      setAttrIfChanged(html, 'data-lg-backdrop', currentSettings.chatBackdrop);
+      setAttrIfChanged(html, 'data-lg-chat-width', currentSettings.chatWidth);
+      const artBlurVal = `${currentSettings.artBlur}px`;
+      if (html.style.getPropertyValue('--lg-jai-art-blur') !== artBlurVal) {
+        html.style.setProperty('--lg-jai-art-blur', artBlurVal);
+      }
+      const artBrightVal = `${currentSettings.artBrightness / 100}`;
+      if (html.style.getPropertyValue('--lg-jai-art-brightness') !== artBrightVal) {
+        html.style.setProperty('--lg-jai-art-brightness', artBrightVal);
+      }
+      removeAttrIfPresent(html, 'data-lg-site-backdrop');
       if (currentSettings.chatBackdrop === 'art') {
         if (!lastArtUrl || staleArtUrl !== null) {
           syncChatArt();
@@ -300,15 +324,15 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
       // Keep native page background untouched on creator profile pages
       lastChatPath = null;
       lastArtUrl = '';
-      html.removeAttribute('data-lg-backdrop');
-      html.removeAttribute('data-lg-chat-width');
+      removeAttrIfPresent(html, 'data-lg-backdrop');
+      removeAttrIfPresent(html, 'data-lg-chat-width');
       html.style.removeProperty('--lg-jai-art-url');
       html.style.removeProperty('--lg-jai-art-blur');
       html.style.removeProperty('--lg-jai-art-brightness');
       if (currentRoute !== 'profile') {
-        html.setAttribute('data-lg-site-backdrop', currentSettings.siteBackdrop);
+        setAttrIfChanged(html, 'data-lg-site-backdrop', currentSettings.siteBackdrop);
       } else {
-        html.removeAttribute('data-lg-site-backdrop');
+        removeAttrIfPresent(html, 'data-lg-site-backdrop');
       }
       stopArtTimer();
     }
@@ -332,7 +356,7 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
       stopTitleNormalizer = null;
       if (currentSettings.renderMode === 'lite') {
         if (!stopSegmentedSliders) {
-          stopSegmentedSliders = installSegmentedSliders();
+          stopSegmentedSliders = installSegmentedSliders({ deferInitial: true });
         }
       } else {
         stopSegmentedSliders?.();
@@ -349,7 +373,7 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
       }
     } else {
       if (!stopSegmentedSliders) {
-        stopSegmentedSliders = installSegmentedSliders();
+        stopSegmentedSliders = installSegmentedSliders({ deferInitial: true });
       }
       if (!stopTagColorBridge) {
         stopTagColorBridge = installTagColorBridge();
@@ -449,6 +473,7 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
     disposed = true;
     stopRoute();
     stopSettings();
+    routeStyles.dispose();
     clearDomFlags();
     unmountOverlay();
     stopMobileEnv();

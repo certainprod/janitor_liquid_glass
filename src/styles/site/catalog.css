@@ -983,8 +983,8 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-tag-limitless, [class*="tagLimitless" i], [class*="_limitless_"])::before,
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-tag-limitless, [class*="tagLimitless" i], [class*="_limitless_"])::after {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-tag-limitless, span[class*="tagLimitless"], [class*="_limitless_"])::before,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-tag-limitless, span[class*="tagLimitless"], [class*="_limitless_"])::after {
   content: none !important;
   display: none !important;
 }

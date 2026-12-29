@@ -98,9 +98,7 @@ html[data-lg-jai="on"][data-lg-route="profile"] .pp-fl-filter-button svg {
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(
   button.chakra-button,
   button[class*="more" i],
-  button[class*="expand" i],
-  [class*="seeMore" i],
-  [class*="showMore" i]
+  button[class*="expand" i]
 ) {
   border-radius: 9999px !important;
   background: rgba(14, 18, 28, 0.78) !important;
@@ -120,9 +118,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(
   button.chakra-button,
   button[class*="more" i],
-  button[class*="expand" i],
-  [class*="seeMore" i],
-  [class*="showMore" i]
+  button[class*="expand" i]
 ):hover {
   background: rgba(24, 30, 44, 0.9) !important;
   border-color: rgba(255, 255, 255, 0.34) !important;

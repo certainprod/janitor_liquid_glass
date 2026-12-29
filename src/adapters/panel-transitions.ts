@@ -64,11 +64,24 @@ const PANEL_ENTRY_QUIET_MS = 420;
 export function installPanelTransitions(): () => void {
   const animatedRecently = new WeakSet<HTMLElement>();
   const panelSeenAt = new WeakMap<HTMLElement, number>();
+  const pendingCandidates = new Set<HTMLElement>();
+  let rafId: number | null = null;
+  let disposed = false;
+
+  const motionQuery =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+  let reducedMotion = motionQuery?.matches ?? prefersReducedMotion();
+  const onMotionChange = (e: MediaQueryListEvent) => {
+    reducedMotion = e.matches;
+  };
+  motionQuery?.addEventListener?.('change', onMotionChange);
 
   document.querySelectorAll<HTMLElement>(PANEL_SELECTOR).forEach((p) => panelSeenAt.set(p, 0));
 
   const animateIn = (el: HTMLElement) => {
-    if (prefersReducedMotion() || typeof el.animate !== 'function') return;
+    if (reducedMotion || typeof el.animate !== 'function') return;
     if (animatedRecently.has(el) || !el.isConnected) return;
     if (!shouldAnimateNode(el)) return;
 
@@ -86,9 +99,31 @@ export function installPanelTransitions(): () => void {
     anim.id = LG_ANIM_ID;
   };
 
+  const flushCandidates = () => {
+    rafId = null;
+    if (disposed || pendingCandidates.size === 0) return;
+    const batch = Array.from(pendingCandidates);
+    pendingCandidates.clear();
+
+    // Only animate top-most added containers so nested children don't double-animate
+    for (const el of batch) {
+      if (!el.isConnected) continue;
+      let hasParentInSet = false;
+      for (const other of batch) {
+        if (other !== el && other.contains(el)) {
+          hasParentInSet = true;
+          break;
+        }
+      }
+      if (!hasParentInSet) {
+        animateIn(el);
+      }
+    }
+  };
+
   const mo = new MutationObserver((mutations) => {
-    if (prefersReducedMotion()) return;
-    const candidates = new Set<HTMLElement>();
+    if (disposed || reducedMotion) return;
+    let added = false;
 
     const now = performance.now();
     for (const mutation of mutations) {
@@ -128,28 +163,26 @@ export function installPanelTransitions(): () => void {
 
       mutation.addedNodes.forEach((node) => {
         if (node instanceof HTMLElement) {
-          candidates.add(node);
+          pendingCandidates.add(node);
+          added = true;
         }
       });
     }
 
-    if (candidates.size === 0) return;
-
-    // Only animate top-most added containers so nested children don't double-animate
-    for (const el of candidates) {
-      let hasParentInSet = false;
-      for (const other of candidates) {
-        if (other !== el && other.contains(el)) {
-          hasParentInSet = true;
-          break;
-        }
-      }
-      if (!hasParentInSet) {
-        animateIn(el);
-      }
+    if (added && rafId === null) {
+      rafId = window.requestAnimationFrame(flushCandidates);
     }
   });
 
   mo.observe(document.body, { childList: true, subtree: true });
-  return () => mo.disconnect();
+  return () => {
+    disposed = true;
+    mo.disconnect();
+    motionQuery?.removeEventListener?.('change', onMotionChange);
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    pendingCandidates.clear();
+  };
 }

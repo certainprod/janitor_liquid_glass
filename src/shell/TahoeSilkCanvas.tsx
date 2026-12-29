@@ -30,7 +30,7 @@ const RIBBONS: SilkRibbon[] = [
     speedX: 0.14,
     speedY: 0.11,
     phase: 0.4,
-    color: [16, 82, 168], // deep sapphire
+    color: [10, 82, 180], // deep sapphire (pre-saturated 1.14x to avoid fullscreen CSS filter)
     alpha: 0.56,
   },
   {
@@ -43,7 +43,7 @@ const RIBBONS: SilkRibbon[] = [
     speedX: 0.12,
     speedY: 0.15,
     phase: 2.1,
-    color: [22, 118, 158], // alpine lake teal
+    color: [14, 121, 167], // alpine lake teal
     alpha: 0.46,
   },
   {
@@ -56,7 +56,7 @@ const RIBBONS: SilkRibbon[] = [
     speedX: 0.1,
     speedY: 0.13,
     phase: 4.0,
-    color: [34, 62, 128], // midnight indigo
+    color: [30, 61, 136], // midnight indigo
     alpha: 0.5,
   },
   {
@@ -69,7 +69,7 @@ const RIBBONS: SilkRibbon[] = [
     speedX: 0.16,
     speedY: 0.12,
     phase: 1.3,
-    color: [96, 174, 232], // glacier sky highlight
+    color: [89, 178, 244], // glacier sky highlight
     alpha: 0.24,
   },
   {
@@ -82,7 +82,7 @@ const RIBBONS: SilkRibbon[] = [
     speedX: 0.11,
     speedY: 0.09,
     phase: 5.1,
-    color: [148, 176, 208], // silver mist caustic
+    color: [145, 177, 213], // silver mist caustic
     alpha: 0.18,
   },
 ];
@@ -90,6 +90,7 @@ const RIBBONS: SilkRibbon[] = [
 const CANVAS_W = 320;
 const CANVAS_H = 180;
 const FRAME_INTERVAL_MS = 84; // ~12 fps cap for silky slow waves with minimal GPU/compositor cost
+const SCROLL_PAUSE_MS = 180; // pause backdrop repaints briefly during active scroll to avoid backdrop-filter churn
 
 /**
  * Lightweight animated Canvas backdrop inspired by macOS Tahoe silk screensavers.
@@ -158,35 +159,74 @@ export function TahoeSilkCanvas({ staticOnly: forceStatic = false }: { staticOnl
     // Draw first frame immediately
     drawFrame(3.2);
 
+    // On Lite mode or touch mobile devices the backdrop stays permanently static,
+    // so skip registering capture-phase scroll and visibility listeners completely.
+    if (forceStatic || isTouchMobile()) {
+      return;
+    }
+
     let rafId: number | null = null;
-    let lastRender = 0;
+    let timerId: number | null = null;
+    let scrollResumeTimer: number | null = null;
+    let scrollPaused = false;
     let elapsedSec = 3.2;
     let lastTick = performance.now();
 
-    const loop = (now: number) => {
-      rafId = null;
-      if (document.hidden || shouldStayStatic()) return;
-      if (now - lastRender >= FRAME_INTERVAL_MS) {
-        const dt = Math.min((now - lastTick) / 1000, 0.25);
-        elapsedSec += dt;
-        lastTick = now;
-        lastRender = now;
-        drawFrame(elapsedSec);
+    const clearScheduled = () => {
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
       }
-      rafId = requestAnimationFrame(loop);
-    };
-
-    const start = () => {
-      if (rafId !== null || document.hidden || shouldStayStatic()) return;
-      lastTick = performance.now();
-      rafId = requestAnimationFrame(loop);
-    };
-
-    const stop = () => {
       if (rafId !== null) {
         cancelAnimationFrame(rafId);
         rafId = null;
       }
+    };
+
+    const scheduleNext = () => {
+      if (timerId !== null || rafId !== null || document.hidden || scrollPaused || shouldStayStatic()) {
+        return;
+      }
+      // Pace with setTimeout instead of waking requestAnimationFrame on every 60-165Hz VSync.
+      timerId = window.setTimeout(() => {
+        timerId = null;
+        if (document.hidden || scrollPaused || shouldStayStatic()) return;
+        rafId = requestAnimationFrame((now) => {
+          rafId = null;
+          if (document.hidden || scrollPaused || shouldStayStatic()) return;
+          const dt = Math.max(0, Math.min((now - lastTick) / 1000, 0.25));
+          elapsedSec += dt;
+          lastTick = now;
+          drawFrame(elapsedSec);
+          scheduleNext();
+        });
+      }, FRAME_INTERVAL_MS);
+    };
+
+    const start = () => {
+      if (document.hidden || scrollPaused || shouldStayStatic()) return;
+      lastTick = performance.now();
+      scheduleNext();
+    };
+
+    const stop = () => {
+      clearScheduled();
+    };
+
+    const onScroll = () => {
+      if (shouldStayStatic() || document.hidden) return;
+      if (!scrollPaused) {
+        scrollPaused = true;
+        clearScheduled();
+      }
+      if (scrollResumeTimer !== null) {
+        window.clearTimeout(scrollResumeTimer);
+      }
+      scrollResumeTimer = window.setTimeout(() => {
+        scrollResumeTimer = null;
+        scrollPaused = false;
+        start();
+      }, SCROLL_PAUSE_MS);
     };
 
     const onVisibility = () => {
@@ -201,12 +241,18 @@ export function TahoeSilkCanvas({ staticOnly: forceStatic = false }: { staticOnl
     };
 
     document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
     motionQuery?.addEventListener?.('change', onMotionChange);
     if (!shouldStayStatic()) start();
 
     return () => {
       document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('scroll', onScroll, true);
       motionQuery?.removeEventListener?.('change', onMotionChange);
+      if (scrollResumeTimer !== null) {
+        window.clearTimeout(scrollResumeTimer);
+        scrollResumeTimer = null;
+      }
       stop();
     };
   }, [forceStatic]);
@@ -222,7 +268,6 @@ export function TahoeSilkCanvas({ staticOnly: forceStatic = false }: { staticOnl
         height: '100%',
         display: 'block',
         transform: 'scale(1.06)',
-        filter: 'saturate(1.14)',
       }}
     />
   );

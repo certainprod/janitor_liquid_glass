@@ -482,6 +482,64 @@ describe('installSegmentedSliders vertical & perf filtering', () => {
 
     stop();
   });
+
+  it('supports deferInitial without synchronous offsetWidth reflows and restores transition on next rAF', () => {
+    const rafCallbacks: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafCallbacks.push(cb);
+      return rafCallbacks.length;
+    });
+
+    const nav = document.createElement('nav');
+    nav.className = '_nav_85eqn_1';
+    const header = document.createElement('header');
+    header.appendChild(nav);
+    const activeTab = document.createElement('a');
+    activeTab.className = '_tab_85eqn_1 _tabActive_85eqn_1';
+    activeTab.textContent = 'Home';
+    nav.appendChild(activeTab);
+    document.body.appendChild(header);
+
+    const rectSpy = vi.fn(() => ({
+      left: 0,
+      top: 0,
+      width: 200,
+      height: 40,
+      right: 200,
+      bottom: 40,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    }));
+    nav.getBoundingClientRect = rectSpy;
+    activeTab.getBoundingClientRect = () =>
+      ({ left: 8, top: 4, width: 72, height: 32, right: 80, bottom: 36, x: 8, y: 4, toJSON: () => ({}) });
+
+    const stop = installSegmentedSliders({ deferInitial: true });
+
+    // No synchronous layout read on mount when deferInitial is set
+    expect(rectSpy).not.toHaveBeenCalled();
+    expect(rafCallbacks).toHaveLength(1);
+
+    // Frame 1: registers & positions thumb with transition: none and no extra rAF or offsetWidth reflow
+    rafCallbacks.shift()?.(16);
+    expect(rectSpy).toHaveBeenCalledTimes(1);
+    const thumb = nav.querySelector<HTMLSpanElement>('.lg-sliding-thumb');
+    expect(thumb).not.toBeNull();
+    expect(thumb!.style.transform).toBe('translate3d(8.0px, 4.0px, 0)');
+    expect(thumb!.style.transition).toBe('none');
+    expect(rafCallbacks).toHaveLength(0);
+
+    // Subsequent movement clears inline transition: none so the pill glides smoothly
+    activeTab.getBoundingClientRect = () =>
+      ({ left: 90, top: 4, width: 72, height: 32, right: 162, bottom: 36, x: 90, y: 4, toJSON: () => ({}) });
+    activeTab.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    rafCallbacks.shift()?.(32);
+    expect(thumb!.style.transform).toBe('translate3d(90.0px, 4.0px, 0)');
+    expect(thumb!.style.transition).toBe('');
+
+    stop();
+  });
 });
 
 describe('installPopupExitAnimator perf guard', () => {

@@ -157,21 +157,31 @@ const ALL_RULES = STYLE_FILES.flatMap((file) => parseCssRules(file, readProjectF
 
 describe('Design System Invariants (docs/design-system.md)', () => {
   describe('1. Unified --lg-* tokens & cascade order', () => {
-    it('loads design-primitives.css after overlay.css and before all route skins in mount-shell.tsx', () => {
+    it('loads overlay.css statically and enforces design-primitives -> route skins -> mobile cascade order in route-styles.ts', () => {
       const mountShell = readProjectFile('src/shell/mount-shell.tsx');
-      const idxOverlay = mountShell.indexOf("'@/styles/overlay.css'");
-      const idxPrimitives = mountShell.indexOf("'@/styles/design-primitives.css'");
-      const idxChat = mountShell.indexOf("'@/styles/chat-skin.css'");
-      const idxChar = mountShell.indexOf("'@/styles/character-skin.css'");
-      const idxSite = mountShell.indexOf("'@/styles/site-skin.css'");
-      const idxMobile = mountShell.indexOf("'@/styles/mobile-skin.css'");
+      expect(mountShell).toContain("'@/styles/overlay.css'");
+      expect(mountShell).toContain("'@/shell/route-styles'");
 
-      expect(idxOverlay).toBeGreaterThan(-1);
-      expect(idxPrimitives).toBeGreaterThan(idxOverlay);
+      const routeStyles = readProjectFile('src/shell/route-styles.ts');
+      const idxPrimitives = routeStyles.indexOf("'design-primitives'");
+      const idxChat = routeStyles.indexOf("'chat'");
+      const idxChar = routeStyles.indexOf("'character'");
+      const idxShared = routeStyles.indexOf("'site-shared'");
+      const idxWorkspace = routeStyles.indexOf("'site-workspace'");
+      const idxCatalog = routeStyles.indexOf("'site-catalog'");
+      const idxProfile = routeStyles.indexOf("'site-profile'");
+      const idxScripts = routeStyles.indexOf("'site-scripts'");
+      const idxMobile = routeStyles.indexOf("'mobile'");
+
+      expect(idxPrimitives).toBeGreaterThan(-1);
       expect(idxChat).toBeGreaterThan(idxPrimitives);
       expect(idxChar).toBeGreaterThan(idxPrimitives);
-      expect(idxSite).toBeGreaterThan(idxPrimitives);
-      expect(idxMobile).toBeGreaterThan(idxSite);
+      expect(idxShared).toBeGreaterThan(idxPrimitives);
+      expect(idxWorkspace).toBeGreaterThan(idxShared);
+      expect(idxCatalog).toBeGreaterThan(idxWorkspace);
+      expect(idxProfile).toBeGreaterThan(idxCatalog);
+      expect(idxScripts).toBeGreaterThan(idxProfile);
+      expect(idxMobile).toBeGreaterThan(idxScripts);
     });
 
     it('eliminates deprecated per-skin legacy --lg-* variables across all stylesheets', () => {
@@ -247,6 +257,28 @@ describe('Design System Invariants (docs/design-system.md)', () => {
       const primitives = readProjectFile('src/styles/design-primitives.css');
       expect(primitives).toContain('--lg-surface-floating-dark:');
       expect(primitives).toContain('--lg-surface-floating-dark-hover:');
+    });
+
+    it('keeps detached single-route stylesheets free of unscoped cross-route rules', () => {
+      const singleRouteFiles: Array<[string, string]> = [
+        ['src/styles/chat-skin.css', '[data-lg-route="chat"]'],
+        ['src/styles/character-skin.css', '[data-lg-route="character"]'],
+        ['src/styles/site/scripts.css', '[data-lg-route="scripts"]'],
+      ];
+
+      const violations: string[] = [];
+      for (const [file, requiredRoute] of singleRouteFiles) {
+        const rules = parseCssRules(file, readProjectFile(file));
+        for (const rule of rules) {
+          for (const sel of splitSelectors(rule.selector)) {
+            if (!sel.includes(requiredRoute)) {
+              violations.push(`${file} :: ${sel}`);
+            }
+          }
+        }
+      }
+
+      expect(violations).toEqual([]);
     });
   });
 

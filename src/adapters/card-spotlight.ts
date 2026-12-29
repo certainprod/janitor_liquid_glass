@@ -23,6 +23,14 @@ export function installCardSpotlight(): () => void {
     return () => undefined;
   }
 
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reducedMotion = motionQuery?.matches ?? prefersReducedMotion();
+  const onMotionChange = (e: MediaQueryListEvent) => {
+    reducedMotion = e.matches;
+    if (reducedMotion) clearHover();
+  };
+  motionQuery?.addEventListener?.('change', onMotionChange);
+
   let rafId: number | null = null;
   let lastCard: HTMLElement | null = null;
   let cachedRect: DOMRect | null = null;
@@ -52,7 +60,7 @@ export function installCardSpotlight(): () => void {
 
     if (
       document.documentElement.getAttribute('data-lg-mode') === 'lite' ||
-      prefersReducedMotion()
+      reducedMotion
     ) {
       clearHover();
       return;
@@ -96,7 +104,7 @@ export function installCardSpotlight(): () => void {
   const onPointerMove = (event: PointerEvent) => {
     if (
       document.documentElement.getAttribute('data-lg-mode') === 'lite' ||
-      prefersReducedMotion()
+      reducedMotion
     ) {
       if (lastCard) clearHover();
       return;
@@ -139,6 +147,7 @@ export function installCardSpotlight(): () => void {
   window.addEventListener('resize', invalidateRect, { passive: true });
 
   return () => {
+    motionQuery?.removeEventListener?.('change', onMotionChange);
     document.removeEventListener('pointermove', onPointerMove);
     document.removeEventListener('pointerout', onPointerOut);
     document.removeEventListener('pointerleave', onPointerLeave);

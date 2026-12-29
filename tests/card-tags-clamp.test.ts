@@ -291,4 +291,50 @@ describe('card-tags-clamp', () => {
     expect(desc.hasAttribute('data-lg-desc-media')).toBe(false);
     vi.restoreAllMocks();
   });
+
+  it('batches multiple cards in one rAF and ignores height-only resize events', () => {
+    vi.useFakeTimers();
+    const rafCallbacks: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafCallbacks.push(cb);
+      return rafCallbacks.length;
+    });
+
+    const cards: HTMLElement[] = [];
+    for (let c = 0; c < 3; c++) {
+      const card = document.createElement('div');
+      card.className = 'pp-cc-wrapper';
+      const desc = document.createElement('div');
+      desc.className = 'pp-cc-description';
+      desc.innerHTML = '<p>A concise character summary.</p>';
+      Object.defineProperty(desc, 'scrollHeight', { configurable: true, value: 36 });
+      Object.defineProperty(desc, 'clientHeight', { configurable: true, value: 52 });
+      const tagsWrap = document.createElement('div');
+      tagsWrap.className = 'pp-cc-tags';
+      const ul = createTagList(11);
+      mockRowLayout(ul, 2);
+      tagsWrap.appendChild(ul);
+      card.append(desc, tagsWrap);
+      document.body.appendChild(card);
+      cards.push(card);
+    }
+
+    const dispose = installCardTagsClamp();
+    expect(rafCallbacks).toHaveLength(1);
+    rafCallbacks.shift()?.(16);
+
+    for (const card of cards) {
+      // 2-line desc + 6 tag rows -> budget allows 4 tag rows (7 visible + +4 pill)
+      expect(card.querySelector('[data-lg-tag-more="true"]')?.textContent).toBe('+4');
+    }
+
+    // Height-only resize (same innerWidth) should NOT schedule a full rescan
+    window.dispatchEvent(new Event('resize'));
+    vi.advanceTimersByTime(200);
+    expect(rafCallbacks).toHaveLength(0);
+
+    dispose();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
 });

@@ -120,13 +120,22 @@ export function installFirefoxWebGLGuard(): () => void {
     return () => {};
   }
 
+  const isChromium =
+    typeof navigator !== 'undefined' && /Chrome|Chromium|Edg\//i.test(navigator.userAgent);
+
+  // On Chromium, `dom-snapshot.ts` already verifies every external image, SVG,
+  // canvas, and video with `isClean()` before drawing, and Chromium does not suffer
+  // from Firefox's Expanded Principal 2D-clean/WebGL2-tainted mismatch. Skipping the
+  // `drawImage` prototype patch avoids redundant GPU->CPU `getImageData` stalls on
+  // connected canvases (such as TahoeSilkCanvas) and every snapshot draw.
+  if (isChromium) {
+    return () => {};
+  }
+
   const verdicts = new WeakMap<object, Verdict>();
   // Detached offscreen canvases (e.g. liquid-glass scratch/page/around canvases)
   // that have passed verification stay clean because this guard blocks tainting draws.
   const verifiedDetachedCanvases = new WeakSet<HTMLCanvasElement>();
-
-  const isChromium =
-    typeof navigator !== 'undefined' && /Chrome|Chromium|Edg\//i.test(navigator.userAgent);
 
   let probeCanvas2d: HTMLCanvasElement | null = null;
   let probeCtx2d: CanvasRenderingContext2D | null = null;
@@ -146,7 +155,6 @@ export function installFirefoxWebGLGuard(): () => void {
   };
 
   const ensureGlProbe = (): WebGL2RenderingContext | null => {
-    if (isChromium) return null;
     if (glProbe && typeof glProbe.isContextLost === 'function' && glProbe.isContextLost()) {
       glProbe = null;
       glProbeTex = null;

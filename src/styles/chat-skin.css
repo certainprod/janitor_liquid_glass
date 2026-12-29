@@ -7,68 +7,20 @@
  *   html[data-lg-jai="on"][data-lg-route="chat"]
  */
 
-/* Design tokens (`--lg-*`) are defined once in src/styles/design-primitives.css */
-html[data-lg-jai="on"] {
-  font-family: var(--lg-font-sans);
-}
-
-html[data-lg-jai="on"] body,
-html[data-lg-jai="on"] button,
-html[data-lg-jai="on"] input,
-html[data-lg-jai="on"] textarea,
-html[data-lg-jai="on"] select,
-html[data-lg-jai="on"] [class*="_headerContainer_"],
-html[data-lg-jai="on"] [class*="_panel_rum1c_"],
-html[data-lg-jai="on"] [class*="_panel_"][class*="_docs_"],
-html[data-lg-jai="on"] [class*="_panel_rum1c_"] .custom-select__single-value,
-html[data-lg-jai="on"] [class*="_panel_rum1c_"] .custom-select__option,
-html[data-lg-jai="on"] [class*="_panel_rum1c_"] .custom-select__placeholder,
-html[data-lg-jai="on"] [class*="_panelSliderLabel_"],
-html[data-lg-jai="on"] [class*="_formFieldLabel_"],
-html[data-lg-jai="on"] [class*="_priceChip_13y95_"],
-html[data-lg-jai="on"] [class*="_tagline_13y95_"] {
+/* Design tokens (`--lg-*`) and global SF Pro typography live in src/styles/design-primitives.css */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] .custom-select__single-value,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] .custom-select__option,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] .custom-select__placeholder,
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panelSliderLabel_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_formFieldLabel_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_priceChip_13y95_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_tagline_13y95_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_menuList_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionPanel_"] {
   font-family: var(--lg-font-sans) !important;
-}
-html[data-lg-jai="on"] [class*="_menuList_"],
-html[data-lg-jai="on"] [class*="_accordionPanel_"],
-html[data-lg-jai="on"] [role="dialog"],
-html[data-lg-jai="on"] [role="menu"] {
-  font-family: var(--lg-font-sans) !important;
-}
-
-html[data-lg-jai="on"] h1,
-html[data-lg-jai="on"] h2,
-html[data-lg-jai="on"] h3,
-html[data-lg-jai="on"] h4 {
-  font-family: var(--lg-font-display) !important;
-  letter-spacing: -0.014em;
-}
-
-html[data-lg-jai="on"] code,
-html[data-lg-jai="on"] pre {
-  font-family: var(--lg-font-mono) !important;
-}
-
-html[data-lg-jai="on"] kbd {
-  font-family: var(--lg-font-sans) !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.01em !important;
-}
-
-/* Search bar shortcut badge: display "Ctrl + K" in SF Pro */
-html[data-lg-jai="on"] header kbd {
-  font-size: 0 !important;
-  letter-spacing: 0 !important;
-  white-space: nowrap !important;
-}
-
-html[data-lg-jai="on"] header kbd::after {
-  content: "Ctrl + K";
-  font-family: var(--lg-font-sans) !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.01em !important;
-  line-height: 1 !important;
 }
 
 /* Apply Apple font to chat message prose by default without overriding an explicit custom font choice */
@@ -2352,17 +2304,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] ::-webkit-scrollbar-track {
   }
 }
 
-/* Keep overlay root below native modals/dialogs (strict z-index budget) */
-[data-lg-overlay-root] {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-}
-
-[data-lg-overlay-root] [data-lg-interactive] {
-  pointer-events: auto;
-}
+/* Overlay root positioning lives in src/styles/overlay.css so it applies on all routes */
 
 /* Chat width presets: widen both _messagesMain_ (which clamps the virtualized list)
  * and the composer dock together so cards and input always align. */
@@ -2589,38 +2531,6 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-hidden="true
 
 html[data-lg-jai="on"][data-lg-route="chat"] [data-lg-chat-settings-active="true"] [class*="_footer_rum1c_"] {
   display: none !important;
-}
-
-/* Clean macOS-style range slider used in Liquid Glass settings */
-.lg-chat-range {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 4px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.2);
-  outline: none;
-}
-
-.lg-chat-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 1px solid rgba(10, 132, 255, 0.55);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-  cursor: pointer;
-}
-
-.lg-chat-range::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 1px solid rgba(10, 132, 255, 0.55);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-  cursor: pointer;
 }
 
 /* ============================================================

@@ -118,6 +118,11 @@ function prefersReducedMotion(): boolean {
 
 function isElementVisible(el: HTMLElement): boolean {
   if (!el.isConnected) return false;
+  // Cheap class check before calling getComputedStyle/getBoundingClientRect
+  const cls = typeof el.className === 'string' ? el.className : '';
+  if (cls.includes('_menuList_') && !cls.includes('_open_')) {
+    return false;
+  }
   const style = getComputedStyle(el);
   if (style.display === 'none' || style.visibility === 'hidden') {
     return false;
@@ -126,8 +131,8 @@ function isElementVisible(el: HTMLElement): boolean {
   if (style.opacity === '0' && !hasOwnRunningAnimation(el)) {
     return false;
   }
-  const cls = typeof el.className === 'string' ? el.className : '';
-  if (cls.includes('_menuList_') && !cls.includes('_open_')) {
+  const rect = el.getBoundingClientRect();
+  if (rect.width < 40 || rect.height < 40) {
     return false;
   }
   // Check ancestors up to 8 levels for opacity: 0 / visibility: hidden (e.g. Chakra Popper wrappers)
@@ -142,8 +147,7 @@ function isElementVisible(el: HTMLElement): boolean {
       return false;
     }
   }
-  const rect = el.getBoundingClientRect();
-  return rect.width >= 40 && rect.height >= 40;
+  return true;
 }
 
 function playEntryAnimation(el: HTMLElement, slideY: number, centeredX: boolean): void {
@@ -268,7 +272,8 @@ function spawnExitGhost(
 
 export function installPopupExitAnimator(): () => void {
   const tracked = new Map<HTMLElement, TrackedPopup>();
-  const pendingRafs = new Set<number>();
+  const pendingRefresh = new Map<HTMLElement, boolean>();
+  let refreshRafId: number | null = null;
   const ghostTimers = new Set<number>();
   let disposed = false;
 
@@ -312,6 +317,18 @@ export function installPopupExitAnimator(): () => void {
     existing.wasVisible = visible;
   };
 
+  const flushPendingRefresh = () => {
+    refreshRafId = null;
+    if (disposed || pendingRefresh.size === 0) return;
+    const items = Array.from(pendingRefresh.entries());
+    pendingRefresh.clear();
+    for (const [el, animateEntry] of items) {
+      if (el.isConnected) {
+        updateTrackedState(el, animateEntry, false);
+      }
+    }
+  };
+
   const registerElement = (
     rawEl: HTMLElement,
     animateEntry: boolean,
@@ -322,13 +339,11 @@ export function installPopupExitAnimator(): () => void {
     const el = resolvePopupElement(rawEl);
     if (isIgnoredElement(el)) return;
     updateTrackedState(el, animateEntry, allowHideExit, removedChildren);
-    const rafId = requestAnimationFrame(() => {
-      pendingRafs.delete(rafId);
-      if (!disposed) {
-        updateTrackedState(el, animateEntry, false);
-      }
-    });
-    pendingRafs.add(rafId);
+    const prevAllow = pendingRefresh.get(el) ?? false;
+    pendingRefresh.set(el, prevAllow || animateEntry);
+    if (refreshRafId === null) {
+      refreshRafId = requestAnimationFrame(flushPendingRefresh);
+    }
   };
 
   const scanNode = (node: Node) => {
@@ -344,20 +359,23 @@ export function installPopupExitAnimator(): () => void {
       .forEach((el) => registerElement(el, true));
   };
 
-  const refreshAll = () => {
+  const refreshVisible = () => {
     if (tracked.size === 0) return;
-    for (const el of Array.from(tracked.keys())) {
+    for (const [el, info] of Array.from(tracked.entries())) {
       if (!el.isConnected) {
         tracked.delete(el);
         continue;
       }
+      // Only re-measure popups that are currently visible (avoids 9x getComputedStyle
+      // per hidden Chakra popover on every unrelated click across the page).
+      if (!info.wasVisible) continue;
       updateTrackedState(el, false, false);
     }
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Escape') {
-      refreshAll();
+      refreshVisible();
     }
   };
 
@@ -459,18 +477,19 @@ export function installPopupExitAnimator(): () => void {
     attributes: true,
     attributeFilter: ['class', 'style', 'data-state', 'data-open', 'aria-hidden', 'aria-expanded', 'hidden'],
   });
-  window.addEventListener('pointerdown', refreshAll, true);
+  window.addEventListener('pointerdown', refreshVisible, true);
   window.addEventListener('keydown', onKeyDown, true);
 
   return () => {
     disposed = true;
     observer.disconnect();
-    window.removeEventListener('pointerdown', refreshAll, true);
+    window.removeEventListener('pointerdown', refreshVisible, true);
     window.removeEventListener('keydown', onKeyDown, true);
-    for (const rafId of pendingRafs) {
-      cancelAnimationFrame(rafId);
+    if (refreshRafId !== null) {
+      cancelAnimationFrame(refreshRafId);
+      refreshRafId = null;
     }
-    pendingRafs.clear();
+    pendingRefresh.clear();
     for (const timerId of ghostTimers) {
       window.clearTimeout(timerId);
     }

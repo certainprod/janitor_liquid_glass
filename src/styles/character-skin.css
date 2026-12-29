@@ -546,96 +546,11 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [
   }
 }
 
-/* Persona Picker Modal (`Search personas...`, persona rows, `+ New persona`, `Done`) */
+/* Persona Picker Modal (`_modal_4i2wy_`) shared rules live in src/styles/design-primitives.css */
 html[data-lg-jai="on"][data-lg-route="character"] .chakra-modal__overlay {
   background: rgba(8, 10, 16, 0.56) !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
-}
-
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] {
-  background: rgba(18, 22, 34, 0.72) !important;
-  backdrop-filter: blur(28px) saturate(1.85) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(1.85) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  border-radius: 26px 26px 0 0 !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 24px 64px rgba(0, 0, 0, 0.52) !important;
-  font-family: var(--lg-font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif) !important;
-}
-
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_handle_4i2wy_"] {
-  background: rgba(255, 255, 255, 0.28) !important;
-}
-
-/* Primary pink-magenta buttons (`+ New persona`, `Done`) -> Apple System Blue (#0A84FF) */
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] :is(button[class*="_createBtn_y5n6g_"], button[class*="_saveButton_1l5g1_"], button[class*="_btnPrimary_1fl1d_"]) {
-  background: var(--lg-accent) !important;
-  background-image: none !important;
-  border: 1px solid rgba(120, 186, 255, 0.5) !important;
-  border-radius: 9999px !important;
-  color: #ffffff !important;
-  font-weight: 600 !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    0 6px 18px rgba(10, 132, 255, 0.34) !important;
-  transition: background-color 160ms ease, transform 140ms ease, box-shadow 160ms ease !important;
-}
-
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] :is(button[class*="_createBtn_y5n6g_"], button[class*="_saveButton_1l5g1_"], button[class*="_btnPrimary_1fl1d_"]):hover {
-  background: var(--lg-accent-hover) !important;
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 8px 22px rgba(10, 132, 255, 0.44) !important;
-}
-
-/* Persona rows & active selection */
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_row_1l5g1_"] {
-  border-radius: 16px !important;
-  border: 1px solid transparent !important;
-  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
-}
-
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_row_1l5g1_"]:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
-}
-
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_rowSelected_1l5g1_"],
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_pickerRowActive_y5n6g_"] {
-  background: rgba(255, 255, 255, 0.11) !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
-}
-
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_rowAvatar_1l5g1_"] {
-  border-radius: 12px !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-}
-
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] :is([class*="_rowDefaultBadge_1l5g1_"], [class*="_rowPronouns_1l5g1_"]) {
-  border-radius: 9999px !important;
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  color: rgba(255, 255, 255, 0.78) !important;
-  padding: 1px 8px !important;
-}
-
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_createRow_y5n6g_"] {
-  border-radius: 14px !important;
-  border: 1px solid transparent !important;
-  transition: background-color 160ms ease, border-color 160ms ease !important;
-}
-
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_createRow_y5n6g_"]:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
-}
-
-html[data-lg-jai="on"] [class*="_modal_4i2wy_"] [class*="_footer_4i2wy_"] {
-  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 /* Persona Picker Modal (`Search personas...` — style OUTER wrapper, keep inner input transparent) */

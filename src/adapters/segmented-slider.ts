@@ -180,15 +180,44 @@ function resolveActiveElement(host: HTMLElement, entry: HostEntry): HTMLElement 
   return activeEl;
 }
 
+export interface SegmentedSliderOptions {
+  /**
+   * Defer the initial host discovery & layout measurement to the next animation frame
+   * so mounting right after root attribute changes never triggers synchronous forced reflows
+   * and lets WebGL bridges mark `[data-lg-replaced]` in the same frame first.
+   */
+  deferInitial?: boolean;
+}
+
+interface HostMeasurement {
+  host: HTMLElement;
+  entry: HostEntry;
+  visible: boolean;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 /**
  * Adds a spring-animated Liquid Glass sliding pill behind the active item of
  * segmented controls and vertical navigation menus on JanitorAI (Home/For you,
  * All/Limited Only, Trending/Popular/..., 24hrs/Weekly, Profile tabs, Sidebar nav).
  */
-export function installSegmentedSliders(): () => void {
+export function installSegmentedSliders(options: SegmentedSliderOptions = {}): () => void {
   if (typeof document === 'undefined' || typeof window === 'undefined') {
     return () => undefined;
   }
+
+  const motionQuery =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+  let reducedMotion = motionQuery?.matches ?? prefersReducedMotion();
+  const onMotionChange = (e: MediaQueryListEvent) => {
+    reducedMotion = e.matches;
+  };
+  motionQuery?.addEventListener?.('change', onMotionChange);
 
   const hosts = new Map<HTMLElement, HostEntry>();
   const dirtyHosts = new Set<HTMLElement>();
@@ -200,74 +229,99 @@ export function installSegmentedSliders(): () => void {
   let resizeObserver: ResizeObserver | null = null;
   let disposed = false;
 
-  const positionHost = (host: HTMLElement, entry: HostEntry) => {
-    const activeEl = resolveActiveElement(host, entry);
-    if (!activeEl) {
-      if (entry.lastVisible || !entry.positioned) {
-        entry.thumb.style.opacity = '0';
-        entry.lastVisible = false;
+  /**
+   * Strictly separates layout reads (`getBoundingClientRect`) from style writes
+   * across all target hosts so N segmented controls trigger at most ONE browser
+   * layout instead of 2N interleaved forced reflows (and zero synchronous `offsetWidth`).
+   */
+  const positionBatch = (batch: Array<[HTMLElement, HostEntry]>) => {
+    if (batch.length === 0) return;
+
+    // Phase 1: Pure READ pass (single layout for all hosts)
+    const measurements: HostMeasurement[] = [];
+    for (const [host, entry] of batch) {
+      const activeEl = resolveActiveElement(host, entry);
+      if (!activeEl) {
+        measurements.push({ host, entry, visible: false, x: 0, y: 0, w: 0, h: 0 });
+        continue;
       }
-      return;
-    }
-
-    const hostRect = host.getBoundingClientRect();
-    const activeRect = activeEl.getBoundingClientRect();
-    if (activeRect.width <= 0 || activeRect.height <= 0) {
-      if (entry.lastVisible || !entry.positioned) {
-        entry.thumb.style.opacity = '0';
-        entry.lastVisible = false;
+      const hostRect = host.getBoundingClientRect();
+      const activeRect = activeEl.getBoundingClientRect();
+      if (activeRect.width <= 0 || activeRect.height <= 0) {
+        measurements.push({ host, entry, visible: false, x: 0, y: 0, w: 0, h: 0 });
+        continue;
       }
-      return;
+      measurements.push({
+        host,
+        entry,
+        visible: true,
+        x: activeRect.left - hostRect.left - host.clientLeft + host.scrollLeft,
+        y: activeRect.top - hostRect.top - host.clientTop + host.scrollTop,
+        w: activeRect.width,
+        h: activeRect.height,
+      });
     }
 
-    const x = activeRect.left - hostRect.left - host.clientLeft + host.scrollLeft;
-    const y = activeRect.top - hostRect.top - host.clientTop + host.scrollTop;
-    const w = activeRect.width;
-    const h = activeRect.height;
+    // Phase 2: Pure WRITE pass
+    const reduced = reducedMotion;
+    for (const m of measurements) {
+      const { host, entry } = m;
+      if (!m.visible) {
+        if (entry.lastVisible || !entry.positioned) {
+          if (entry.positioned) {
+            entry.thumb.style.transition = reduced ? 'none' : '';
+          }
+          entry.thumb.style.opacity = '0';
+          entry.lastVisible = false;
+        }
+        continue;
+      }
 
-    if (
-      entry.positioned &&
-      entry.lastVisible &&
-      Math.abs(x - entry.lastX) < 0.25 &&
-      Math.abs(y - entry.lastY) < 0.25 &&
-      Math.abs(w - entry.lastW) < 0.25 &&
-      Math.abs(h - entry.lastH) < 0.25
-    ) {
-      return;
-    }
+      if (
+        entry.positioned &&
+        entry.lastVisible &&
+        Math.abs(m.x - entry.lastX) < 0.25 &&
+        Math.abs(m.y - entry.lastY) < 0.25 &&
+        Math.abs(m.w - entry.lastW) < 0.25 &&
+        Math.abs(m.h - entry.lastH) < 0.25
+      ) {
+        continue;
+      }
 
-    const reduced = prefersReducedMotion();
-    if (!entry.positioned) {
-      entry.thumb.style.transition = 'none';
-      entry.thumb.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      entry.thumb.style.width = `${w.toFixed(1)}px`;
-      entry.thumb.style.height = `${h.toFixed(1)}px`;
+      const transform = `translate3d(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px, 0)`;
+      const width = `${m.w.toFixed(1)}px`;
+      const height = `${m.h.toFixed(1)}px`;
+
+      if (!entry.positioned) {
+        // Keep `transition: none` for the initial paint so the pill never flies in
+        // from (0,0) without forcing a synchronous `offsetWidth` reflow; subsequent
+        // updates clear `transition` back to the stylesheet spring before moving.
+        entry.thumb.style.transition = 'none';
+        entry.thumb.style.transform = transform;
+        entry.thumb.style.width = width;
+        entry.thumb.style.height = height;
+        entry.thumb.style.opacity = '1';
+        entry.positioned = true;
+        entry.lastX = m.x;
+        entry.lastY = m.y;
+        entry.lastW = m.w;
+        entry.lastH = m.h;
+        entry.lastVisible = true;
+        host.setAttribute(READY_ATTR, 'true');
+        continue;
+      }
+
+      entry.thumb.style.transition = reduced ? 'none' : '';
+      entry.thumb.style.transform = transform;
+      entry.thumb.style.width = width;
+      entry.thumb.style.height = height;
       entry.thumb.style.opacity = '1';
-      if (!reduced) {
-        // Force layout before enabling spring transition so initial paint never flies in from (0,0).
-        void entry.thumb.offsetWidth;
-        entry.thumb.style.transition = '';
-      }
-      entry.positioned = true;
-      entry.lastX = x;
-      entry.lastY = y;
-      entry.lastW = w;
-      entry.lastH = h;
+      entry.lastX = m.x;
+      entry.lastY = m.y;
+      entry.lastW = m.w;
+      entry.lastH = m.h;
       entry.lastVisible = true;
-      host.setAttribute(READY_ATTR, 'true');
-      return;
     }
-
-    entry.thumb.style.transition = reduced ? 'none' : '';
-    entry.thumb.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-    entry.thumb.style.width = `${w.toFixed(1)}px`;
-    entry.thumb.style.height = `${h.toFixed(1)}px`;
-    entry.thumb.style.opacity = '1';
-    entry.lastX = x;
-    entry.lastY = y;
-    entry.lastW = w;
-    entry.lastH = h;
-    entry.lastVisible = true;
   };
 
   const detachHost = (host: HTMLElement, entry: HostEntry) => {
@@ -341,14 +395,21 @@ export function installSegmentedSliders(): () => void {
 
   const discoverAndSync = () => {
     pruneDetached();
+    // Phase 0: Register all newly discovered hosts first (DOM writes only)
+    const batch: Array<[HTMLElement, HostEntry]> = [];
+    const seen = new Set<HTMLElement>();
     for (const spec of SLIDER_SPECS) {
       document.querySelectorAll<HTMLElement>(spec.containerSelector).forEach((host) => {
+        if (seen.has(host)) return;
         const entry = registerHost(host, spec);
         if (entry) {
-          positionHost(host, entry);
+          seen.add(host);
+          batch.push([host, entry]);
         }
       });
     }
+    // Phase 1 & 2: Single batched layout read + write pass across all hosts
+    positionBatch(batch);
   };
 
   const flush = () => {
@@ -371,6 +432,7 @@ export function installSegmentedSliders(): () => void {
     if (dirtyHosts.size === 0) return;
     const toUpdate = Array.from(dirtyHosts);
     dirtyHosts.clear();
+    const batch: Array<[HTMLElement, HostEntry]> = [];
     for (const host of toUpdate) {
       if (!host.isConnected) {
         resizeObserver?.unobserve(host);
@@ -383,13 +445,14 @@ export function installSegmentedSliders(): () => void {
           detachHost(host, entry);
           continue;
         }
-        positionHost(host, entry);
+        batch.push([host, entry]);
       }
     }
+    positionBatch(batch);
   };
 
   const scheduleFlush = () => {
-    if (disposed) return;
+    if (disposed || typeof window === 'undefined') return;
     if (rafId === null) {
       rafId = window.requestAnimationFrame(flush);
     }
@@ -449,6 +512,7 @@ export function installSegmentedSliders(): () => void {
           }
           continue;
         }
+        if (hosts.size === 0) continue;
         // Fast-path: only react to attribute changes inside an already-tracked slider host.
         const host = target.closest<HTMLElement>(`[${HOST_ATTR}]`);
         if (host && hosts.has(host)) {
@@ -500,7 +564,12 @@ export function installSegmentedSliders(): () => void {
     }
   });
 
-  discoverAndSync();
+  if (options.deferInitial) {
+    needsDiscovery = true;
+    scheduleFlush();
+  } else {
+    discoverAndSync();
+  }
 
   mutationObserver.observe(document.body, {
     childList: true,
@@ -568,6 +637,7 @@ export function installSegmentedSliders(): () => void {
 
   return () => {
     disposed = true;
+    motionQuery?.removeEventListener?.('change', onMotionChange);
     mutationObserver.disconnect();
     resizeObserver?.disconnect();
     document.removeEventListener('click', onInteraction, true);

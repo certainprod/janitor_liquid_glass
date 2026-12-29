@@ -50,6 +50,18 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Keep overlay root below native modals/dialogs across all routes (strict z-index budget) */
+[data-lg-overlay-root] {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+[data-lg-overlay-root] [data-lg-interactive] {
+  pointer-events: auto;
+}
+
 /* Hidden native settings section when Liquid Glass tab is active in /profile-settings */
 [data-lg-settings-hidden="true"] {
   display: none !important;

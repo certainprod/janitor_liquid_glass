@@ -8,15 +8,15 @@
 
 ## 1. Архитектура слоёв и порядок каскада
 
-Все стили подключаются в [`src/shell/mount-shell.tsx`](../src/shell/mount-shell.tsx) строго в следующем порядке:
+Базовый оверлей (`src/styles/overlay.css`) подключается статически в [`src/shell/mount-shell.tsx`](../src/shell/mount-shell.tsx), а базовые токены и маршрутные скины подключаются лениво через `RouteStyleManager` ([`src/shell/route-styles.ts`](../src/shell/route-styles.ts), `document.adoptedStyleSheets` с фолбэком на `<style>`) строго в следующем порядке:
 
-1. **`src/styles/overlay.css`** — Tailwind CSS v4 (без Preflight), мини-ресет внутри `[data-lg-overlay-root]` / `[data-lg-portal-slot]`, стили WebGL2-порталов и плавающего дока.
-2. **`src/styles/design-primitives.css`** — **базовый семантический слой**: единый набор CSS-переменных `--lg-*` и низкоспецифичные (`html[data-lg-jai="on"] :where(...)`, специфичность `(0, 1, 1)`) примитивы для всех стандартных HTML/ARIA-элементов. Перебивает одиночные классы JanitorAI `(0, 1, 0)`, но уступает route-скинам `(0, 2, 1)+`.
-3. **Route-скины** — точечная геометрия и маппинг конкретных разделов:
+1. **`src/styles/overlay.css`** — Tailwind CSS v4 (без Preflight), мини-ресет и фиксированный контейнер `[data-lg-overlay-root]`, стили WebGL2-порталов и плавающего дока.
+2. **`src/styles/design-primitives.css`** — **базовый семантический слой**: единый набор CSS-переменных `--lg-*`, низкоспецифичные (`html[data-lg-jai="on"] :where(...)`, специфичность `(0, 1, 1)`) примитивы и кросс-маршрутные глобальные правила. Перебивает одиночные классы JanitorAI `(0, 1, 0)`, но уступает route-скинам `(0, 2, 1)+`.
+3. **Route-скины** (активируются только на соответствующем маршруте) — точечная геометрия и маппинг конкретных разделов:
    - `src/styles/chat-skin.css` (`[data-lg-route="chat"]`)
    - `src/styles/character-skin.css` (`[data-lg-route="character"]`)
-   - `src/styles/site-skin.css` (`:not([data-lg-route="chat"]):not([data-lg-route="character"])`)
-4. **`src/styles/mobile-skin.css`** — адаптация под iOS Safari / узкие вьюпорты (`safe-area-inset-*`, `100dvh`, `font-size: max(16px, 1em)`, 60fps бюджет размытия).
+   - `src/styles/site/{shared,workspace,catalog,profile,scripts}.css` (агрегированы в `src/styles/site-skin.css`, монтируются выборочно под маршрут)
+4. **`src/styles/mobile-skin.css`** — адаптация под iOS Safari / узкие вьюпорты (`<= 960px` или touch-mobile: `safe-area-inset-*`, `100dvh`, `font-size: max(16px, 1em)`, 60fps бюджет размытия).
 
 ### Состояния на `<html>`
 
