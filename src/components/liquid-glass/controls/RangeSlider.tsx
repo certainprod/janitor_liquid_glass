@@ -111,6 +111,7 @@ export function RangeSlider({
     height: (MARGIN.top + MARGIN.bottom) * unit,
     unit,
     cursorLight: true,
+    hasForeground: false,
     step(dt, reduced) {
       const s = sim.current
       const pressTarget = s.pressed ? 1 : 0

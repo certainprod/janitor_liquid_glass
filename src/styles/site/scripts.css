@@ -842,6 +842,12 @@ html[data-lg-jai="on"][data-lg-route="scripts"] button[class*="_tabEnclosedSm_7r
   border-bottom-color: transparent !important;
 }
 
+html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_tablistEnclosed_7ragp_"][data-lg-slider-ready="true"] button[class*="_tabEnclosedSm_7ragp_"][aria-selected="true"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
 html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_codeMirrorWrapper_1te9m_"] {
   border-radius: 14px !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
@@ -1146,6 +1152,10 @@ html[data-lg-jai="on"][data-lg-route="scripts"] button[class*="_tab_ghfyg_"][cla
   border-radius: 9999px !important;
 }
 
+html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_tabs_ghfyg_"][data-lg-slider-ready="true"] button[class*="_tab_ghfyg_"][class*="_activeTab_ghfyg_"]::after {
+  display: none !important;
+}
+
 html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_content_1ogtt_"] {
   min-width: 0 !important;
   box-sizing: border-box !important;
@@ -1175,7 +1185,7 @@ html[data-lg-jai="on"][data-lg-route="scripts"] :is([role="tooltip"], .chakra-to
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
   border: 1px solid rgba(10, 132, 255, 0.45) !important;
-  border-radius: 9999px !important;
+  border-radius: 14px !important;
   color: rgba(255, 255, 255, 0.94) !important;
 }
 
@@ -1196,6 +1206,13 @@ html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_tabs_ghfyg_"][data-lg-
   border-radius: 10px !important;
   background: rgba(10, 132, 255, 0.14) !important;
   border: 1px solid rgba(10, 132, 255, 0.34) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_tablistEnclosed_7ragp_"][data-lg-slider-ready="true"] > .lg-sliding-thumb {
+  border-radius: 10px 10px 0 0 !important;
+  background: rgba(10, 132, 255, 0.16) !important;
+  border: 1px solid rgba(10, 132, 255, 0.48) !important;
+  border-bottom-color: transparent !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="scripts"] [class*="_viewToggle_b9f6y_"][data-lg-slider-ready="true"] button[class*="_active_b9f6y_"] {

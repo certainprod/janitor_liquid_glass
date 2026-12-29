@@ -234,9 +234,13 @@ function SmoothSlider({
     }
   }, []);
 
-  useEffect(() => () => {
-    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-  }, []);
+  useEffect(() => {
+    window.addEventListener('pagehide', flush);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      flush();
+    };
+  }, [flush]);
 
   const scheduleEmit = (next: number) => {
     pendingRef.current = next;
@@ -339,19 +343,22 @@ export function App() {
   const [updateResult, setUpdateResult] = useState<UpdateCheckResult | null>(null);
   const [justReset, setJustReset] = useState(false);
   const resetTimerRef = useRef<number | null>(null);
+  const revRef = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
     const unsubscribe = subscribeSettings((next) => {
       if (!cancelled) {
+        revRef.current += 1;
         setSettings(next);
         setLoaded(true);
       }
     });
 
+    const loadRev = revRef.current;
     loadSettings()
       .then((s) => {
-        if (!cancelled) {
+        if (!cancelled && revRef.current === loadRev) {
           setSettings(s);
           setLoaded(true);
         }
@@ -372,18 +379,29 @@ export function App() {
 
   const update = useCallback(
     (patch: Partial<Omit<ExtensionSettings, 'schemaVersion'>>) => {
+      const writeRev = ++revRef.current;
       setSettings((prev) => ({ ...prev, ...patch }));
-      saveSettings(patch).then(setSettings, (error: unknown) => {
-        console.warn('[JanitorAI Liquid Glass] Failed to save settings in popup:', error);
-      });
+      saveSettings(patch).then(
+        (saved) => {
+          if (revRef.current === writeRev) {
+            setSettings(saved);
+          }
+        },
+        (error: unknown) => {
+          console.warn('[JanitorAI Liquid Glass] Failed to save settings in popup:', error);
+        },
+      );
     },
     [],
   );
 
   const handleReset = useCallback(() => {
+    const resetRev = ++revRef.current;
     resetSettings().then(
       (next) => {
-        setSettings(next);
+        if (revRef.current === resetRev) {
+          setSettings(next);
+        }
         setJustReset(true);
         if (resetTimerRef.current !== null) {
           window.clearTimeout(resetTimerRef.current);
@@ -410,9 +428,10 @@ export function App() {
       setUpdateResult(
         ok
           ? {
-              status: 'up_to_date',
+              status: 'update_available',
               currentVersion: getCurrentVersion(),
               latestVersion: getCurrentVersion(),
+              downloadUrl: '',
             }
           : {
               status: 'unconfigured',

@@ -27,14 +27,14 @@ const PRESERVED_ACRONYMS = new Set([
   'PR', 'HR', 'ID', 'IQ', 'UN', 'EU', 'WWI', 'WWII', 'MLM', 'WLW',
   'BL', 'GL', 'NB', 'PTSD', 'ADHD', 'OCD', 'MD', 'NYPD', 'LAPD', 'MI6',
   'KGB', 'USSR', 'NATO', 'NASA', 'AFAB', 'AMAB', 'BDSM', 'DND', 'TLDR',
-  'ASAP', 'TBA', 'TBD', 'DIY', 'SOS', 'ATM', 'CEO',
+  'ASAP', 'TBA', 'TBD', 'DIY', 'SOS', 'ATM',
 ]);
 
 const MINOR_WORDS = new Set([
   'a', 'an', 'the', 'and', 'but', 'or', 'nor', 'for', 'yet', 'so',
   'at', 'by', 'from', 'in', 'into', 'of', 'on', 'onto', 'out', 'over',
   'per', 'to', 'up', 'via', 'with', 'as', 'is', 'are', 'was', 'were',
-  'be', 'been', 'am', 'of', 'vs',
+  'be', 'been', 'am', 'vs',
 ]);
 
 const ROMAN_NUMERAL_RE = /^(?:I{2,3}|IV|VI{0,3}|IX|XI{0,3}|XIV|XV|XVI{0,3}|XIX|XX)$/;
@@ -220,6 +220,11 @@ export function installTitleNormalizer(): () => void {
     if (disposed) return;
     const targets = Array.from(pendingTargets);
     pendingTargets.clear();
+
+    // Prune detached Text nodes so infinite scroll/SPA navigation cannot retain subtrees.
+    for (const node of trackedNodes) {
+      if (!node.isConnected) trackedNodes.delete(node);
+    }
 
     isMutating = true;
     try {

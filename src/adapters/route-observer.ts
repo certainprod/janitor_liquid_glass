@@ -43,6 +43,7 @@ export function classifyRoute(pathname: string): JanitorRoute {
   }
   if (
     normalized.startsWith('/create_character') ||
+    normalized.startsWith('/edit_character') ||
     normalized.startsWith('/characters/new') ||
     normalized.startsWith('/characters/create')
   ) {

@@ -330,7 +330,9 @@ export function installChatStreaming(): () => void {
         activeComposer = found;
         if (activeComposer) {
           composerObserver = new MutationObserver(scheduleSync);
-          composerObserver.observe(activeComposer, {
+          const watchRoot =
+            activeComposer.closest<HTMLElement>('[class*="_chatInputContainer_"]') ?? activeComposer;
+          composerObserver.observe(watchRoot, {
             childList: true,
             subtree: true,
             attributes: true,
@@ -384,7 +386,9 @@ export function installChatStreaming(): () => void {
       if (isOverlayElement(m.target instanceof Element ? m.target : m.target.parentElement)) {
         continue;
       }
-      if (activeComposer.contains(m.target)) {
+      const watchRoot =
+        activeComposer.closest<HTMLElement>('[class*="_chatInputContainer_"]') ?? activeComposer;
+      if (watchRoot.contains(m.target)) {
         scheduleSync();
         return;
       }

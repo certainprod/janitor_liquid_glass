@@ -64,7 +64,12 @@ function BridgedChatActionButton({ nativeButton }: { nativeButton: HTMLElement }
   const [state, setState] = useState(readState);
 
   useEffect(() => {
-    const sync = () => setState(readState());
+    const sync = () => {
+      const next = readState();
+      setState((prev) =>
+        prev.label === next.label && prev.disabled === next.disabled ? prev : next,
+      );
+    };
     sync();
     const mo = new MutationObserver(sync);
     mo.observe(nativeButton, {
@@ -116,7 +121,12 @@ function BridgedCharacterActions({
   const [labels, setLabels] = useState(readLabels);
 
   useEffect(() => {
-    const sync = () => setLabels(readLabels());
+    const sync = () => {
+      const next = readLabels();
+      setLabels((prev) =>
+        prev.block === next.block && prev.report === next.report ? prev : next,
+      );
+    };
     sync();
     const mo = new MutationObserver(sync);
     mo.observe(blockEl, { childList: true, subtree: true, characterData: true });
@@ -136,7 +146,6 @@ function BridgedCharacterActions({
       material="clear"
       tint={0.05}
       className="!text-white"
-      style={{ '--glass-tint': '#ffffff' } as React.CSSProperties}
     >
       <GlassButtonGroupItem
         onClick={() => clickNative(blockEl)}
@@ -178,7 +187,14 @@ function BridgedGlassButton({
   const [state, setState] = useState(readState);
 
   useEffect(() => {
-    const sync = () => setState(readState());
+    const sync = () => {
+      const next = readState();
+      setState((prev) =>
+        prev.text === next.text && prev.disabled === next.disabled && prev.isReply === next.isReply
+          ? prev
+          : next,
+      );
+    };
     sync();
     const mo = new MutationObserver(sync);
     mo.observe(nativeButton, {
@@ -272,7 +288,9 @@ export function CharacterControlsBridge() {
         .forEach((btn) => {
           if (btn.closest(`[${SLOT_ATTR}]`) || registry.has(btn)) return;
           const text = (btn.textContent ?? '').replace(/\s+/g, ' ').trim();
-          if (!/^Post (comment|reply)$/i.test(text)) return;
+          if (!/^(?:Post (?:comment|reply)|Отправить(?: комментарий| ответ)?|Опубликовать|Ответить)$/i.test(text)) {
+            return;
+          }
           btn.setAttribute(REPLACED_ATTR, 'true');
           const slot = createSlotAfter(btn, 'char-post-btn');
           registry.set(btn, {
@@ -289,10 +307,49 @@ export function CharacterControlsBridge() {
       }
     };
 
+    const IGNORED_MUTATION_SELECTOR =
+      '.pp-cc-wrapper, [data-lg-exit-ghost], [data-lg-overlay-root], [role="tooltip"], .chakra-tooltip__content';
+
     const scheduleScan = (mutations?: MutationRecord[]) => {
       if (mutations && mutations.length > 0) {
-        const hasRelevant = mutations.some((m) => !isInsideBridgeOverlay(m.target));
-        if (!hasRelevant) return;
+        let relevant = false;
+        for (const m of mutations) {
+          if (isInsideBridgeOverlay(m.target)) continue;
+          if (
+            m.target instanceof Element &&
+            (m.target.matches(IGNORED_MUTATION_SELECTOR) ||
+              m.target.closest(IGNORED_MUTATION_SELECTOR))
+          ) {
+            continue;
+          }
+          if (m.removedNodes.length > 0 && registry.size > 0) {
+            for (const node of m.removedNodes) {
+              if (
+                node instanceof HTMLElement &&
+                !node.matches(IGNORED_MUTATION_SELECTOR) &&
+                !node.closest(IGNORED_MUTATION_SELECTOR)
+              ) {
+                relevant = true;
+                break;
+              }
+            }
+            if (relevant) break;
+          }
+          for (const node of m.addedNodes) {
+            if (!(node instanceof HTMLElement)) continue;
+            if (node.hasAttribute(SLOT_ATTR)) continue;
+            if (
+              node.matches(IGNORED_MUTATION_SELECTOR) ||
+              node.closest(IGNORED_MUTATION_SELECTOR)
+            ) {
+              continue;
+            }
+            relevant = true;
+            break;
+          }
+          if (relevant) break;
+        }
+        if (!relevant) return;
       }
       if (rafId !== null) return;
       rafId = requestAnimationFrame(scan);

@@ -212,4 +212,73 @@ describe('CatalogControlsBridge & GlassShellRoot WebGL routing', () => {
     expect(periodToggle.hasAttribute('data-lg-replaced')).toBe(false);
     expect(document.querySelector('[data-lg-portal-slot]')).toBeNull();
   });
+
+  it('syncs data-lg-panel-open and data-lg-peek-open in Lite mode, ignores non-drawer dialogs, and cleans up on unmount', async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    const rafQueue: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafQueue.push(cb);
+      return rafQueue.length;
+    });
+    const flushRaf = () => {
+      while (rafQueue.length > 0) rafQueue.shift()!(performance.now());
+    };
+
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = ReactDOM.createRoot(host);
+
+    act(() => {
+      root!.render(
+        <GlassShellRoot
+          settings={{ ...DEFAULT_SETTINGS, renderMode: 'lite' }}
+          route="chat"
+          onUpdate={() => undefined}
+        />,
+      );
+    });
+
+    expect(document.documentElement.hasAttribute('data-lg-panel-open')).toBe(false);
+    expect(document.documentElement.hasAttribute('data-lg-peek-open')).toBe(false);
+
+    // Non-drawer popover/dialog must NOT trigger data-lg-panel-open
+    const popoverDialog = document.createElement('div');
+    popoverDialog.setAttribute('role', 'dialog');
+    document.body.appendChild(popoverDialog);
+    await Promise.resolve();
+    flushRaf();
+    expect(document.documentElement.hasAttribute('data-lg-panel-open')).toBe(false);
+
+    // Side drawer and peek card dynamically mount and set root flags
+    const panel = document.createElement('div');
+    panel.className = '_panel_rum1c_1';
+    const peek = document.createElement('div');
+    peek.className = '_peekWrapper_1';
+    document.body.append(panel, peek);
+    await Promise.resolve();
+    flushRaf();
+    expect(document.documentElement.getAttribute('data-lg-panel-open')).toBe('true');
+    expect(document.documentElement.getAttribute('data-lg-peek-open')).toBe('true');
+
+    // Removing them clears both flags even when no bridged controls existed
+    panel.remove();
+    peek.remove();
+    await Promise.resolve();
+    flushRaf();
+    expect(document.documentElement.hasAttribute('data-lg-panel-open')).toBe(false);
+    expect(document.documentElement.hasAttribute('data-lg-peek-open')).toBe(false);
+
+    // Re-add and verify unmount cleanup removes flags
+    document.body.append(panel, peek);
+    await Promise.resolve();
+    flushRaf();
+    expect(document.documentElement.getAttribute('data-lg-panel-open')).toBe('true');
+
+    act(() => {
+      root!.unmount();
+    });
+    root = null;
+    expect(document.documentElement.hasAttribute('data-lg-panel-open')).toBe(false);
+    expect(document.documentElement.hasAttribute('data-lg-peek-open')).toBe(false);
+  });
 });

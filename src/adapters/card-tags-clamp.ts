@@ -16,6 +16,8 @@ const MORE_ATTR = 'data-lg-tag-more';
 const TITLE_CLIPPED_ATTR = 'data-lg-title-clipped';
 const DESC_EMPTY_ATTR = 'data-lg-desc-empty';
 const DESC_CLIPPED_ATTR = 'data-lg-desc-clipped';
+const DESC_MEDIA_ATTR = 'data-lg-desc-media';
+const DESC_MEDIA_SELECTOR = 'img, picture, video';
 const ROW_TOLERANCE_PX = 3;
 const RESIZE_DEBOUNCE_MS = 120;
 
@@ -138,18 +140,28 @@ export function syncCardTitleState(title: HTMLElement): void {
 }
 
 /**
- * Marks a card description container with `data-lg-desc-empty` when it has no
- * visible text (even if it holds an empty `<p></p>`) or `data-lg-desc-clipped`
- * when its content overflows the 3-line CSS clamp box.
+ * Marks a card description container with:
+ * - `data-lg-desc-media` when it has no text but contains an inline image/video banner.
+ * - `data-lg-desc-empty` when it has neither text nor media (even if it holds `<p></p>`).
+ * - `data-lg-desc-clipped` when its text content overflows the CSS clamp box.
  */
 export function syncCardDescriptionState(desc: HTMLElement): void {
   const hasText = (desc.textContent ?? '').trim().length > 0;
   if (!hasText) {
+    const hasMedia = desc.querySelector(DESC_MEDIA_SELECTOR) !== null;
+    if (hasMedia) {
+      desc.setAttribute(DESC_MEDIA_ATTR, 'true');
+      desc.removeAttribute(DESC_EMPTY_ATTR);
+      desc.removeAttribute(DESC_CLIPPED_ATTR);
+      return;
+    }
+    desc.removeAttribute(DESC_MEDIA_ATTR);
     desc.setAttribute(DESC_EMPTY_ATTR, 'true');
     desc.removeAttribute(DESC_CLIPPED_ATTR);
     return;
   }
 
+  desc.removeAttribute(DESC_MEDIA_ATTR);
   desc.removeAttribute(DESC_EMPTY_ATTR);
   const clipped = desc.clientHeight > 0 && desc.scrollHeight > desc.clientHeight + 2;
   if (clipped) {
@@ -190,8 +202,13 @@ function processCard(card: HTMLElement): void {
   let naturalDescLines = 0;
   if (desc) {
     desc.style.removeProperty(DESC_LINES_VAR);
-    isDescEmpty = (desc.textContent ?? '').trim().length === 0;
-    if (!isDescEmpty) {
+    const hasText = (desc.textContent ?? '').trim().length > 0;
+    const hasMedia = !hasText && desc.querySelector(DESC_MEDIA_SELECTOR) !== null;
+    isDescEmpty = !hasText && !hasMedia;
+    if (hasMedia) {
+      naturalDescLines = DEFAULT_CARD_DESC_LINES;
+    } else if (hasText) {
+      desc.removeAttribute(DESC_MEDIA_ATTR);
       naturalDescLines = measureNaturalDescLines(desc);
     }
   }
@@ -324,10 +341,11 @@ export function installCardTagsClamp(): () => void {
       el.removeAttribute(TITLE_CLIPPED_ATTR);
     });
     document
-      .querySelectorAll<HTMLElement>(`[${DESC_EMPTY_ATTR}], [${DESC_CLIPPED_ATTR}]`)
+      .querySelectorAll<HTMLElement>(`[${DESC_EMPTY_ATTR}], [${DESC_CLIPPED_ATTR}], [${DESC_MEDIA_ATTR}]`)
       .forEach((el) => {
         el.removeAttribute(DESC_EMPTY_ATTR);
         el.removeAttribute(DESC_CLIPPED_ATTR);
+        el.removeAttribute(DESC_MEDIA_ATTR);
         el.style.removeProperty(DESC_LINES_VAR);
       });
     document.querySelectorAll<HTMLElement>(DESC_SELECTOR).forEach((el) => {

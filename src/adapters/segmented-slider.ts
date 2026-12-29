@@ -513,6 +513,8 @@ export function installSegmentedSliders(): () => void {
       'aria-pressed',
       'aria-checked',
       'checked',
+      'data-focus',
+      'data-active',
       'data-lg-replaced',
     ],
   });

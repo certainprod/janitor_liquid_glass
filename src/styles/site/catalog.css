@@ -354,7 +354,6 @@ html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_orderSelectAuth_rncsm_
   position: static !important;
   flex-shrink: 0 !important;
   overflow: visible !important;
-  z-index: 30 !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="catalog"] .jn-radio-filter,
@@ -563,6 +562,9 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 
 /* Rounded artwork frame with subtle specular rim, locked 1:1 aspect ratio, cheap dark placeholder during fast scroll (VIS-01) & smooth hover zoom */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper [class*="_avatarRatio_"] {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
   aspect-ratio: 1 / 1 !important;
   border-radius: 14px !important;
   overflow: hidden !important;
@@ -571,8 +573,13 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-avatar {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper [class*="_avatarRatio_"]::before {
+  padding-bottom: 100% !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-avatar, .pp-cc-avatar img, [class*="_avatarRatio_"] img) {
   border-radius: 13px !important;
+  filter: none !important;
   transition: transform 280ms var(--lg-ease-out) !important;
 }
 
@@ -582,7 +589,9 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 
 /* Floating frosted glass stats capsule — remove folded-corner clip-path on all cards (event cards keep their gradient/star palette) */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-ribbon {
+  display: block !important;
   position: absolute !important;
+  inset: 8px 8px auto auto !important;
   right: 8px !important;
   top: 8px !important;
   left: auto !important;
@@ -600,9 +609,15 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-ribbon-wrap {
+  position: static !important;
+  inset: auto !important;
   display: inline-flex !important;
+  flex-flow: row nowrap !important;
   align-items: center !important;
   gap: 4px !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
   padding: 3px 9px !important;
   border-radius: 9999px !important;
   clip-path: none !important;
@@ -627,6 +642,35 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   content: none !important;
 }
 
+/* Protect ribbon counters & icons from creator profile CSS overrides */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-chats, .pp-cc-chats-count, .pp-cc-public-chats, .pp-cc-public-chats-count) {
+  position: static !important;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  order: 0 !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  color: inherit !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-chats, .pp-cc-public-chats) svg {
+  display: inline-block !important;
+  visibility: visible !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-chats, .pp-cc-chats-count, .pp-cc-public-chats, .pp-cc-public-chats-count)::before,
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.pp-cc-chats, .pp-cc-chats-count, .pp-cc-public-chats, .pp-cc-public-chats-count)::after {
+  content: none !important;
+  display: none !important;
+}
+
 /* Keep inner card stack filling 100% height with uniform neutral glass (prevents creator CSS bottom-edge gaps & color clashes) */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) :is([class*="_stack_1lzk6_"], .profile-character-card-stack) {
   position: relative !important;
@@ -646,6 +690,14 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 
 /* Crisp neutral Apple-style card typography: unified left alignment, tight title-to-avatar rhythm, overflow-gated fade mask */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-name {
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  background: transparent !important;
+  background-image: none !important;
   color: rgba(255, 255, 255, 0.96) !important;
   font-size: 13.5px !important;
   font-weight: 600 !important;
@@ -653,6 +705,8 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   letter-spacing: -0.018em !important;
   font-family: var(--lg-font-display) !important;
   text-align: left !important;
+  text-shadow: none !important;
+  pointer-events: auto !important;
   padding: 1px 2px 0 !important;
   margin: 0 0 -2px 0 !important;
   white-space: nowrap !important;
@@ -675,6 +729,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-creator-name {
+  display: block !important;
   color: rgba(255, 255, 255, 0.56) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
@@ -687,15 +742,31 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 
 /* Strict Magazine Grid: uniform 3-line description slot across every card in a row */
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper [class*="_descriptionBox_"] {
+  position: static !important;
   flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
   margin: 0 !important;
+  padding: 0 8px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  overflow: visible !important;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description {
+  position: static !important;
   margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
   color: rgba(255, 255, 255, 0.78) !important;
   font-size: 12px !important;
   line-height: 1.42 !important;
+  height: auto !important;
   min-height: calc(var(--lg-card-desc-lines, 3) * 12px * 1.42) !important;
   max-height: calc(var(--lg-card-desc-lines, 3) * 12px * 1.42) !important;
   overflow: hidden !important;
@@ -717,9 +788,41 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   margin-bottom: 0 !important;
 }
 
-/* Hide inline banners/images & horizontal rules inside card descriptions so they never inflate row height */
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description :is(img, picture, figure, video, iframe, hr) {
+/* Hide inline banners/images & horizontal rules inside text descriptions so they never inflate row height */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description:not([data-lg-desc-media="true"]) :is(img, picture, figure, video, iframe, hr) {
   display: none !important;
+}
+
+/* Compact mini-banner for cards whose description contains only an image/video (no text) */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description[data-lg-desc-media="true"] {
+  display: block !important;
+  height: calc(var(--lg-card-desc-lines, 3) * 12px * 1.42) !important;
+  -webkit-line-clamp: unset !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description[data-lg-desc-media="true"] > :not(:has(img, picture, video)):not(img):not(picture):not(video),
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description[data-lg-desc-media="true"] :is(hr, br) {
+  display: none !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description[data-lg-desc-media="true"] :is(p, span, a, figure, picture, div):has(img, picture, video) {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-description[data-lg-desc-media="true"] :is(img, video) {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 25% !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 /* Soft bottom fade only on descriptions that actually overflow 3 lines */
@@ -940,6 +1043,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-tokens-count {
+  display: block !important;
   color: rgba(255, 255, 255, 0.54) !important;
   font-variant-numeric: tabular-nums !important;
   font-size: 11px !important;
@@ -1103,11 +1207,11 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, transparent 62%) !important;
   transform: translate3d(var(--lg-mx, -9999px), var(--lg-my, -9999px), 0) !important;
   transition: opacity 140ms ease !important;
-  will-change: transform, opacity;
 }
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper[data-lg-hover="true"]::after {
   opacity: 1 !important;
+  will-change: transform, opacity;
 }
 
 /* Overflow-visible carousel, published chat & script cards keep zero-transition radial spotlight */

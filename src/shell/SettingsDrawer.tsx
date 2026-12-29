@@ -320,6 +320,18 @@ export function SettingsPopover({ settings, route, onUpdate }: SettingsPopoverPr
     }, CLOSE_MS);
   }, []);
 
+  useEffect(() => {
+    const html = document.documentElement;
+    if (open) {
+      html.setAttribute('data-lg-settings-open', 'true');
+    } else {
+      html.removeAttribute('data-lg-settings-open');
+    }
+    return () => {
+      html.removeAttribute('data-lg-settings-open');
+    };
+  }, [open]);
+
   const togglePopover = () => {
     if (open) closePopover();
     else openPopover();

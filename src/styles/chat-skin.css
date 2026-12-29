@@ -18,8 +18,8 @@ html[data-lg-jai="on"] input,
 html[data-lg-jai="on"] textarea,
 html[data-lg-jai="on"] select,
 html[data-lg-jai="on"] [class*="_headerContainer_"],
-html[data-lg-jai="on"] [class*="_panel_rum1c_"] :not([style*="font-family"]):not(code):not(pre),
-html[data-lg-jai="on"] [class*="_panel_"][class*="_docs_"] :not([style*="font-family"]):not(code):not(pre),
+html[data-lg-jai="on"] [class*="_panel_rum1c_"],
+html[data-lg-jai="on"] [class*="_panel_"][class*="_docs_"],
 html[data-lg-jai="on"] [class*="_panel_rum1c_"] .custom-select__single-value,
 html[data-lg-jai="on"] [class*="_panel_rum1c_"] .custom-select__option,
 html[data-lg-jai="on"] [class*="_panel_rum1c_"] .custom-select__placeholder,
@@ -434,11 +434,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] [class
 /* When the side drawer/panel is open or the viewport is medium-width, anchor the bot title
  * strictly between Back (left) and "используется janitor" + menu (right) to avoid collisions. */
 @media (min-width: 641px) {
-  html[data-lg-jai="on"][data-lg-route="chat"]:has(
-    [class*="_panel_rum1c_"],
-    [class*="_panel_"][class*="_docs_"],
-    [class*="_dockedPanel_"]
-  ) [class*="_headerContainer_"] [class*="_customDivider_"] {
+  html[data-lg-jai="on"][data-lg-route="chat"][data-lg-panel-open="true"] [class*="_headerContainer_"] [class*="_customDivider_"] {
     left: 104px !important;
     right: 236px !important;
     transform: translateY(-50%) !important;
@@ -864,9 +860,9 @@ html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button[
 /* Native floating menus, popovers, persona/slash command lists & Thinking level popover.
  * Matched 1:1 to GlassSelect popup tokens (`glass-select.tsx` + `overlay.css`).
  * Excludes our own overlay and portaled liquid-glass popups so they are not repainted. */
-html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *) {
   border-radius: 24px !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   background-color: rgba(14, 18, 28, 0.78) !important;
@@ -877,19 +873,26 @@ html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"]:not([data-lg-overla
     0 20px 52px rgba(0, 0, 0, 0.48) !important;
   color: rgba(255, 255, 255, 0.94) !important;
   font-family: var(--lg-font-sans) !important;
+}
+
+/* Only animate popovers/menus — never overwrite transform: translate(-50%, -50%) on centered modals */
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *) {
   transform-origin: bottom left !important;
   animation: lg-jai-menu-pop 340ms var(--lg-ease-out) both !important;
 }
 
 /* Match GlassSelect's p-1.5 inner inset strictly on list/menu containers (never squish dialog padding) */
-html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *) {
   padding: 6px !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-material="tinted"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *) {
   background-color: rgba(10, 13, 22, 0.9) !important;
 }
 
@@ -1093,10 +1096,10 @@ html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper[style*="vis
   pointer-events: none !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *) {
   animation: none !important;
   opacity: 1 !important;
   transform: translateY(0) scale(1) !important;
@@ -1105,14 +1108,14 @@ html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper [role="dial
     transform 320ms var(--lg-ease-out) !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility: hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility:hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility: hidden"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility:hidden"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility: hidden"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility:hidden"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper[style*="visibility: hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper[style*="visibility:hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility: hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility:hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility: hidden"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility:hidden"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility: hidden"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement][style*="visibility:hidden"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper[style*="visibility: hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper[style*="visibility:hidden"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *) {
   opacity: 0 !important;
   transform: translateY(18px) scale(0.94) !important;
   transition:
@@ -1122,15 +1125,15 @@ html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper[style*="vis
 
 /* Radix UI Popovers / Menus (e.g. Thinking button): Radix Presence keeps the node mounted
  * while a CSS animation is running on `[data-state="closed"]`. */
-html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [data-radix-popper-content-wrapper] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *) {
   transform-origin: var(--radix-popover-content-transform-origin, bottom center) !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"][data-state="closed"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"][data-state="closed"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"][data-state="closed"]:not([data-lg-overlay-root] *):not([data-glass-popup]) {
+html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"][data-state="closed"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"][data-state="closed"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"][data-state="closed"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *) {
   animation: lg-jai-menu-exit 200ms cubic-bezier(0.4, 0, 1, 1) both !important;
   pointer-events: none !important;
 }
@@ -1310,6 +1313,23 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"]
   padding: 0 !important;
 }
 
+/* Keep JanitorAI's unsaved-changes badge (`1` + dot) in flex flow instead of overlapping Customize */
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_headerRight_"],
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] [class*="_headerRight_"] {
+  position: static !important;
+  inset: auto !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 24px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin-left: 8px !important;
+  padding: 0 2px !important;
+  pointer-events: none !important;
+}
+
 /* Soften inner sections inside Settings / Memory / Customize — One-Layer Rule matching main page.
  * Intentionally NO backdrop-filter on inner cards so dropdowns never get trapped.
  * Excludes `_card_13y95_` (janitor+ promo banner) which gets its own clean standalone card styling below. */
@@ -1331,10 +1351,10 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"]
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
 }
 
-/* Primary Save pill button in panel footer */
+/* Primary Save pill button in panel footer (leave secondary/cancel/reset buttons uncolored) */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_footer_"] button[class*="_save"],
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_footer_"] button[class*="_primary"],
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_footer_"] button:not(:disabled) {
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] [class*="_footer_"] button[type="submit"]:not(:disabled) {
   border-radius: 9999px !important;
   border: 1px solid rgba(120, 186, 255, 0.45) !important;
   background-color: var(--lg-accent) !important;
@@ -1365,15 +1385,16 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"]
   z-index: 20;
 }
 
+/* Anti-flicker: no nested backdrop-filter inside already-blurred _panel_rum1c_ / _docs_ panels */
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"] .custom-select__menu,
 html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"] .custom-select__menu {
   z-index: 50 !important;
-  background-color: rgba(12, 16, 26, 0.92) !important;
+  background-color: rgba(12, 16, 26, 0.95) !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   border-radius: 14px !important;
   overflow: hidden !important;
-  backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.8) !important;
-  -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(1.8) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 14px 34px rgba(0, 0, 0, 0.48) !important;
@@ -1406,6 +1427,411 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"]
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   border-radius: 14px !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Native macOS Tahoe grouped disclosure rows inside Settings & Customize (no WebGL pill flattening) */
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_docsInstructionRow_"] {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  background: transparent !important;
+  padding: 2px 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) button[class*="_docsInstructionButton_"] {
+  width: 100% !important;
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 9px 12px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-family: var(--lg-font-sans) !important;
+  cursor: pointer !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) button[class*="_docsInstructionButton_"]:hover,
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) button[class*="_docsInstructionButton_"]:focus-visible {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  outline: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) button[class*="_docsInstructionButton_"]:active {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Standalone Generation controls disclosure row gets its own subtle smoked Tahoe card */
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_generationControlsDisclosure_"] button[class*="_docsInstructionButton_"] {
+  padding: 11px 14px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_generationControlsDisclosure_"] button[class*="_docsInstructionButton_"]:hover {
+  background: rgba(255, 255, 255, 0.085) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_docsInstructionMain_"] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_docsInstructionLabel_"] {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_docsInstructionDetail_"] {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  color: rgba(255, 255, 255, 0.56) !important;
+  font-variant-numeric: tabular-nums !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_docsInstructionSummaryWrap_"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_docsInstructionSummary_"] {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_docsInstructionSummaryMuted_"] {
+  color: rgba(255, 255, 255, 0.44) !important;
+  font-weight: 400 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_docsInstructionChevron_"] {
+  color: rgba(255, 255, 255, 0.38) !important;
+  flex-shrink: 0 !important;
+  transition: transform 140ms ease, color 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) button[class*="_docsInstructionButton_"]:hover [class*="_docsInstructionChevron_"] {
+  color: rgba(255, 255, 255, 0.72) !important;
+  transform: translateX(2px) !important;
+}
+
+/* Native Customize color swatch disclosure rows */
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) button[class*="_colorToggleButton_"] {
+  width: 100% !important;
+  min-height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 8px 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) button[class*="_colorToggleButton_"]:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_colorPreview_"] {
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_toggleIcon_"] {
+  color: rgba(255, 255, 255, 0.48) !important;
+  font-size: 10px !important;
+}
+
+/* Memory tab: stack Auto summary buttons flush left at equal full width (cancel row margin-left) */
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_docsMemoryActions_"] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_docsMemoryActions_"] [data-lg-portal-slot="chat-button"] {
+  display: block !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_docsMemoryActions_"] [data-lg-portal-slot="chat-button"] button,
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_docsMemoryActions_"] [data-lg-portal-slot="chat-button"] [data-glass-host] {
+  width: 100% !important;
+  justify-content: center !important;
+}
+
+/* Unified vertical Tahoe layout for ALL sliders & Text settings (Font size / Font family / Background) */
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_panelSlider_"] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin-block: 6px !important;
+  overflow: visible !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_panelSliderHeader_"] {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_panelSliderLabel_"],
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_formFieldLabel_"] {
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  margin: 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_panelSliderValue_"] {
+  width: 62px !important;
+  min-width: 62px !important;
+  max-width: 62px !important;
+  flex: 0 0 62px !important;
+  height: 26px !important;
+  padding: 0 8px !important;
+  text-align: center !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_formGroup_"] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin-block: 10px 6px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_formGroup_"] + [data-lg-portal-slot="chat-button"],
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_formGroup_"] + [data-lg-replaced="true"] + [data-lg-portal-slot="chat-button"] {
+  margin-top: 10px !important;
+  margin-left: 0 !important;
+  align-self: flex-start !important;
+}
+
+/* Custom prompt sub-view: Tahoe selection card, blue accent check & glass "+ New" pill */
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_promptPickerChoices_"] {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_row_17sx6_"] {
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  padding: 12px 14px !important;
+  transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_row_17sx6_"]:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_rowActive_17sx6_"] {
+  background: rgba(10, 132, 255, 0.14) !important;
+  border-color: rgba(10, 132, 255, 0.44) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_rowCheck_17sx6_"],
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_rowCheck_17sx6_"] svg {
+  color: var(--lg-accent-text) !important;
+  stroke: var(--lg-accent-text) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_rowName_17sx6_"] {
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_rowPreview_17sx6_"],
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_promptPickerEmpty_"],
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_viewIntro_"] {
+  font-family: var(--lg-font-sans) !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_promptPickerHeading_"] {
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) button[class*="_action_17sx6_"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 30px !important;
+  padding: 0 12px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) button[class*="_action_17sx6_"]:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+}
+
+/* Forbidden words sub-view: macOS Tahoe pill token field */
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_forbiddenInputWrap_"] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 10px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_forbiddenInputWrap_"]:focus-within {
+  border-color: rgba(10, 132, 255, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.18) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_forbiddenTag_"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 4px 5px 4px 11px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.085) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) button[class*="_forbiddenTagRemove_"] {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 0 !important;
+  color: rgba(255, 255, 255, 0.68) !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) button[class*="_forbiddenTagRemove_"]:hover {
+  background: rgba(255, 69, 58, 0.28) !important;
+  color: #ffb4af !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) input[class*="_forbiddenInlineInput_"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 4px 6px !important;
+  min-width: 96px !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 12.5px !important;
+}
+
+/* Prefill, Memory & Themes toggle rows: clean rhythm & hairline dividers */
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_thinkingToggleBar_"] {
+  padding-block: 10px !important;
+  gap: 12px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) [class*="_thinkingToggleBar_"] + [class*="_thinkingToggleBar_"] {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) textarea[class*="_formTextarea_"] {
+  padding: 12px 14px !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="chat"] :is([class*="_panel_rum1c_"], [class*="_panel_"][class*="_docs_"]) textarea[class*="_formTextarea_"]:focus {
+  border-color: rgba(10, 132, 255, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.18) !important;
+  outline: none !important;
 }
 
 /* Native / Chakra tooltips (e.g. "Only you can see this chat") */
@@ -1689,7 +2115,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"] 
     inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"]:has(textarea) button:not([class*="_botChoiceButton_"]) {
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"]:has(textarea) button:not([class*="_botChoiceButton_"]):not([class*="_controlPanelButton_"]):not([class*="_footerActionButton_"]) {
   border-radius: 9999px !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   background-color: rgba(255, 255, 255, 0.09) !important;
@@ -1895,9 +2321,9 @@ html[data-lg-jai="on"][data-lg-route="chat"] ::-webkit-scrollbar-track {
   html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"] button,
   html[data-lg-jai="on"][data-lg-route="chat"] header button,
   html[data-lg-jai="on"][data-lg-route="chat"] [class*="_headerContainer_"] button,
-  html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-  html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
-  html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]),
+  html[data-lg-jai="on"][data-lg-route="chat"] [role="menu"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+  html[data-lg-jai="on"][data-lg-route="chat"] [role="listbox"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
+  html[data-lg-jai="on"][data-lg-route="chat"] [role="dialog"]:not([data-lg-overlay-root] *):not([data-glass-popup]):not([data-glass-popup] *),
   html[data-lg-jai="on"][data-lg-route="chat"] [data-popper-placement],
   html[data-lg-jai="on"][data-lg-route="chat"] .chakra-popover__popper,
   html[data-lg-jai="on"][data-lg-route="chat"] [class*="_accordionPanel_"],
@@ -2332,7 +2758,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] [class*="_peekWrapper_"] button[cla
 }
 
 /* Give scroller bottom clearance above the floating peek card */
-html[data-lg-jai="on"][data-lg-route="chat"]:has([class*="_peekWrapper_"]) [class*="_scroller_"] {
+html[data-lg-jai="on"][data-lg-route="chat"][data-lg-peek-open="true"] [class*="_scroller_"] {
   padding-bottom: calc(132px + env(safe-area-inset-bottom)) !important;
 }
 

@@ -15,7 +15,7 @@ export default defineConfig({
   srcDir: 'src',
   publicDir: path.resolve(__dirname, './public'),
   modules: ['@wxt-dev/module-react'],
-  manifest: {
+  manifest: ({ browser }) => ({
     name: 'JanitorAI Liquid Glass',
     description: 'Liquid Glass UI overlay and adaptive macOS Tahoe skin for JanitorAI (Chrome, Firefox, Zen Browser).',
     version: BUILD_VERSION.split('.').slice(0, 3).join('.'),
@@ -38,20 +38,24 @@ export default defineConfig({
     },
     permissions: ['storage'],
     host_permissions: ['https://janitorai.com/*', 'https://*.janitorai.com/*'],
-    browser_specific_settings: {
-      gecko: {
-        id: 'liquid-glass@janitorai.local',
-        strict_min_version: '128.0',
-        data_collection_permissions: {
-          required: ['none'],
-        },
-        ...(FIREFOX_UPDATE_URL ? { update_url: FIREFOX_UPDATE_URL } : {}),
-      } as any,
-      gecko_android: {
-        strict_min_version: '128.0',
-      },
-    },
-  },
+    ...(browser === 'firefox'
+      ? {
+          browser_specific_settings: {
+            gecko: {
+              id: 'liquid-glass@janitorai.local',
+              strict_min_version: '128.0',
+              data_collection_permissions: {
+                required: ['none'],
+              },
+              ...(FIREFOX_UPDATE_URL ? { update_url: FIREFOX_UPDATE_URL } : {}),
+            } as any,
+            gecko_android: {
+              strict_min_version: '128.0',
+            },
+          },
+        }
+      : {}),
+  }),
   vite: () => ({
     // @tailwindcss/vite resolves against root vite types while wxt@0.19 bundles its own vite types
     plugins: [tailwindcss() as any],

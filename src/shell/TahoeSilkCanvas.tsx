@@ -97,7 +97,7 @@ const FRAME_INTERVAL_MS = 84; // ~12 fps cap for silky slow waves with minimal G
  * (no expensive fullscreen CSS blur pass over 20-40 catalog cards).
  * Auto-pauses on hidden tabs and renders a static frame on mobile, reduced motion, or Lite mode.
  */
-export function TahoeSilkCanvas() {
+export function TahoeSilkCanvas({ staticOnly: forceStatic = false }: { staticOnly?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -106,11 +106,11 @@ export function TahoeSilkCanvas() {
     const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) return;
 
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const isLite = document.documentElement.getAttribute('data-lg-mode') === 'lite';
+    const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    let reducedMotion = motionQuery?.matches ?? false;
     // Keep the backdrop static on mobile, reduced motion, or Lite mode so scrolling
     // and hovering catalog cards stays locked at 60+ fps.
-    const staticOnly = reducedMotion || isTouchMobile() || isLite;
+    const shouldStayStatic = () => reducedMotion || isTouchMobile() || forceStatic;
 
     const drawFrame = (tSec: number) => {
       // Base midnight gradient
@@ -157,7 +157,6 @@ export function TahoeSilkCanvas() {
 
     // Draw first frame immediately
     drawFrame(3.2);
-    if (staticOnly) return;
 
     let rafId: number | null = null;
     let lastRender = 0;
@@ -166,7 +165,7 @@ export function TahoeSilkCanvas() {
 
     const loop = (now: number) => {
       rafId = null;
-      if (document.hidden) return;
+      if (document.hidden || shouldStayStatic()) return;
       if (now - lastRender >= FRAME_INTERVAL_MS) {
         const dt = Math.min((now - lastTick) / 1000, 0.25);
         elapsedSec += dt;
@@ -178,7 +177,7 @@ export function TahoeSilkCanvas() {
     };
 
     const start = () => {
-      if (rafId !== null || document.hidden) return;
+      if (rafId !== null || document.hidden || shouldStayStatic()) return;
       lastTick = performance.now();
       rafId = requestAnimationFrame(loop);
     };
@@ -195,14 +194,22 @@ export function TahoeSilkCanvas() {
       else start();
     };
 
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      reducedMotion = e.matches;
+      if (shouldStayStatic()) stop();
+      else start();
+    };
+
     document.addEventListener('visibilitychange', onVisibility);
-    start();
+    motionQuery?.addEventListener?.('change', onMotionChange);
+    if (!shouldStayStatic()) start();
 
     return () => {
       document.removeEventListener('visibilitychange', onVisibility);
+      motionQuery?.removeEventListener?.('change', onMotionChange);
       stop();
     };
-  }, []);
+  }, [forceStatic]);
 
   return (
     <canvas

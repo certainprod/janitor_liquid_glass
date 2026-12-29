@@ -15,12 +15,17 @@
 [data-lg-portal-slot],
 [data-lg-portal-slot] *,
 [data-lg-portal-slot] *::before,
-[data-lg-portal-slot] *::after) {
+[data-lg-portal-slot] *::after,
+[data-lg-site-switch-slot],
+[data-lg-site-switch-slot] *,
+[data-lg-site-switch-slot] *::before,
+[data-lg-site-switch-slot] *::after) {
   box-sizing: border-box;
 }
 
 :where([data-lg-overlay-root] button,
-[data-lg-portal-slot] button) {
+[data-lg-portal-slot] button,
+[data-lg-site-switch-slot] button) {
   font: inherit;
   cursor: pointer;
   border: 0;
@@ -29,14 +34,16 @@
   appearance: none;
 }
 
-[data-lg-overlay-root] svg,
-[data-lg-portal-slot] svg {
+:where([data-lg-overlay-root] svg,
+[data-lg-portal-slot] svg,
+[data-lg-site-switch-slot] svg) {
   display: block;
   flex-shrink: 0;
 }
 
 [data-lg-overlay-root],
 [data-lg-portal-slot],
+[data-lg-site-switch-slot],
 [data-glass-popup] {
   font-family: var(--lg-font-sans, "SF Pro Text", "SF Pro Display", "SF Pro", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif);
   -webkit-font-smoothing: antialiased;
@@ -234,7 +241,7 @@
 [data-lg-portal-slot="select"] [data-glass-host],
 [data-lg-portal-slot="native-select"] [data-glass-host] {
   --glass-tint: rgba(16, 20, 32, 0.72);
-  height: 38px !important;
+  height: 40px !important;
   background-color: rgba(16, 20, 32, 0.62) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   color: rgba(255, 255, 255, 0.94) !important;
@@ -242,6 +249,26 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 4px 14px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* Match GlassSelect's own Tailwind h-12 trigger height to compact 40px Tahoe controls */
+[data-lg-portal-slot="select"] button[role="combobox"],
+[data-lg-portal-slot="native-select"] button[role="combobox"],
+[data-lg-portal-slot="select"] button[aria-haspopup="listbox"],
+[data-lg-portal-slot="native-select"] button[aria-haspopup="listbox"] {
+  height: 40px !important;
+  min-height: 40px !important;
+  font-size: 13.5px !important;
+}
+
+/* Keep empty/full-width GlassSelect wrapper free of max-w-64 / gap drift inside settings panels.
+ * Exclude [data-glass-popup] so portaled/fixed select menus keep their anchored trigger width
+ * instead of stretching to 100% of the viewport (950px+) and causing huge WebGL2 snapshots. */
+[data-lg-portal-slot="select"] > div:not([data-glass-popup]),
+[data-lg-portal-slot="native-select"] > div:not([data-glass-popup]) {
+  width: 100% !important;
+  max-width: 100% !important;
+  gap: 0 !important;
 }
 
 [data-lg-portal-slot="select"] [data-glass-host]:hover,
@@ -354,7 +381,8 @@ html[data-lg-material="tinted"] [data-lg-portal-slot="char-load-more"] [data-gla
 }
 
 /* Keep at least 8px between adjacent glass buttons so their bodies never melt together */
-[data-lg-portal-slot="chat-button"] + [data-lg-portal-slot="chat-button"] {
+[data-lg-portal-slot="chat-button"] + [data-lg-portal-slot="chat-button"],
+[data-lg-portal-slot="chat-button"] + [data-lg-replaced="true"] + [data-lg-portal-slot="chat-button"] {
   margin-left: 8px;
 }
 
@@ -364,6 +392,7 @@ html[data-lg-material="tinted"] [data-lg-portal-slot="char-load-more"] [data-gla
  *   WebGL2 refraction). Only apply a lightweight tint veil for Tinted material.
  * - When WebGL2 is unavailable (`[data-glass-off]`), render a clean frosted CSS fallback. */
 [data-glass-popup]:not([data-glass-off]) {
+  contain: style;
   background-color: rgba(18, 20, 28, 0.72) !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   box-shadow:
@@ -372,13 +401,18 @@ html[data-lg-material="tinted"] [data-lg-portal-slot="char-load-more"] [data-gla
   color: rgba(255, 255, 255, 0.94) !important;
 }
 
+[data-glass-popup] [role="listbox"] {
+  contain: layout style paint;
+}
+
 [data-glass-popup] [role="option"][data-highlighted] {
   background-color: rgba(255, 255, 255, 0.14) !important;
 }
 
 /* Suppress oversized magnified refraction canvas inside select popups on dark panels */
 [data-glass-popup][role="listbox"] > canvas,
-[data-glass-popup]:has([role="listbox"]) > canvas {
+[data-lg-portal-slot="select"] [data-glass-popup] > canvas,
+[data-lg-portal-slot="native-select"] [data-glass-popup] > canvas {
   opacity: 0.22 !important;
 }
 
@@ -1001,7 +1035,7 @@ html[data-lg-material="tinted"] .lg-settings-popover {
   }
 
   /* Fade out floating mobile tab bar while the iOS settings sheet is open */
-  html[data-lg-jai="on"]:has(.lg-settings-popover[data-state="open"]) :is(nav.pp-mnb-wrapper, nav[class*="_navWeb_"]) {
+  html[data-lg-jai="on"][data-lg-settings-open="true"] :is(nav.pp-mnb-wrapper, nav[class*="_navWeb_"]) {
     opacity: 0 !important;
     pointer-events: none !important;
   }
@@ -1112,16 +1146,15 @@ html[data-lg-jai="on"]:not([data-lg-route="plus"]) :is(
   [class*="_plusPromo_"],
   [class*="_plusUpsell_"],
   [class*="_plusNudge_"],
-  [class*="_slowReply_"]:has(a[href*="/plus"], button)
+  [class*="_slowReply_"]:has(a[href*="/plus"])
 ) {
   display: none !important;
 }
 
 /* Chat slow-reply upsell banner ("This reply is taking a while. ... Speed up responses →")
  * uses a starry nebula background layer alongside a /plus CTA link. */
-html[data-lg-jai="on"][data-lg-route="chat"] :is(div, section, aside):not([class*="_message"]):not([class*="_panel_"]):has(> img[src*="premium-nebula-bg"]),
-html[data-lg-jai="on"][data-lg-route="chat"] :is(div, section, aside):not([class*="_message"]):not([class*="_panel_"]):has(> [class*="_nebula_"]):has(a[href*="/plus"], button),
-html[data-lg-jai="on"][data-lg-route="chat"] [class*="_banner_"]:has(a[href*="/plus"]) {
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_banner_"]:has(a[href*="/plus"]),
+html[data-lg-jai="on"][data-lg-route="chat"] [class*="_nebula_"] {
   display: none !important;
 }
 

@@ -57,6 +57,20 @@ export function setNativeSelectValue(select: HTMLSelectElement, value: string): 
 const ACTIVE_CLASS_RE =
   /(?:^|[^a-z])(?:active|selected|checked)(?:$|[^a-z])|(?:Active|Selected|Checked)(?:$|[^a-z])/;
 
+const CSS_COLOR4_RE = /rgba?\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\s*\)/;
+const CSS_COLOR_LEGACY_RE = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/;
+
+export function parseColorLuminanceAlpha(bg: string): number {
+  const m = bg.match(CSS_COLOR_LEGACY_RE) ?? bg.match(CSS_COLOR4_RE);
+  if (!m) return 0;
+  const lum = (Number(m[1]) + Number(m[2]) + Number(m[3])) / 3;
+  let a = 1;
+  if (m[4] !== undefined) {
+    a = m[4].endsWith('%') ? Number(m[4].slice(0, -1)) / 100 : Number(m[4]);
+  }
+  return Number.isFinite(lum) && Number.isFinite(a) ? lum * a : 0;
+}
+
 export function isOptionActive(el: HTMLElement, siblings: HTMLElement[]): boolean {
   if (
     el.getAttribute('aria-selected') === 'true' ||
@@ -78,18 +92,11 @@ export function isOptionActive(el: HTMLElement, siblings: HTMLElement[]): boolea
 
   // Fallback for CSS-module segmented buttons where active pill has a lighter background
   if (siblings.length >= 2) {
-    const parseAlpha = (node: HTMLElement): number => {
-      const bg = getComputedStyle(node).backgroundColor;
-      const m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-      if (!m) return 0;
-      const lum = (Number(m[1]) + Number(m[2]) + Number(m[3])) / 3;
-      const a = m[4] === undefined ? 1 : Number(m[4]);
-      return lum * a;
-    };
-    const scores = siblings.map(parseAlpha);
+    const scores = siblings.map((node) => parseColorLuminanceAlpha(getComputedStyle(node).backgroundColor));
+    const idx = siblings.indexOf(el);
     const max = Math.max(...scores);
     const min = Math.min(...scores);
-    if (max - min > 8 && parseAlpha(el) === max) {
+    if (idx >= 0 && max - min > 8 && scores[idx] === max) {
       return true;
     }
   }
@@ -116,5 +123,9 @@ export function triggerNativeOption(el: HTMLElement): void {
 export function isInsideBridgeOverlay(node: Node | null): boolean {
   if (!node) return false;
   const el = node instanceof Element ? node : node.parentElement;
-  return Boolean(el?.closest(`[${SLOT_ATTR}], [data-lg-overlay-root]`));
+  return Boolean(
+    el?.closest(
+      `[${SLOT_ATTR}], [data-lg-site-switch-slot], [data-lg-site-backdrop-layer], [data-glass-popup], [data-lg-overlay-root]`,
+    ),
+  );
 }

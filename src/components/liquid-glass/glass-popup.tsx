@@ -350,6 +350,8 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
   /** The glass reads as light (dark text on it, a black hairline) or dark. */
   let lightTone = true
   let panelRadius = 24
+  /** Per-frame shape() cache so panelView.lens() reuses triggerView.lens()'s layout read without forcing a reflow after carry(). */
+  let frameShape: ReturnType<typeof shape> | undefined
 
   const isOpen = () => !!content && content.hasAttribute('data-open') && !content.hasAttribute('data-ending-style')
   // The closing popup leaves the moment the glass is back inside the trigger.
@@ -918,7 +920,9 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
           // Scrolling with the page, the glass keeps the same page behind it (as in GlassLayer): the
           // picture it has is still right. Not when something in it moves by itself, or is pinned to
           // the viewport (a sticky header) and touches the glass, now or when it was painted.
+          const needsRides = key !== page.key || page.scrolled
           const rides =
+            needsRides &&
             page.rigid &&
             page.size === `${target.width}:${target.height}` &&
             Math.abs(box.L - page.left + scrollX - page.sx) < 0.05 &&
@@ -1319,6 +1323,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       grow: 1,
       // The one place the springs advance; the popup's view reports the same answer.
       step: (dt, still) => {
+        frameShape = undefined
         // Turned by a key: this one frame takes the still path, which puts everything where it ends.
         const now = isOpen()
         const snap = still || (now !== wasOpen && byKey)
@@ -1329,7 +1334,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       },
       lens: (refresh) => {
         if (refresh) readColours()
-        const s = shape()
+        const s = (frameShape = shape())
         if (!s) return null
         carry(s)
         if (s.onPanel || (s.grow && s.parted && panelDrawn)) return null
@@ -1552,7 +1557,8 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       step: () => moving,
       lens: (refresh) => {
         if (refresh) readColours()
-        const s = shape()
+        const s = frameShape ?? shape()
+        frameShape = undefined
         if (!s?.c || (s.t < 0.004 && !isOpen())) {
           panelDrawn = false
           return null

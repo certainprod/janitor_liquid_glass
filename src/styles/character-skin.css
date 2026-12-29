@@ -294,7 +294,7 @@ html[data-lg-jai="on"][data-lg-route="character"] header :is(a[class*="_createBu
 
 /* Profile & generic dropdown menus — refined Apple Liquid Glass sheet */
 html[data-lg-jai="on"][data-lg-route="character"] .chakra-menu__menu-list,
-html[data-lg-jai="on"][data-lg-route="character"] [role="menu"] {
+html[data-lg-jai="on"][data-lg-route="character"] [role="menu"]:not([data-glass-popup]):not([data-glass-popup] *) {
   min-width: 228px !important;
   padding: 8px !important;
   display: flex !important;
@@ -314,7 +314,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [role="menu"] {
 }
 
 html[data-lg-jai="on"][data-lg-route="character"][data-lg-material="tinted"] .chakra-menu__menu-list,
-html[data-lg-jai="on"][data-lg-route="character"][data-lg-material="tinted"] [role="menu"] {
+html[data-lg-jai="on"][data-lg-route="character"][data-lg-material="tinted"] [role="menu"]:not([data-glass-popup]):not([data-glass-popup] *) {
   background: rgba(10, 12, 18, 0.78) !important;
   border-color: rgba(255, 255, 255, 0.18) !important;
 }
@@ -323,7 +323,7 @@ html[data-lg-jai="on"][data-lg-route="character"][data-lg-material="tinted"] [ro
 html[data-lg-jai="on"][data-lg-route="character"] .chakra-popover__content,
 html[data-lg-jai="on"][data-lg-route="character"] .chakra-modal__content,
 html[data-lg-jai="on"][data-lg-route="character"] [role="alertdialog"],
-html[data-lg-jai="on"][data-lg-route="character"] [role="dialog"]:not([data-glass-popup]) {
+html[data-lg-jai="on"][data-lg-route="character"] [role="dialog"]:not([data-glass-popup]):not([data-glass-popup] *) {
   background: rgba(16, 20, 30, 0.86) !important;
   backdrop-filter: blur(28px) saturate(1.9) !important;
   -webkit-backdrop-filter: blur(28px) saturate(1.9) !important;
@@ -427,8 +427,9 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-modal__content, [r
     0 6px 18px rgba(255, 69, 58, 0.32) !important;
 }
 
-/* Brand header (`janitor+`) & group dividers inside dropdown menu */
-html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :first-child:not([role="menuitem"]):not(a):not(button) {
+/* Brand header (`janitor+`) & group dividers inside dropdown menu (survives prepended .lg-sliding-thumb) */
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :first-child:not(.lg-sliding-thumb):not([role="menuitem"]):not(a):not(button),
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > .lg-sliding-thumb + :not([role="menuitem"]):not(a):not(button) {
   padding: 10px 14px 10px !important;
   margin-bottom: 4px !important;
   background: transparent !important;
@@ -475,12 +476,19 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [
 }
 
 /* Preserve natural size of the `janitor+` brand logo SVG in the menu header */
-html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :first-child svg {
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :first-child:not(.lg-sliding-thumb) svg,
+html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > .lg-sliding-thumb + * svg {
   width: auto !important;
   height: auto !important;
   max-height: 26px !important;
   opacity: 1 !important;
   transform: none !important;
+}
+
+/* Suppress static hover fill when the gliding .lg-sliding-thumb owns the highlight */
+html[data-lg-jai="on"][data-lg-route="character"] .pp-top-bar-app-menu-list[data-lg-slider-ready="true"] :is(.chakra-menu__menuitem, [role="menuitem"]):is(:hover, [data-focus]) {
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menuitem, [role="menuitem"]):hover,
@@ -503,14 +511,14 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menuitem, [r
   background: rgba(255, 255, 255, 0.18) !important;
 }
 
-/* Destructive last row (`Log out`) gets subtle red glass pill on hover */
-html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):last-of-type {
+/* Destructive last row (`Log out`) inside top-bar account menu only (avoid reddening comment menus) */
+html[data-lg-jai="on"][data-lg-route="character"] .pp-top-bar-app-menu-list > :is(.chakra-menu__menuitem, [role="menuitem"]):last-child {
   margin-top: 2px !important;
   color: rgba(255, 118, 128, 0.94) !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):last-of-type:hover,
-html[data-lg-jai="on"][data-lg-route="character"] :is(.chakra-menu__menu-list, [role="menu"]) > :is(.chakra-menu__menuitem, [role="menuitem"]):last-of-type[data-focus] {
+html[data-lg-jai="on"][data-lg-route="character"] .pp-top-bar-app-menu-list > :is(.chakra-menu__menuitem, [role="menuitem"]):last-child:hover,
+html[data-lg-jai="on"][data-lg-route="character"] .pp-top-bar-app-menu-list > :is(.chakra-menu__menuitem, [role="menuitem"]):last-child[data-focus] {
   background: rgba(255, 78, 96, 0.16) !important;
   box-shadow: inset 0 1px 0 rgba(255, 148, 158, 0.26) !important;
   color: #ff9aa3 !important;
@@ -868,8 +876,11 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordi
   border-color: var(--lg-border-strong) !important;
 }
 
-/* Strip ALL native inner borders/fills/gradients/pseudo-elements inside accordion headers */
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] *:not([role="region"]):not([role="region"] *):not(.chakra-collapse):not(.chakra-collapse *):not([class*="panel" i]):not([class*="panel" i] *):not([class*="content" i]):not([class*="content" i] *):not([class*="body" i]):not([class*="body" i] *):not(pre):not(pre *):not(code):not(code *):not(svg):not(svg *) {
+/* Strip native inner borders/fills/gradients/pseudo-elements on accordion headers only
+ * (targeted direct header descendants instead of universal `*` with 18 negations).
+ * Wrapped in :where() so button:focus-visible outline below always wins. */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] > :where(h1, h2, h3, h4, button, div:first-child:not([role="region"]):not(.chakra-collapse)),
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] > :where(h1, h2, h3, h4, button) :where(button, span, div) {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -878,8 +889,8 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordi
   outline: none !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] *:not([role="region"]):not([role="region"] *):not(.chakra-collapse):not(.chakra-collapse *)::before,
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] *:not([role="region"]):not([role="region"] *):not(.chakra-collapse):not(.chakra-collapse *)::after {
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] > :where(h1, h2, h3, h4, button)::before,
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] > :where(h1, h2, h3, h4, button)::after {
   background: transparent !important;
   background-image: none !important;
   border: none !important;
@@ -925,12 +936,10 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordi
   cursor: default !important;
 }
 
-/* Smooth fade+unblur reveal matching GlassAccordion (`ANSWER`) */
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] [role="region"] > *,
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] .chakra-collapse > * {
-  transition:
-    opacity 300ms var(--lg-ease-out),
-    filter 300ms var(--lg-ease-out);
+/* Compositor-only reveal is driven by details-animator.ts WAAPI (no CSS filter transition) */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] [role="region"],
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoAccordionItem_"] .chakra-collapse {
+  contain: layout style;
 }
 
 /* ============================================================================

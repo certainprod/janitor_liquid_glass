@@ -132,7 +132,21 @@ function BridgedCatalogTabs({
   const [state, setState] = useState(readState);
 
   useEffect(() => {
-    const sync = () => setState(readState());
+    const sync = () => {
+      const next = readState();
+      setState((prev) =>
+        prev.active === next.active &&
+        prev.options.length === next.options.length &&
+        prev.options.every(
+          (o, i) =>
+            o.value === next.options[i]?.value &&
+            o.label === next.options[i]?.label &&
+            o.el === next.options[i]?.el,
+        )
+          ? prev
+          : next,
+      );
+    };
     sync();
 
     const mo = new MutationObserver(sync);
@@ -216,8 +230,10 @@ export function CatalogControlsBridge() {
           ) {
             return;
           }
-          const items = el.querySelectorAll<HTMLElement>(spec.itemSelector);
-          if (items.length < 2) return;
+          const labeledItems = Array.from(el.querySelectorAll<HTMLElement>(spec.itemSelector)).filter(
+            (item) => readCatalogLabel(item, spec.kind).length > 0,
+          );
+          if (labeledItems.length < 2) return;
 
           el.setAttribute(REPLACED_ATTR, 'true');
           const slot = createSlotAfter(el, spec.kind);
@@ -242,8 +258,22 @@ export function CatalogControlsBridge() {
         for (const m of mutations) {
           if (isInsideBridgeOverlay(m.target)) continue;
           if (m.removedNodes.length > 0 && registry.size > 0) {
-            relevant = true;
-            break;
+            let hasRelevantRemoval = false;
+            for (const node of m.removedNodes) {
+              if (!(node instanceof HTMLElement)) continue;
+              if (
+                node.matches(IGNORED_MUTATION_SELECTOR) ||
+                node.closest(IGNORED_MUTATION_SELECTOR)
+              ) {
+                continue;
+              }
+              hasRelevantRemoval = true;
+              break;
+            }
+            if (hasRelevantRemoval) {
+              relevant = true;
+              break;
+            }
           }
           for (const node of m.addedNodes) {
             if (!(node instanceof HTMLElement)) continue;

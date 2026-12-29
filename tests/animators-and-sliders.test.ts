@@ -141,6 +141,87 @@ describe('installDetailsAnimator', () => {
     stop();
     expect(calls[0].cancel).toHaveBeenCalledTimes(1);
   });
+
+  it('animates Character Definition (_characterInfoAccordionItem_) and Scripts (_accordionCard_oustq_) accordions with compositor-only WAAPI', () => {
+    const item = document.createElement('div');
+    item.className = '_characterInfoAccordionItem_1';
+    const btn = document.createElement('button');
+    btn.setAttribute('aria-expanded', 'true');
+    const panel = document.createElement('div');
+    panel.setAttribute('role', 'region');
+    const inner = document.createElement('div');
+    panel.appendChild(inner);
+    item.append(btn, panel);
+    document.body.appendChild(item);
+
+    panel.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 400, height: 220, right: 400, bottom: 220, x: 0, y: 0, toJSON: () => ({}) });
+
+    const calls: Array<{ keyframes: Keyframe[]; cancel: ReturnType<typeof vi.fn> }> = [];
+    inner.animate = vi.fn((keyframes: Keyframe[] | PropertyIndexedKeyframes | null) => {
+      const anim = {
+        cancel: vi.fn(),
+        onfinish: null as (() => void) | null,
+        oncancel: null as (() => void) | null,
+      };
+      calls.push({ keyframes: Array.isArray(keyframes) ? keyframes : [], cancel: anim.cancel });
+      return anim as unknown as Animation;
+    });
+
+    const stop = installDetailsAnimator();
+
+    btn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    expect(calls).toHaveLength(1);
+    expect(panel.style.height).toBe('');
+    expect(calls[0].keyframes.every((kf) => !('filter' in kf) && !('height' in kf))).toBe(true);
+
+    stop();
+    expect(calls[0].cancel).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not let an async prev.oncancel wipe the new animation state on rapid <details> double-click', async () => {
+    const scope = document.createElement('div');
+    scope.className = '_accordionPanel_test';
+    const details = document.createElement('details');
+    details.open = true;
+    const summary = document.createElement('summary');
+    summary.textContent = 'Details';
+    details.appendChild(summary);
+    scope.appendChild(details);
+    document.body.appendChild(scope);
+
+    details.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 200, height: 120, right: 200, bottom: 120, x: 0, y: 0, toJSON: () => ({}) });
+    summary.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 200, height: 30, right: 200, bottom: 30, x: 0, y: 0, toJSON: () => ({}) });
+
+    const animations: Array<{ cancel: ReturnType<typeof vi.fn>; onfinish: (() => void) | null; oncancel: (() => void) | null }> = [];
+    details.animate = vi.fn(() => {
+      const anim = {
+        cancel: vi.fn(function (this: { oncancel: (() => void) | null }) {
+          const cb = this.oncancel;
+          if (cb) queueMicrotask(() => cb());
+        }),
+        onfinish: null as (() => void) | null,
+        oncancel: null as (() => void) | null,
+      };
+      animations.push(anim);
+      return anim as unknown as Animation;
+    });
+
+    const stop = installDetailsAnimator();
+
+    summary.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    summary.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    await Promise.resolve();
+
+    expect(details.getAttribute('data-lg-details-animating')).toBe('opening');
+    expect(details.style.overflow).toBe('hidden');
+
+    stop();
+    expect(animations[1].cancel).toHaveBeenCalledTimes(1);
+    expect(details.hasAttribute('data-lg-details-animating')).toBe(false);
+  });
 });
 
 describe('installPopupExitAnimator', () => {

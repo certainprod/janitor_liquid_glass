@@ -31,11 +31,11 @@ const LEAF_SKIP_TAGS = new Set([
   'BUTTON',
 ]);
 
-/** True while the panel (or an ancestor) is still playing our own entry tween. */
+/** True while the panel (or an ancestor) is still playing an entry animation (ours or native). */
 function isPanelEntering(panel: HTMLElement): boolean {
   for (let cur: HTMLElement | null = panel, d = 0; cur && d < 4; cur = cur.parentElement, d++) {
     if (typeof cur.getAnimations !== 'function') return false;
-    if (cur.getAnimations().some((a) => a.id === LG_ANIM_ID && a.playState === 'running')) return true;
+    if (cur.getAnimations().some((a) => a.playState === 'running')) return true;
   }
   return false;
 }

@@ -46,8 +46,11 @@ export function installNativeSelectGlass(): () => void {
   let activeMenu: HTMLDivElement | null = null;
   let activeIndex = -1;
   let optionButtons: HTMLButtonElement[] = [];
+  let detachMo: MutationObserver | null = null;
 
   const closeMenu = (restoreFocus = false) => {
+    detachMo?.disconnect();
+    detachMo = null;
     const prevSelect = activeSelect;
     if (activeMenu) {
       activeMenu.remove();
@@ -145,14 +148,14 @@ export function installNativeSelectGlass(): () => void {
     const buttons: HTMLButtonElement[] = [];
     let selectedBtnIndex = -1;
 
-    const appendOption = (opt: HTMLOptionElement) => {
+    const appendOption = (opt: HTMLOptionElement, groupDisabled = false) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = OPTION_CLASS;
       btn.setAttribute('role', 'option');
       btn.dataset.value = opt.value;
       btn.textContent = (opt.textContent ?? opt.label ?? '').trim();
-      btn.disabled = opt.disabled;
+      btn.disabled = opt.disabled || groupDisabled;
       const isSelected = opt.value === select.value;
       btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
       if (isSelected) {
@@ -184,7 +187,7 @@ export function installNativeSelectGlass(): () => void {
           menu.appendChild(groupLabel);
         }
         for (const opt of Array.from(child.children)) {
-          if (opt instanceof HTMLOptionElement) appendOption(opt);
+          if (opt instanceof HTMLOptionElement) appendOption(opt, child.disabled);
         }
       } else if (child instanceof HTMLOptionElement) {
         appendOption(child);
@@ -199,6 +202,14 @@ export function installNativeSelectGlass(): () => void {
     select.setAttribute('data-lg-select-open', 'true');
     document.body.appendChild(menu);
     positionMenu(select, menu);
+
+    detachMo?.disconnect();
+    detachMo = new MutationObserver(() => {
+      if (activeSelect && !activeSelect.isConnected) {
+        closeMenu(false);
+      }
+    });
+    detachMo.observe(document.body, { childList: true, subtree: true });
 
     if (selectedBtnIndex >= 0) {
       setActiveOption(selectedBtnIndex, true);
@@ -249,8 +260,12 @@ export function installNativeSelectGlass(): () => void {
       }
       if (event.key === 'Home' || event.key === 'End') {
         event.preventDefault();
-        const target = event.key === 'Home' ? 0 : optionButtons.length - 1;
-        setActiveOption(target, true);
+        const indices =
+          event.key === 'Home'
+            ? optionButtons.map((_, i) => i)
+            : optionButtons.map((_, i) => optionButtons.length - 1 - i);
+        const target = indices.find((i) => !optionButtons[i].disabled);
+        if (target !== undefined) setActiveOption(target, true);
         return;
       }
       if (event.key === 'Enter' || event.key === ' ') {

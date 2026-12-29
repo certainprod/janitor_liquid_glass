@@ -231,4 +231,64 @@ describe('card-tags-clamp', () => {
     expect(title.hasAttribute('data-lg-title-clipped')).toBe(false);
     vi.restoreAllMocks();
   });
+
+  it('marks image-only descriptions with data-lg-desc-media instead of data-lg-desc-empty and cleans up on dispose', () => {
+    const card = document.createElement('div');
+    card.className = 'pp-cc-wrapper';
+    const desc = document.createElement('div');
+    desc.className = 'pp-cc-description';
+    desc.innerHTML = '<p><span class="_imageFrame_"><img src="https://example.com/banner.webp" alt=""></span></p>';
+    const tagsWrap = document.createElement('div');
+    tagsWrap.className = 'pp-cc-tags';
+    const ul = createTagList(10); // 5 rows -> should stay at default 4 rows (not shrink media desc to 1 line)
+    mockRowLayout(ul, 2);
+    tagsWrap.appendChild(ul);
+    card.appendChild(desc);
+    card.appendChild(tagsWrap);
+    document.body.appendChild(card);
+
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      cb(0);
+      return 1;
+    });
+
+    const dispose = installCardTagsClamp();
+
+    expect(desc.getAttribute('data-lg-desc-media')).toBe('true');
+    expect(desc.hasAttribute('data-lg-desc-empty')).toBe(false);
+    expect(desc.hasAttribute('data-lg-desc-clipped')).toBe(false);
+    expect(desc.style.getPropertyValue('--lg-card-desc-lines')).toBe('');
+    // 4 rows * 2 slots = 8 -> 7 visible + (+3) pill
+    expect(ul.querySelector('[data-lg-tag-more="true"]')?.textContent).toBe('+3');
+
+    // Image + text description should be treated as normal text (no data-lg-desc-media)
+    const mixedDesc = document.createElement('div');
+    mixedDesc.className = 'pp-cc-description';
+    mixedDesc.innerHTML = '<p><img src="https://example.com/banner.webp" alt=""> Actual character summary</p>';
+    document.body.appendChild(mixedDesc);
+    syncCardDescriptionState(mixedDesc);
+    expect(mixedDesc.hasAttribute('data-lg-desc-media')).toBe(false);
+    expect(mixedDesc.hasAttribute('data-lg-desc-empty')).toBe(false);
+
+    // Reused node transitioning from image-only -> text -> empty clears data-lg-desc-media
+    desc.innerHTML = '<p>Now text only</p>';
+    syncCardDescriptionState(desc);
+    expect(desc.hasAttribute('data-lg-desc-media')).toBe(false);
+    expect(desc.hasAttribute('data-lg-desc-empty')).toBe(false);
+
+    desc.innerHTML = '<p>   </p>';
+    syncCardDescriptionState(desc);
+    expect(desc.hasAttribute('data-lg-desc-media')).toBe(false);
+    expect(desc.getAttribute('data-lg-desc-empty')).toBe('true');
+
+    // Restore media before dispose check
+    desc.innerHTML = '<p><img src="https://example.com/banner.webp" alt=""></p>';
+    syncCardDescriptionState(desc);
+    expect(desc.getAttribute('data-lg-desc-media')).toBe('true');
+
+    dispose();
+
+    expect(desc.hasAttribute('data-lg-desc-media')).toBe(false);
+    vi.restoreAllMocks();
+  });
 });

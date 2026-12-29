@@ -3,7 +3,7 @@ import React, { act } from 'react';
 import ReactDOM from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NativeControlsBridge } from '@/shell/NativeControlsBridge';
-import { loadSettings, STORAGE_KEY } from '@/storage/settings';
+import { loadSettings } from '@/storage/settings';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -221,6 +221,186 @@ describe('NativeControlsBridge (Chat Settings sliders & buttons)', () => {
     expect(ariaSlider.getAttribute('data-lg-replaced')).toBe('true');
     expect(overlayRange.hasAttribute('data-lg-replaced')).toBe(false);
     expect(document.querySelectorAll('[data-lg-portal-slot="slider"]').length).toBe(2);
+  });
+
+  it('syncs BridgedAriaRangeSlider keydown events, disabled state, and narrow float step', async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+
+    const popover = document.createElement('div');
+    popover.className = '_popover_cmayf_1';
+    const ariaSlider = document.createElement('div');
+    ariaSlider.setAttribute('role', 'slider');
+    ariaSlider.setAttribute('aria-label', 'Temperature');
+    ariaSlider.setAttribute('aria-valuemin', '0');
+    ariaSlider.setAttribute('aria-valuemax', '2');
+    ariaSlider.setAttribute('aria-valuenow', '1');
+    popover.appendChild(ariaSlider);
+    document.body.appendChild(popover);
+
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = ReactDOM.createRoot(host);
+
+    act(() => {
+      root!.render(<NativeControlsBridge />);
+    });
+
+    const slot = document.querySelector<HTMLElement>('[data-lg-portal-slot="slider"]')!;
+    const group = slot.querySelector<HTMLElement>('[role="group"]');
+    expect(group?.getAttribute('aria-label')).toBe('Temperature');
+
+    const rangeInput = slot.querySelector<HTMLInputElement>('input[type="range"]');
+    expect(rangeInput?.getAttribute('step')).toBe('0.05');
+
+    act(() => {
+      ariaSlider.setAttribute('aria-disabled', 'true');
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(group?.className).toContain('pointer-events-none');
+  });
+
+  it('keeps BridgedRangeSlider usable when max/step attributes are omitted and syncs BridgedChatButton mutations', async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+
+    const panel = document.createElement('div');
+    panel.className = '_panel_rum1c_1';
+
+    const rawRange = document.createElement('input');
+    rawRange.type = 'range';
+    rawRange.value = '40';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'Auto-Summary';
+
+    panel.append(rawRange, btn);
+    document.body.appendChild(panel);
+
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = ReactDOM.createRoot(host);
+
+    act(() => {
+      root!.render(<NativeControlsBridge />);
+    });
+
+    const rangeInput = document.querySelector<HTMLInputElement>(
+      '[data-lg-portal-slot="slider"] input[type="range"]',
+    );
+    expect(rangeInput?.getAttribute('max')).toBe('100');
+    expect(rangeInput?.getAttribute('step')).toBe('1');
+
+    const glassBtn = document.querySelector<HTMLButtonElement>(
+      '[data-lg-portal-slot="chat-button"] button',
+    )!;
+    expect(glassBtn.textContent).toContain('Auto-Summary');
+    expect(glassBtn.disabled).toBe(false);
+
+    act(() => {
+      btn.setAttribute('disabled', '');
+      btn.textContent = 'Summarizing...';
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(glassBtn.disabled).toBe(true);
+    expect(glassBtn.textContent).toContain('Summarizing...');
+
+    act(() => {
+      btn.textContent = '';
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(btn.hasAttribute('data-lg-replaced')).toBe(false);
+  });
+
+  it('does not replace multi-column settings disclosure rows or color swatch toggles with GlassButton pills', () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+
+    const panel = document.createElement('div');
+    panel.className = '_panel_rum1c_1';
+
+    const genBtn = document.createElement('button');
+    genBtn.type = 'button';
+    genBtn.className = '_docsInstructionButton_1knve_1621';
+    genBtn.innerHTML =
+      '<span class="_docsInstructionMain_1knve_2159"><span class="_docsInstructionLabel_1knve_2167">Generation controls</span><span class="_docsInstructionDetail_1knve_2173">Temperature 1.3 · Max tokens 0</span></span><span class="_docsInstructionSummaryWrap_1knve_2185"><svg class="_docsInstructionChevron_1knve_1622"></svg></span>';
+
+    const customPromptBtn = document.createElement('button');
+    customPromptBtn.type = 'button';
+    customPromptBtn.className = '_docsInstructionButton_1knve_1621';
+    customPromptBtn.innerHTML =
+      '<span class="_docsInstructionMain_1knve_2159"><span class="_docsInstructionLabel_1knve_2167">Custom prompt</span></span><span class="_docsInstructionSummaryWrap_1knve_2185"><span class="_docsInstructionSummary_1knve_2185">None</span><svg class="_docsInstructionChevron_1knve_1622"></svg></span>';
+
+    const colorBtn = document.createElement('button');
+    colorBtn.type = 'button';
+    colorBtn.className = '_colorToggleButton_1nuyg_182';
+    colorBtn.innerHTML =
+      '<div class="_colorToggleLeft_1nuyg_201"><span class="_colorPreview_1nuyg_207"></span><span>Text color</span></div><span class="_toggleIcon_1nuyg_215">▼</span>';
+
+    const footer = document.createElement('div');
+    footer.className = '_footer_1knve_2627';
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = '_saveButton_1knve_851';
+    saveBtn.textContent = 'Save';
+    footer.appendChild(saveBtn);
+
+    panel.append(genBtn, customPromptBtn, colorBtn, footer);
+    document.body.appendChild(panel);
+
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = ReactDOM.createRoot(host);
+
+    act(() => {
+      root!.render(<NativeControlsBridge />);
+    });
+
+    expect(genBtn.hasAttribute('data-lg-replaced')).toBe(false);
+    expect(customPromptBtn.hasAttribute('data-lg-replaced')).toBe(false);
+    expect(colorBtn.hasAttribute('data-lg-replaced')).toBe(false);
+    expect(saveBtn.getAttribute('data-lg-replaced')).toBe('true');
+    expect(document.querySelectorAll('[data-lg-portal-slot="chat-button"]').length).toBe(0);
+    expect(document.querySelectorAll('[data-lg-portal-slot="chat-button-full"]').length).toBe(1);
+  });
+
+  it('does not hide react-select container before options exist and discovers portaled menu options', async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+
+    const panel = document.createElement('div');
+    panel.className = '_panel_rum1c_1';
+    const selectWrap = document.createElement('div');
+    selectWrap.className = 'custom-select__container';
+    const control = document.createElement('div');
+    control.className = 'custom-select__control';
+    selectWrap.appendChild(control);
+    panel.appendChild(selectWrap);
+    document.body.appendChild(panel);
+
+    const origRaf = window.requestAnimationFrame;
+    window.requestAnimationFrame = (cb: FrameRequestCallback) => {
+      cb(0);
+      return 1;
+    };
+
+    try {
+      host = document.createElement('div');
+      document.body.appendChild(host);
+      root = ReactDOM.createRoot(host);
+
+      act(() => {
+        root!.render(<NativeControlsBridge />);
+      });
+
+      // No options discovered yet -> native container stays visible
+      expect(selectWrap.hasAttribute('data-lg-replaced-select')).toBe(false);
+    } finally {
+      window.requestAnimationFrame = origRaf;
+    }
   });
 
   it('defaults renderMode to webgl on iOS so chat Liquid Glass controls mount out of the box', async () => {

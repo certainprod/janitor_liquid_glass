@@ -171,6 +171,16 @@ function spawnExitGhost(
   removedChildren?: Node[],
 ): void {
   if (prefersReducedMotion()) return;
+  // Popups inside [data-popper-placement] with .vertical-scroll-fade-mask already
+  // animate via CSS visibility-delayed fade-out in chat-skin.css (avoid double exit).
+  if (
+    el.closest('[data-popper-placement]') &&
+    (el.classList.contains('vertical-scroll-fade-mask') ||
+      el.querySelector('.vertical-scroll-fade-mask')) &&
+    el.matches('[role="dialog"], [role="menu"], [role="listbox"]')
+  ) {
+    return;
+  }
   const { rect, origin, slideY } = info;
   if (rect.width < 40 || rect.height < 40) return;
 
@@ -191,6 +201,15 @@ function spawnExitGhost(
       el.className.includes('_modal_1nl6c_') ||
       el.className.includes('chakra-modal__content'));
 
+  const computedZ = Number.parseInt(getComputedStyle(el).zIndex, 10);
+  const ghostZ = isModalOverlay
+    ? '3202'
+    : String(
+        Number.isFinite(computedZ) && computedZ > 39
+          ? Math.min(3199, computedZ)
+          : 3199,
+      );
+
   Object.assign(clone.style, {
     position: 'fixed',
     display: 'flex',
@@ -206,7 +225,7 @@ function spawnExitGhost(
     transition: 'none',
     animation: 'none',
     pointerEvents: 'none',
-    zIndex: isModalOverlay ? '3202' : '39',
+    zIndex: ghostZ,
     transformOrigin: origin,
   });
 

@@ -8,6 +8,7 @@ interface SiteBackdropLayerProps {
   backdrop: SiteBackdrop;
   chatBackdrop?: ChatBackdrop;
   route: JanitorRoute;
+  staticOnly?: boolean;
 }
 
 function hasCustomProfileBackground(): boolean {
@@ -41,7 +42,12 @@ const SITE_BACKDROP_STYLE: Record<SiteBackdrop, React.CSSProperties> = {
   },
 };
 
-export function SiteBackdropLayer({ backdrop, chatBackdrop, route }: SiteBackdropLayerProps) {
+export function SiteBackdropLayer({
+  backdrop,
+  chatBackdrop,
+  route,
+  staticOnly = false,
+}: SiteBackdropLayerProps) {
   const [profileUsesFallback, setProfileUsesFallback] = useState(false);
 
   useEffect(() => {
@@ -90,7 +96,7 @@ export function SiteBackdropLayer({ backdrop, chatBackdrop, route }: SiteBackdro
         ...surfaceStyle,
       }}
     >
-      {showTahoeCanvas && <TahoeSilkCanvas />}
+      {showTahoeCanvas && <TahoeSilkCanvas staticOnly={staticOnly} />}
     </div>,
     document.body,
   );

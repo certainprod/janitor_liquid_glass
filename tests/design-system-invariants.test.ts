@@ -313,10 +313,9 @@ describe('Design System Invariants (docs/design-system.md)', () => {
           if (
             (/\[data-chat-composer="true"\]\s+\S/.test(sel) ||
               /\.chakra-modal__content\s+\S/.test(sel) ||
-              /header(?:\[[^\]]+\]|\.[a-z0-9_-]+)*\s+\S/i.test(sel)) &&
-            !/\[role="menu"\]|\[role="listbox"\]|\[role="tooltip"\]|\.chakra-menu__menu-list/.test(
-              subject,
-            )
+              /header(?:\[[^\]]+\]|\.[a-z0-9_-]+)*\s+\S/i.test(sel) ||
+              /\[class\*="_panel_rum1c_"\]\s+\.custom-select__menu/.test(sel)) &&
+            !/\[role="tooltip"\]/.test(subject)
           ) {
             violations.push(`${rule.file} :: nested blur -> ${sel}`);
           }
@@ -324,6 +323,17 @@ describe('Design System Invariants (docs/design-system.md)', () => {
       }
 
       expect(violations).toEqual([]);
+    });
+
+    it('excludes SiteSwitchesBridge attributes and fixes chat-button sibling spacing', () => {
+      const overlay = readProjectFile('src/styles/overlay.css');
+      const primitives = readProjectFile('src/styles/design-primitives.css');
+      expect(overlay).toContain('[data-lg-site-switch-slot]');
+      expect(overlay).toContain(
+        '[data-lg-portal-slot="chat-button"] + [data-lg-replaced="true"] + [data-lg-portal-slot="chat-button"]',
+      );
+      expect(primitives).toContain('[data-lg-site-switch-slot]');
+      expect(primitives).toContain('[data-lg-site-switch-replaced]');
     });
 
     it('keeps Tier-3 content cards and static workspace sections free of backdrop-filter: blur(...)', () => {
@@ -395,7 +405,7 @@ describe('Design System Invariants (docs/design-system.md)', () => {
             // Public-chat bottom clearance above floating `_peekWrapper_` card
             if (
               subject.includes('_scroller_') &&
-              sel.includes(':has([class*="_peekWrapper_"])') &&
+              sel.includes('[data-lg-peek-open="true"]') &&
               prop === 'padding-bottom'
             ) {
               return false;

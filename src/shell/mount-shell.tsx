@@ -52,6 +52,8 @@ export interface MountShellOptions {
 function removeStaleOverlays() {
   document.querySelectorAll(`[${OVERLAY_ATTR}]`).forEach((el) => el.remove());
   document.querySelectorAll('[data-lg-portal-slot]').forEach((el) => el.remove());
+  document.querySelectorAll('[data-lg-site-switch-slot]').forEach((el) => el.remove());
+  document.querySelectorAll('[data-lg-site-backdrop-layer]').forEach((el) => el.remove());
   document
     .querySelectorAll(
       '[data-lg-chat-settings-tab-slot], [data-lg-chat-settings-panel-slot], [data-lg-chat-settings-menu-slot], [data-lg-settings-nav-slot], [data-lg-settings-panel-slot]',
@@ -73,6 +75,35 @@ function removeStaleOverlays() {
       el.removeAttribute('data-lg-replaced-select');
       el.removeAttribute('data-lg-replaced-switch');
     });
+  document.querySelectorAll('[data-lg-site-switch-replaced]').forEach((el) => {
+    const mode = el.getAttribute('data-lg-site-switch-replaced');
+    el.removeAttribute('data-lg-site-switch-replaced');
+    if (el instanceof HTMLElement && mode === 'hidden') {
+      el.style.removeProperty('position');
+      el.style.removeProperty('opacity');
+      el.style.removeProperty('width');
+      el.style.removeProperty('height');
+      el.style.removeProperty('margin');
+      el.style.removeProperty('padding');
+      el.style.removeProperty('overflow');
+      el.style.removeProperty('pointer-events');
+    }
+    if (el instanceof HTMLElement) {
+      el.querySelectorAll<HTMLElement>('input[type="checkbox"], [class*="_toggleTrack_"], .chakra-switch__track, [class*="toggleTrack" i]').forEach((child) => {
+        if (child.style.display === 'none') child.style.removeProperty('display');
+        if (child.style.pointerEvents === 'none' && child.style.opacity === '0') {
+          child.style.removeProperty('position');
+          child.style.removeProperty('opacity');
+          child.style.removeProperty('width');
+          child.style.removeProperty('height');
+          child.style.removeProperty('margin');
+          child.style.removeProperty('padding');
+          child.style.removeProperty('overflow');
+          child.style.removeProperty('pointer-events');
+        }
+      });
+    }
+  });
 }
 
 /**
@@ -259,7 +290,9 @@ export function mountJanitorLiquidGlass(options: MountShellOptions = {}): () => 
       html.style.setProperty('--lg-jai-art-brightness', `${currentSettings.artBrightness / 100}`);
       html.removeAttribute('data-lg-site-backdrop');
       if (currentSettings.chatBackdrop === 'art') {
-        syncChatArt();
+        if (!lastArtUrl || staleArtUrl !== null) {
+          syncChatArt();
+        }
       } else {
         stopArtTimer();
       }

@@ -40,7 +40,7 @@ export function getCurrentVersion(): string {
   if (typeof __LG_BUILD_VERSION__ !== 'undefined' && __LG_BUILD_VERSION__) {
     return __LG_BUILD_VERSION__;
   }
-  return '0.1.9';
+  return '0.2.2';
 }
 
 export function getDefaultUpdateUrl(): string {
@@ -287,11 +287,9 @@ export async function checkForUpdate(
   }
 
   const githubApiUrl = deriveGithubApiUrl(trimmed);
-  const candidates = githubApiUrl
-    ? target === 'userscript'
-      ? [githubApiUrl, trimmed]
-      : [trimmed, githubApiUrl]
-    : [trimmed];
+  // Prefer api.github.com across all targets to avoid guaranteed CORS failure on
+  // github.com/releases/latest/download/version.json when host_permissions omit GitHub.
+  const candidates = githubApiUrl ? [githubApiUrl, trimmed] : [trimmed];
 
   const gmXhr = fetchImpl ? null : getGmXmlHttpRequest();
   const activeFetch = fetchImpl ?? fetch;
@@ -364,8 +362,16 @@ export async function triggerManualUpdate(downloadUrl?: string): Promise<boolean
   }
 
   if (downloadUrl && typeof window !== 'undefined') {
-    window.open(downloadUrl, '_blank', 'noopener,noreferrer');
-    return true;
+    try {
+      const parsed = new URL(downloadUrl);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+        return false;
+      }
+      window.open(parsed.href, '_blank', 'noopener,noreferrer');
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   return false;

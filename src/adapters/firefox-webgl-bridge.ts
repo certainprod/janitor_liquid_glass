@@ -125,13 +125,34 @@ export function installFirefoxWebGLGuard(): () => void {
   // that have passed verification stay clean because this guard blocks tainting draws.
   const verifiedDetachedCanvases = new WeakSet<HTMLCanvasElement>();
 
+  const isChromium =
+    typeof navigator !== 'undefined' && /Chrome|Chromium|Edg\//i.test(navigator.userAgent);
+
+  let probeCanvas2d: HTMLCanvasElement | null = null;
+  let probeCtx2d: CanvasRenderingContext2D | null = null;
   let glProbeCanvas: HTMLCanvasElement | null = null;
   let glProbe: WebGL2RenderingContext | null = null;
   let glProbeTex: WebGLTexture | null = null;
   let glChecked = false;
   let probing = false;
 
+  const ensureProbe2d = (): CanvasRenderingContext2D | null => {
+    if (probeCtx2d) return probeCtx2d;
+    probeCanvas2d = document.createElement('canvas');
+    probeCanvas2d.width = 1;
+    probeCanvas2d.height = 1;
+    probeCtx2d = probeCanvas2d.getContext('2d', { willReadFrequently: true });
+    return probeCtx2d;
+  };
+
   const ensureGlProbe = (): WebGL2RenderingContext | null => {
+    if (isChromium) return null;
+    if (glProbe && typeof glProbe.isContextLost === 'function' && glProbe.isContextLost()) {
+      glProbe = null;
+      glProbeTex = null;
+      glProbeCanvas = null;
+      glChecked = false;
+    }
     if (glChecked) return glProbe;
     glChecked = true;
     try {
@@ -158,11 +179,11 @@ export function installFirefoxWebGLGuard(): () => void {
   const probeDrawable = (source: CanvasImageSource): boolean => {
     probing = true;
     try {
-      const probe = document.createElement('canvas');
-      probe.width = 1;
-      probe.height = 1;
-      const pctx = probe.getContext('2d', { willReadFrequently: true });
-      if (!pctx) return false;
+      const pctx = ensureProbe2d();
+      if (!pctx || !probeCanvas2d) return false;
+      if (typeof pctx.clearRect === 'function') {
+        pctx.clearRect(0, 0, 1, 1);
+      }
 
       (
         origDrawImage as (
@@ -177,16 +198,19 @@ export function installFirefoxWebGLGuard(): () => void {
       // 1. Verify Canvas2D readback (getImageData).
       pctx.getImageData(0, 0, 1, 1);
 
-      // 2. Verify WebGL2 texture upload (catches Firefox/Zen quirks where 2D passes
-      //    under an Expanded Principal or SVG draw, while texImage2D throws SecurityError).
+      // 2. Verify WebGL2 texture upload on non-Chromium (catches Firefox/Zen quirks where 2D
+      //    passes under an Expanded Principal or SVG draw, while texImage2D throws SecurityError).
       const gl = ensureGlProbe();
-      if (gl && glProbeTex) {
+      if (gl && glProbeTex && (typeof gl.isContextLost !== 'function' || !gl.isContextLost())) {
         gl.bindTexture(gl.TEXTURE_2D, glProbeTex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, probe);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, probeCanvas2d);
       }
 
       return true;
     } catch {
+      // Discard probe canvas after a taint error so subsequent clean images are not poisoned.
+      probeCanvas2d = null;
+      probeCtx2d = null;
       return false;
     } finally {
       probing = false;
@@ -252,5 +276,7 @@ export function installFirefoxWebGLGuard(): () => void {
       glProbeTex = null;
       glProbeCanvas = null;
     }
+    probeCtx2d = null;
+    probeCanvas2d = null;
   };
 }

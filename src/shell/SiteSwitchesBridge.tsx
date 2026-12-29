@@ -85,19 +85,25 @@ function isExcludedHost(el: HTMLElement): boolean {
     el.closest('[data-lg-overlay-root]') ||
       el.closest('[data-lg-settings-panel-slot]') ||
       el.closest('[data-lg-portal-slot]') ||
+      el.closest('[data-glass-popup]') ||
       el.closest(`[${SLOT_ATTR}]`) ||
       el.closest('.chakra-checkbox'),
   );
 }
 
 function SiteLiquidSwitch({ control }: { control: HTMLElement }) {
-  const [checked, setChecked] = useState<boolean>(() => readControlChecked(control));
-  const [disabled, setDisabled] = useState<boolean>(() => readControlDisabled(control));
+  const [state, setState] = useState(() => ({
+    checked: readControlChecked(control),
+    disabled: readControlDisabled(control),
+  }));
 
   useEffect(() => {
     const sync = () => {
-      setChecked(readControlChecked(control));
-      setDisabled(readControlDisabled(control));
+      const checked = readControlChecked(control);
+      const disabled = readControlDisabled(control);
+      setState((prev) =>
+        prev.checked === checked && prev.disabled === disabled ? prev : { checked, disabled },
+      );
     };
     control.addEventListener('change', sync);
     control.addEventListener('click', sync);
@@ -121,11 +127,11 @@ function SiteLiquidSwitch({ control }: { control: HTMLElement }) {
       color="#0A84FF"
       refraction={42}
       lensScale={1.65}
-      checked={checked}
-      disabled={disabled}
+      checked={state.checked}
+      disabled={state.disabled}
       onChange={(next) => {
-        if (disabled || !control.isConnected || next === readControlChecked(control)) return;
-        setChecked(next);
+        if (state.disabled || !control.isConnected || next === readControlChecked(control)) return;
+        setState((prev) => ({ ...prev, checked: next }));
         control.click();
       }}
     />
@@ -201,15 +207,40 @@ export function SiteSwitchesBridge() {
         hideVisually(candidate, restoreStyles);
         candidate.insertAdjacentElement('afterend', slot);
       } else {
-        candidate.setAttribute(REPLACED_ATTR, 'true');
+        const hasLabelText = (candidate.textContent ?? '').trim().length > 0;
+        const track = candidate.querySelector<HTMLElement>(TRACK_CHILD_SELECTOR);
         if (input) {
           hideVisually(input, restoreStyles);
         }
-        const track = candidate.querySelector<HTMLElement>(TRACK_CHILD_SELECTOR);
         if (track) {
           hideDisplayNone(track, restoreStyles);
         }
-        candidate.appendChild(slot);
+        if (!hasLabelText) {
+          // Empty wrapper: hide it and place the glass switch cleanly as a sibling.
+          candidate.setAttribute(REPLACED_ATTR, 'hidden');
+          hideVisually(candidate, restoreStyles);
+          candidate.insertAdjacentElement('afterend', slot);
+        } else {
+          // Labeled <label> wrapper (e.g. .chakra-switch): keep the slot outside <label>
+          // so clicking the slot never double-toggles the hidden input, and preserve track order.
+          candidate.setAttribute(REPLACED_ATTR, 'true');
+          const trackFollowsLabel =
+            track !== null &&
+            (() => {
+              const walker = document.createTreeWalker(candidate, NodeFilter.SHOW_TEXT);
+              let textNode = walker.nextNode();
+              while (textNode) {
+                if ((textNode.textContent ?? '').trim().length > 0 && !track.contains(textNode)) {
+                  return Boolean(
+                    textNode.compareDocumentPosition(track) & Node.DOCUMENT_POSITION_FOLLOWING,
+                  );
+                }
+                textNode = walker.nextNode();
+              }
+              return false;
+            })();
+          candidate.insertAdjacentElement(trackFollowsLabel ? 'afterend' : 'beforebegin', slot);
+        }
       }
 
       map.set(candidate, {

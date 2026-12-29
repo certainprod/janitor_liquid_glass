@@ -48,6 +48,38 @@ interface PortalTarget {
 
 let nextSlotId = 1;
 
+function readNumericAttr(el: Element, attr: string, fallback: number): number {
+  const raw = el.getAttribute(attr);
+  if (raw === null || raw.trim() === '') return fallback;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function readAccessibleName(el: HTMLElement, fallback: string): string {
+  const direct = el.getAttribute('aria-label')?.trim();
+  if (direct) return direct;
+  const labelledBy = el.getAttribute('aria-labelledby')?.trim();
+  if (labelledBy) {
+    const text = labelledBy
+      .split(/\s+/)
+      .map((id) => document.getElementById(id)?.textContent?.trim() ?? '')
+      .filter(Boolean)
+      .join(' ');
+    if (text) return text;
+  }
+  return fallback;
+}
+
+function sameSelectOptions(a: GlassSelectOption[], b: GlassSelectOption[]): boolean {
+  if (a.length !== b.length) return false;
+  return a.every(
+    (opt, i) =>
+      opt.value === b[i]?.value &&
+      opt.label === b[i]?.label &&
+      Boolean(opt.disabled) === Boolean(b[i]?.disabled),
+  );
+}
+
 /**
  * Bridges JanitorAI's Settings / Memory / Customize tabs (`_docsSectionTab_`)
  * and segmented controls (`Standard | Shorter`) to `GlassTabs`.
@@ -89,9 +121,32 @@ function BridgedGlassTabs({
   };
 
   const [state, setState] = useState(readTabs);
+  const canRender = state.options.length >= 2;
 
   useEffect(() => {
-    const sync = () => setState(readTabs());
+    if (canRender) {
+      nativeRoot.setAttribute(REPLACED_ATTR, 'true');
+    } else {
+      nativeRoot.removeAttribute(REPLACED_ATTR);
+    }
+  }, [nativeRoot, canRender]);
+
+  useEffect(() => {
+    const sync = () => {
+      const next = readTabs();
+      setState((prev) =>
+        prev.active === next.active &&
+        prev.options.length === next.options.length &&
+        prev.options.every(
+          (o, i) =>
+            o.value === next.options[i]?.value &&
+            o.label === next.options[i]?.label &&
+            o.el === next.options[i]?.el,
+        )
+          ? prev
+          : next,
+      );
+    };
     sync();
     const mo = new MutationObserver(sync);
     mo.observe(nativeRoot, {
@@ -111,11 +166,16 @@ function BridgedGlassTabs({
     return () => mo.disconnect();
   }, [nativeRoot, kind]);
 
-  if (state.options.length < 2) return null;
+  if (!canRender) return null;
+
+  const ariaLabel =
+    kind === 'panel-tabs'
+      ? readAccessibleName(nativeRoot, 'Panel sections')
+      : readAccessibleName(nativeRoot, 'Options');
 
   return (
     <GlassTabs
-      aria-label={kind === 'panel-tabs' ? 'Panel sections' : 'Response length'}
+      aria-label={ariaLabel}
       size="sm"
       clearLens
       value={state.active}
@@ -139,14 +199,30 @@ function BridgedGlassTabs({
 
 /**
  * Bridges JanitorAI's react-select (`.custom-select__control`) to `GlassSelect`.
- * Discovers live options from the hidden native select once and clicks the matching
- * native `.custom-select__option` whenever the user picks a new value.
+ * Discovers live options (including portaled menus on `document.body`) and only
+ * hides the native container once usable options are available.
  */
 function BridgedGlassSelect({ nativeRoot }: { nativeRoot: HTMLElement }) {
   const readCurrentValue = (): string => {
     const single = nativeRoot.querySelector<HTMLElement>('.custom-select__single-value');
     return (single?.textContent ?? '').trim();
   };
+
+  const queryOptionNodes = (): HTMLElement[] => {
+    const local = Array.from(nativeRoot.querySelectorAll<HTMLElement>('.custom-select__option'));
+    if (local.length > 0) return local;
+    const menus = Array.from(document.querySelectorAll<HTMLElement>('.custom-select__menu'));
+    const lastMenu = menus[menus.length - 1];
+    return lastMenu
+      ? Array.from(lastMenu.querySelectorAll<HTMLElement>('.custom-select__option'))
+      : [];
+  };
+
+  const hasOpenMenu = (): boolean =>
+    Boolean(
+      nativeRoot.querySelector('.custom-select__menu') ||
+        document.querySelector('.custom-select__menu'),
+    );
 
   const [value, setValue] = useState<string>(readCurrentValue);
   const [options, setOptions] = useState<GlassSelectOption[]>(() => {
@@ -155,12 +231,18 @@ function BridgedGlassSelect({ nativeRoot }: { nativeRoot: HTMLElement }) {
   });
 
   useEffect(() => {
+    if (options.length > 0) {
+      nativeRoot.setAttribute(REPLACED_SELECT_ATTR, 'true');
+    } else {
+      nativeRoot.removeAttribute(REPLACED_SELECT_ATTR);
+    }
+  }, [nativeRoot, options.length]);
+
+  useEffect(() => {
     let cancelled = false;
 
     const readOptionsFromDom = (): GlassSelectOption[] => {
-      const nodes = Array.from(
-        nativeRoot.querySelectorAll<HTMLElement>('.custom-select__option'),
-      );
+      const nodes = queryOptionNodes();
       if (nodes.length === 0) return [];
       const seen = new Set<string>();
       const list: GlassSelectOption[] = [];
@@ -177,37 +259,49 @@ function BridgedGlassSelect({ nativeRoot }: { nativeRoot: HTMLElement }) {
       return list;
     };
 
+    const closeMenu = (control: HTMLElement) => {
+      const input = nativeRoot.querySelector<HTMLElement>('input');
+      input?.blur();
+      if (hasOpenMenu()) {
+        control.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
+      }
+    };
+
     const discoverOptions = () => {
       const control = nativeRoot.querySelector<HTMLElement>('.custom-select__control');
       if (!control) return;
       const existing = readOptionsFromDom();
       if (existing.length > 0) {
-        if (!cancelled) setOptions(existing);
+        if (!cancelled) {
+          setOptions((prev) => (sameSelectOptions(prev, existing) ? prev : existing));
+        }
         return;
       }
 
-      // Briefly open the visually-hidden native react-select to harvest live options.
+      // Briefly open the native react-select to harvest live options.
       // Never dispatch Escape (it bubbles up and closes the entire Settings panel!).
       control.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
-      requestAnimationFrame(() => {
+      const finish = (attempt: number) => {
         if (cancelled) return;
         const found = readOptionsFromDom();
         if (found.length > 0) {
-          setOptions(found);
+          setOptions((prev) => (sameSelectOptions(prev, found) ? prev : found));
+          closeMenu(control);
+          return;
         }
-        // Close hidden native menu cleanly via blur (and toggle mousedown if still open)
-        const input = nativeRoot.querySelector<HTMLElement>('input');
-        input?.blur();
-        if (nativeRoot.querySelector('.custom-select__menu')) {
-          control.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
+        if (attempt < 1) {
+          requestAnimationFrame(() => finish(attempt + 1));
+          return;
         }
-      });
+        closeMenu(control);
+      };
+      requestAnimationFrame(() => finish(0));
     };
 
     const syncCurrent = () => {
       const next = readCurrentValue();
       if (next && !cancelled) {
-        setValue(next);
+        setValue((prev) => (prev === next ? prev : next));
         setOptions((prev) =>
           prev.some((o) => o.value === next) ? prev : [...prev, { value: next, label: next }],
         );
@@ -232,10 +326,7 @@ function BridgedGlassSelect({ nativeRoot }: { nativeRoot: HTMLElement }) {
     if (!control) return;
 
     const clickMatchingOption = (): boolean => {
-      const nodes = Array.from(
-        nativeRoot.querySelectorAll<HTMLElement>('.custom-select__option'),
-      );
-      const match = nodes.find((n) => (n.textContent ?? '').trim() === next);
+      const match = queryOptionNodes().find((n) => (n.textContent ?? '').trim() === next);
       if (!match) return false;
       match.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
       match.click();
@@ -245,14 +336,21 @@ function BridgedGlassSelect({ nativeRoot }: { nativeRoot: HTMLElement }) {
     if (clickMatchingOption()) return;
 
     control.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
+    const closeIfOpen = () => {
+      nativeRoot.querySelector<HTMLElement>('input')?.blur();
+      if (hasOpenMenu()) {
+        control.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
+      }
+    };
     requestAnimationFrame(() => {
       if (!nativeRoot.isConnected) return;
-      if (!clickMatchingOption()) {
-        requestAnimationFrame(() => {
-          if (!nativeRoot.isConnected) return;
-          clickMatchingOption();
-        });
-      }
+      if (clickMatchingOption()) return;
+      requestAnimationFrame(() => {
+        if (!nativeRoot.isConnected) return;
+        if (!clickMatchingOption()) {
+          closeIfOpen();
+        }
+      });
     });
   };
 
@@ -287,9 +385,19 @@ function BridgedNativeSelect({ select }: { select: HTMLSelectElement }) {
   const [options, setOptions] = useState<GlassSelectOption[]>(readOptions);
 
   useEffect(() => {
+    if (options.length > 0) {
+      select.setAttribute(REPLACED_ATTR, 'true');
+    } else {
+      select.removeAttribute(REPLACED_ATTR);
+    }
+  }, [select, options.length]);
+
+  useEffect(() => {
     const sync = () => {
-      setValue(select.value);
-      setOptions(readOptions());
+      const nextValue = select.value;
+      const nextOptions = readOptions();
+      setValue((prev) => (prev === nextValue ? prev : nextValue));
+      setOptions((prev) => (sameSelectOptions(prev, nextOptions) ? prev : nextOptions));
     };
     select.addEventListener('change', sync);
     select.addEventListener('input', sync);
@@ -327,32 +435,52 @@ function BridgedNativeSelect({ select }: { select: HTMLSelectElement }) {
  * to `RangeSlider` from Liquid Glass UI with emphasized clear glass refraction.
  */
 function BridgedRangeSlider({ input }: { input: HTMLInputElement }) {
-  const readNum = (attr: string, fallback: number) => {
-    const parsed = Number(input.getAttribute(attr));
-    return Number.isFinite(parsed) ? parsed : fallback;
+  const readBounds = () => {
+    const min = readNumericAttr(input, 'min', 0);
+    const rawMax = readNumericAttr(input, 'max', 100);
+    const max = rawMax > min ? rawMax : min + 100;
+    const rawStepAttr = input.getAttribute('step');
+    const parsedStep =
+      rawStepAttr === null || rawStepAttr.trim() === '' || rawStepAttr === 'any'
+        ? NaN
+        : Number(rawStepAttr);
+    const span = max - min;
+    const step =
+      Number.isFinite(parsedStep) && parsedStep > 0
+        ? parsedStep
+        : rawStepAttr === 'any' && span <= 2
+          ? 0.05
+          : 1;
+    const rawVal = Number(input.value);
+    const val = Number.isFinite(rawVal) ? rawVal : min;
+    return { min, max, step, val, disabled: input.disabled };
   };
 
-  const min = readNum('min', 0);
-  const max = readNum('max', 100);
-  const step = readNum('step', 1);
-  const [val, setVal] = useState<number>(() => {
-    const parsed = Number(input.value);
-    return Number.isFinite(parsed) ? parsed : min;
-  });
-  const [disabled, setDisabled] = useState<boolean>(() => input.disabled);
+  const [state, setState] = useState(readBounds);
 
   useEffect(() => {
     const sync = () => {
-      const parsed = Number(input.value);
-      if (Number.isFinite(parsed)) setVal(parsed);
-      setDisabled(input.disabled);
+      const next = readBounds();
+      setState((prev) =>
+        prev.min === next.min &&
+        prev.max === next.max &&
+        prev.step === next.step &&
+        prev.val === next.val &&
+        prev.disabled === next.disabled
+          ? prev
+          : next,
+      );
     };
     input.addEventListener('input', sync);
     input.addEventListener('change', sync);
 
-    const row = input.closest('[class*="_panelSlider_"]') ?? input.parentElement?.parentElement;
+    const row = input.closest('[class*="_panelSlider_"]') ?? input.parentElement;
     const mo = row ? new MutationObserver(sync) : null;
-    mo?.observe(row!, { attributes: true, subtree: true, attributeFilter: ['value', 'disabled'] });
+    mo?.observe(row!, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ['value', 'disabled', 'min', 'max', 'step'],
+    });
 
     return () => {
       input.removeEventListener('input', sync);
@@ -361,26 +489,32 @@ function BridgedRangeSlider({ input }: { input: HTMLInputElement }) {
     };
   }, [input]);
 
+  const ariaLabel = readAccessibleName(input, '');
+
   return (
-    <div className={disabled ? 'w-full opacity-45 pointer-events-none' : 'w-full'}>
+    <div
+      className={state.disabled ? 'w-full opacity-45 pointer-events-none' : 'w-full'}
+      role={ariaLabel ? 'group' : undefined}
+      aria-label={ariaLabel || undefined}
+    >
       <RangeSlider
         label=""
         showValue={false}
         size="sm"
         theme="dark"
         color="#0A84FF"
-        restFrost={0.18}
+        restFrost={1}
         refraction={56}
         dispersion={0.28}
         rimIntensity={0.85}
         pressSpeed={32}
-        min={min}
-        max={max}
-        step={step}
-        value={val}
+        min={state.min}
+        max={state.max}
+        step={state.step}
+        value={state.val}
         onChange={(next) => {
-          if (disabled) return;
-          setVal(next);
+          if (state.disabled) return;
+          setState((prev) => ({ ...prev, val: next }));
           setNativeInputValue(input, next);
         }}
       />
@@ -393,39 +527,54 @@ function BridgedRangeSlider({ input }: { input: HTMLInputElement }) {
  * Thinking level popovers or Generation Settings dialogs) to Liquid Glass `RangeSlider`.
  */
 function BridgedAriaRangeSlider({ slider }: { slider: HTMLElement }) {
-  const readNum = (attr: string, fallback: number) => {
-    const parsed = Number(slider.getAttribute(attr));
-    return Number.isFinite(parsed) ? parsed : fallback;
+  const readState = () => {
+    const min = readNumericAttr(slider, 'aria-valuemin', 0);
+    const rawMax = readNumericAttr(slider, 'aria-valuemax', 100);
+    const max = rawMax > min ? rawMax : min + 100;
+    const span = max - min;
+    const rawStepAttr = slider.getAttribute('data-step') ?? slider.getAttribute('step');
+    const rawStep =
+      rawStepAttr === null || rawStepAttr.trim() === '' ? NaN : Number(rawStepAttr);
+    const step = Number.isFinite(rawStep) && rawStep > 0 ? rawStep : span <= 2 ? 0.05 : 1;
+    const val = readNumericAttr(slider, 'aria-valuenow', min);
+    const disabled =
+      slider.getAttribute('aria-disabled') === 'true' || slider.hasAttribute('data-disabled');
+    return { min, max, step, val, disabled };
   };
 
-  const min = readNum('aria-valuemin', 0);
-  const max = readNum('aria-valuemax', 100);
-  const span = max - min;
-  const rawStep = Number(slider.getAttribute('data-step') ?? slider.getAttribute('step'));
-  const step = Number.isFinite(rawStep) && rawStep > 0 ? rawStep : span <= 10 ? 1 : span <= 2 ? 0.05 : 1;
-
-  const readVal = () => readNum('aria-valuenow', min);
-  const readDisabled = () =>
-    slider.getAttribute('aria-disabled') === 'true' || slider.hasAttribute('data-disabled');
-
-  const [val, setVal] = useState<number>(readVal);
-  const [disabled, setDisabled] = useState<boolean>(readDisabled);
+  const [state, setState] = useState(readState);
 
   useEffect(() => {
     const sync = () => {
-      setVal(readVal());
-      setDisabled(readDisabled());
+      const next = readState();
+      setState((prev) =>
+        prev.min === next.min &&
+        prev.max === next.max &&
+        prev.step === next.step &&
+        prev.val === next.val &&
+        prev.disabled === next.disabled
+          ? prev
+          : next,
+      );
     };
     const mo = new MutationObserver(sync);
     mo.observe(slider, {
       attributes: true,
-      attributeFilter: ['aria-valuenow', 'aria-disabled', 'data-disabled'],
+      attributeFilter: [
+        'aria-valuenow',
+        'aria-valuemin',
+        'aria-valuemax',
+        'aria-disabled',
+        'data-disabled',
+        'data-step',
+        'step',
+      ],
     });
     return () => mo.disconnect();
   }, [slider]);
 
   const stepToTarget = (next: number) => {
-    const current = readVal();
+    const { min, max, step, val: current } = readState();
     const diff = next - current;
     if (Math.abs(diff) < step * 0.5) return;
     if (next <= min) {
@@ -443,26 +592,32 @@ function BridgedAriaRangeSlider({ slider }: { slider: HTMLElement }) {
     }
   };
 
+  const ariaLabel = readAccessibleName(slider, '');
+
   return (
-    <div className={disabled ? 'w-full opacity-45 pointer-events-none' : 'w-full'}>
+    <div
+      className={state.disabled ? 'w-full opacity-45 pointer-events-none' : 'w-full'}
+      role={ariaLabel ? 'group' : undefined}
+      aria-label={ariaLabel || undefined}
+    >
       <RangeSlider
         label=""
         showValue={false}
         size="sm"
         theme="dark"
         color="#0A84FF"
-        restFrost={0.18}
+        restFrost={1}
         refraction={56}
         dispersion={0.28}
         rimIntensity={0.85}
         pressSpeed={32}
-        min={min}
-        max={max}
-        step={step}
-        value={val}
+        min={state.min}
+        max={state.max}
+        step={state.step}
+        value={state.val}
         onChange={(next) => {
-          if (disabled) return;
-          setVal(next);
+          if (state.disabled) return;
+          setState((prev) => ({ ...prev, val: next }));
           stepToTarget(next);
         }}
       />
@@ -519,7 +674,22 @@ function BridgedChatButton({
   const [state, setState] = useState(readState);
 
   useEffect(() => {
-    const sync = () => setState(readState());
+    if (state.label) {
+      nativeButton.setAttribute(REPLACED_ATTR, 'true');
+    } else {
+      nativeButton.removeAttribute(REPLACED_ATTR);
+    }
+  }, [nativeButton, state.label]);
+
+  useEffect(() => {
+    const sync = () => {
+      const next = readState();
+      setState((prev) =>
+        prev.label === next.label && prev.disabled === next.disabled && prev.tone === next.tone
+          ? prev
+          : next,
+      );
+    };
     sync();
     const mo = new MutationObserver(sync);
     mo.observe(nativeButton, {
@@ -596,7 +766,21 @@ function isBridgeableChatButton(btn: HTMLButtonElement): boolean {
   }
 
   const cls = typeof btn.className === 'string' ? btn.className : '';
-  if (/_docsSectionTab_|_iconButton_|_genToggle|_menuItem_/i.test(cls)) {
+  if (
+    /_docsSectionTab_|_docsInstructionButton_|_colorToggleButton_|_iconButton_|_genToggle|_menuItem_/i.test(
+      cls,
+    )
+  ) {
+    return false;
+  }
+
+  // Keep native multi-column settings list rows & color disclosure rows (label + value/swatch + chevron)
+  // so BridgedChatButton never flattens their markup into a single pill text node.
+  if (
+    btn.querySelector(
+      '[class*="_docsInstructionSummaryWrap_"], [class*="_docsInstructionChevron_"], [class*="_colorPreview_"], [class*="_toggleIcon_"]',
+    )
+  ) {
     return false;
   }
 
@@ -667,21 +851,35 @@ function BridgedSwitch({ control }: { control: HTMLElement }) {
     return control.getAttribute('aria-disabled') === 'true';
   };
 
-  const [checked, setChecked] = useState<boolean>(readChecked);
-  const [disabled, setDisabled] = useState<boolean>(readDisabled);
+  const [state, setState] = useState(() => ({
+    checked: readChecked(),
+    disabled: readDisabled(),
+  }));
 
   useEffect(() => {
     const sync = () => {
-      setChecked(readChecked());
-      setDisabled(readDisabled());
+      const checked = readChecked();
+      const disabled = readDisabled();
+      setState((prev) =>
+        prev.checked === checked && prev.disabled === disabled ? prev : { checked, disabled },
+      );
     };
     control.addEventListener('change', sync);
     control.addEventListener('click', sync);
     const mo = new MutationObserver(sync);
     mo.observe(control, {
       attributes: true,
-      subtree: true,
-      attributeFilter: ['aria-checked', 'aria-pressed', 'data-state', 'data-checked', 'checked', 'disabled', 'aria-disabled', 'class', 'style'],
+      subtree: !(control instanceof HTMLInputElement),
+      attributeFilter: [
+        'aria-checked',
+        'aria-pressed',
+        'data-state',
+        'data-checked',
+        'checked',
+        'disabled',
+        'aria-disabled',
+        'class',
+      ],
     });
     return () => {
       control.removeEventListener('change', sync);
@@ -698,11 +896,11 @@ function BridgedSwitch({ control }: { control: HTMLElement }) {
       color="#0A84FF"
       refraction={42}
       lensScale={1.65}
-      checked={checked}
-      disabled={disabled}
+      checked={state.checked}
+      disabled={state.disabled}
       onChange={(next) => {
-        if (disabled || next === readChecked()) return;
-        setChecked(next);
+        if (state.disabled || !control.isConnected || next === readChecked()) return;
+        setState((prev) => ({ ...prev, checked: next }));
         control.click();
       }}
     />
@@ -768,7 +966,11 @@ export function NativeControlsBridge() {
 
       // Prune detached targets
       for (const [nativeRoot, entry] of Array.from(registry.entries())) {
-        if (!nativeRoot.isConnected || !entry.slot.isConnected) {
+        const switchDetached = Boolean(entry.switchControl && !entry.switchControl.isConnected);
+        if (!nativeRoot.isConnected || !entry.slot.isConnected || switchDetached) {
+          nativeRoot.removeAttribute(REPLACED_ATTR);
+          nativeRoot.removeAttribute(REPLACED_SELECT_ATTR);
+          nativeRoot.removeAttribute(REPLACED_SWITCH_ATTR);
           if (entry.switchControl && entry.switchControl !== nativeRoot) {
             entry.switchControl.removeAttribute(REPLACED_SWITCH_ATTR);
           }
@@ -790,15 +992,20 @@ export function NativeControlsBridge() {
           !tabBar.hasAttribute('data-lg-chat-settings-tab-slot') &&
           !registry.has(tabBar)
         ) {
-          tabBar.setAttribute(REPLACED_ATTR, 'true');
-          const slot = createSlotAfter(tabBar, 'panel-tabs');
-          registry.set(tabBar, {
-            id: `lg-slot-${nextSlotId++}`,
-            kind: 'panel-tabs',
-            slot,
-            nativeRoot: tabBar,
-          });
-          changed = true;
+          const labeledTabs = Array.from(
+            tabBar.querySelectorAll<HTMLElement>('button[class*="_docsSectionTab_"]'),
+          ).filter((b) => (b.textContent ?? '').trim().length > 0);
+          if (labeledTabs.length >= 2) {
+            tabBar.setAttribute(REPLACED_ATTR, 'true');
+            const slot = createSlotAfter(tabBar, 'panel-tabs');
+            registry.set(tabBar, {
+              id: `lg-slot-${nextSlotId++}`,
+              kind: 'panel-tabs',
+              slot,
+              nativeRoot: tabBar,
+            });
+            changed = true;
+          }
         }
 
         // 2. Segmented controls (Response length: Standard | Shorter)
@@ -810,6 +1017,12 @@ export function NativeControlsBridge() {
           ) {
             continue;
           }
+          const labeled = Array.from(
+            seg.querySelectorAll<HTMLElement>(
+              ':scope > button, :scope > [role="radio"], :scope > [role="tab"], :scope > label',
+            ),
+          ).filter((b) => (b.textContent ?? '').trim().length > 0);
+          if (labeled.length < 2) continue;
           seg.setAttribute(REPLACED_ATTR, 'true');
           const slot = createSlotAfter(seg, 'segmented');
           registry.set(seg, {
@@ -821,13 +1034,12 @@ export function NativeControlsBridge() {
           changed = true;
         }
 
-        // 3. React-Select dropdowns (Provider, etc.)
+        // 3. React-Select dropdowns (Provider, etc.) — gated inside BridgedGlassSelect
         panel.querySelectorAll<HTMLElement>('.custom-select__control').forEach((control) => {
           if (control.closest(`[${SLOT_ATTR}]`)) return;
           const container =
-            control.closest<HTMLElement>('[class*="-container"]') ?? control.parentElement;
+            control.closest<HTMLElement>('.custom-select__container') ?? control.parentElement;
           if (!container || registry.has(container)) return;
-          container.setAttribute(REPLACED_SELECT_ATTR, 'true');
           const slot = createSlotAfter(container, 'select', { glassSkip: true });
           registry.set(container, {
             id: `lg-slot-${nextSlotId++}`,
@@ -841,6 +1053,7 @@ export function NativeControlsBridge() {
         // 3b. Native <select> dropdowns (Font family in Customize, etc.)
         panel.querySelectorAll<HTMLSelectElement>('select').forEach((select) => {
           if (select.closest(`[${SLOT_ATTR}]`) || registry.has(select)) return;
+          if (select.options.length === 0) return;
           select.setAttribute(REPLACED_ATTR, 'true');
           const slot = createSlotAfter(select, 'native-select', { glassSkip: true });
           registry.set(select, {
@@ -899,7 +1112,7 @@ export function NativeControlsBridge() {
           );
           const anchor =
             container &&
-            !container.querySelector('input[type="range"], label, p, h1, h2, h3, h4') &&
+            !container.querySelector('input[type="range"], label, p, h1, h2, h3, h4, button, a, [role="button"]') &&
             (container.textContent ?? '').trim().length === 0
               ? container
               : slider;
@@ -946,22 +1159,29 @@ export function NativeControlsBridge() {
           });
 
         // 5b. Checkbox-backed switches (including Chakra/Radix <label><input/><span/></label>)
+        //     Do NOT convert plain checkboxes without switch/toggle wrapper or pill visual.
         panel.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((cb) => {
           if (cb.closest(`[${SLOT_ATTR}]`)) return;
           if (cb.closest('[role="switch"]')) return;
-          const wrapper = cb.closest<HTMLElement>('label, [class*="switch" i], [class*="toggle" i]');
-          if (wrapper && (wrapper.textContent ?? '').trim().length === 0) {
-            addSwitch(wrapper, cb);
+          const switchWrapper = cb.closest<HTMLElement>('[class*="switch" i], [class*="toggle" i]');
+          if (switchWrapper && (switchWrapper.textContent ?? '').trim().length === 0) {
+            addSwitch(switchWrapper, cb);
             return;
           }
-          // Label wraps both row text and visual switch track sibling: hide the track sibling too
           const sibling = cb.nextElementSibling;
           if (sibling instanceof HTMLElement && isPillSwitchVisual(sibling)) {
             cb.setAttribute(REPLACED_SWITCH_ATTR, 'true');
             addSwitch(sibling, cb);
             return;
           }
-          addSwitch(cb, cb);
+          const emptyLabel = cb.closest<HTMLElement>('label');
+          if (
+            emptyLabel &&
+            (emptyLabel.textContent ?? '').trim().length === 0 &&
+            (switchWrapper !== null || isPillSwitchVisual(emptyLabel))
+          ) {
+            addSwitch(emptyLabel, cb);
+          }
         });
 
         // 5c. Custom CSS-module pill switches without role="switch" or <input type="checkbox">
@@ -1014,21 +1234,19 @@ export function NativeControlsBridge() {
 
     const scheduleScan = (mutations?: MutationRecord[]) => {
       if (mutations && mutations.length > 0) {
-        if (registry.size === 0) {
-          let relevant = false;
-          for (const m of mutations) {
-            if (isInsideBridgeOverlay(m.target)) continue;
-            if (
-              m.target instanceof Element &&
-              (m.target.matches(PANEL_SELECTOR) || m.target.closest(PANEL_SELECTOR) !== null)
-            ) {
-              relevant = true;
-              break;
-            }
-            for (const node of m.addedNodes) {
+        let relevant = false;
+        for (const m of mutations) {
+          if (isInsideBridgeOverlay(m.target)) continue;
+          if (m.removedNodes.length > 0 && registry.size > 0) {
+            for (const node of m.removedNodes) {
+              if (!(node instanceof Element)) continue;
               if (
-                node instanceof HTMLElement &&
-                (node.matches(PANEL_SELECTOR) || node.querySelector(PANEL_SELECTOR) !== null)
+                node.matches(PANEL_SELECTOR) ||
+                node.querySelector(PANEL_SELECTOR) !== null ||
+                node.hasAttribute(REPLACED_ATTR) ||
+                node.hasAttribute(REPLACED_SELECT_ATTR) ||
+                node.hasAttribute(REPLACED_SWITCH_ATTR) ||
+                node.querySelector(`[${REPLACED_ATTR}], [${REPLACED_SELECT_ATTR}], [${REPLACED_SWITCH_ATTR}]`) !== null
               ) {
                 relevant = true;
                 break;
@@ -1036,11 +1254,25 @@ export function NativeControlsBridge() {
             }
             if (relevant) break;
           }
-          if (!relevant) return;
-        } else {
-          const hasRelevant = mutations.some((m) => !isInsideBridgeOverlay(m.target));
-          if (!hasRelevant) return;
+          if (
+            m.target instanceof Element &&
+            (m.target.matches(PANEL_SELECTOR) || m.target.closest(PANEL_SELECTOR) !== null)
+          ) {
+            relevant = true;
+            break;
+          }
+          for (const node of m.addedNodes) {
+            if (
+              node instanceof HTMLElement &&
+              (node.matches(PANEL_SELECTOR) || node.querySelector(PANEL_SELECTOR) !== null)
+            ) {
+              relevant = true;
+              break;
+            }
+          }
+          if (relevant) break;
         }
+        if (!relevant) return;
       }
       if (rafId !== null) return;
       rafId = requestAnimationFrame(scan);
