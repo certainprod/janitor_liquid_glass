@@ -9,7 +9,7 @@ set "LG_CHROME_TARGET=%~1"
 set "LG_FIREFOX_TARGET=%~2"
 set "LG_SCRIPT_PATH=%~f0"
 
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$parts = (Get-Content -Raw -LiteralPath $env:LG_SCRIPT_PATH) -split '#__LG_PS_START__', 2; if ($parts.Count -lt 2) { throw 'Updater payload missing.' }; Invoke-Expression $parts[1]"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$parts = (Get-Content -Raw -LiteralPath $env:LG_SCRIPT_PATH) -split '(?m)^#__LG_PS_START__\r?$', 2; if ($parts.Count -lt 2) { throw 'Updater payload missing.' }; Invoke-Expression $parts[1]"
 
 if errorlevel 1 (
   echo.
