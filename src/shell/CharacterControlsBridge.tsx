@@ -240,7 +240,8 @@ function BridgedGlassButton({
   );
 }
 
-const CHAR_TITLE_SPLIT_RE = /^([^|:—–]{2,28}?)\s*[|:—–]\s*(.+)$/;
+const CHAR_TITLE_SPLIT_PREFIX_RE = /^([^|:—–]{2,28}?)\s*[|:—–]\s*(.+)$/;
+const CHAR_TITLE_SPLIT_SUFFIX_RE = /^(.+?)\s*\|\s*([^|]{2,28})$/;
 const CHAR_TITLE_SPLIT_ATTR = 'data-lg-title-split';
 const CHAR_TITLE_LEN_ATTR = 'data-lg-title-len';
 
@@ -253,18 +254,24 @@ function applyHeroTitleLayout(titleEl: HTMLElement): string | null {
 
   titleEl.setAttribute('title', raw);
 
-  const match = raw.match(CHAR_TITLE_SPLIT_RE);
-  if (match) {
+  const prefixMatch = raw.match(CHAR_TITLE_SPLIT_PREFIX_RE);
+  const suffixMatch = !prefixMatch ? raw.match(CHAR_TITLE_SPLIT_SUFFIX_RE) : null;
+  const eyebrowText = prefixMatch ? prefixMatch[1].trim() : suffixMatch ? suffixMatch[2].trim() : null;
+  const mainText = prefixMatch ? prefixMatch[2].trim() : suffixMatch ? suffixMatch[1].trim() : null;
+
+  if (eyebrowText && mainText) {
     const eyebrow = document.createElement('span');
     eyebrow.className = 'lg-char-title-eyebrow';
-    eyebrow.textContent = match[1].trim();
+    eyebrow.textContent = eyebrowText;
 
     const main = document.createElement('span');
     main.className = 'lg-char-title-main';
-    main.textContent = match[2].trim();
+    main.textContent = mainText;
 
     titleEl.replaceChildren(eyebrow, main);
     titleEl.setAttribute(CHAR_TITLE_SPLIT_ATTR, 'true');
+    const mainLen = mainText.length > 42 ? 'long' : mainText.length > 26 ? 'med' : 'short';
+    titleEl.setAttribute(CHAR_TITLE_LEN_ATTR, mainLen);
   } else {
     const lenBucket = raw.length > 42 ? 'long' : raw.length > 26 ? 'med' : 'short';
     titleEl.setAttribute(CHAR_TITLE_LEN_ATTR, lenBucket);
@@ -313,14 +320,18 @@ export function CharacterControlsBridge() {
         }
       }
 
-      // 0. Hero card title (`_title_isbad_`) -> layout A4 (split eyebrow/name, centered)
-      document.querySelectorAll<HTMLElement>('[class*="_card_isbad_"] [class*="_title_isbad_"]').forEach((titleEl) => {
-        if (enhancedTitles.has(titleEl)) return;
-        const raw = applyHeroTitleLayout(titleEl);
-        if (raw !== null) {
-          enhancedTitles.set(titleEl, raw);
-        }
-      });
+      // 0. Hero card title (`_title_isbad_` / `_titleReddit_isbad_` / themed variants) -> layout A4 (split eyebrow/name, centered)
+      document
+        .querySelectorAll<HTMLElement>(
+          ':is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]) :is([class*="_title_isbad_"], [class*="_title"][class*="_isbad_"])',
+        )
+        .forEach((titleEl) => {
+          if (enhancedTitles.has(titleEl)) return;
+          const raw = applyHeroTitleLayout(titleEl);
+          if (raw !== null) {
+            enhancedTitles.set(titleEl, raw);
+          }
+        });
 
       // 1. Primary "Chat with <Name>" CTA -> GlassActionButton
       document.querySelectorAll<HTMLElement>('button[class*="_chatButton_"]').forEach((btn) => {
@@ -344,8 +355,12 @@ export function CharacterControlsBridge() {
         if (!blockEl || !reportEl) return;
 
         const leftFooterHost =
-          document.querySelector<HTMLElement>('[class*="_card_isbad_"] [class*="_actions_isbad_"]') ??
-          document.querySelector<HTMLElement>('[class*="_card_isbad_"] [class*="_stack_isbad_"]');
+          document.querySelector<HTMLElement>(
+            ':is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]) [class*="_actions_isbad_"]',
+          ) ??
+          document.querySelector<HTMLElement>(
+            ':is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]) :is(.character-card-stack, [class*="_stack_isbad_"])',
+          );
 
         bar.setAttribute(REPLACED_ATTR, 'true');
 

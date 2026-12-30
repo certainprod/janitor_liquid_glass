@@ -182,7 +182,6 @@ function BridgedCatalogTabs({
     <GlassTabs
       aria-label={spec.ariaLabel}
       size="md"
-      clearLens
       value={state.active}
       onValueChange={(next) => {
         const target = state.options.find((o) => o.value === next);
@@ -190,7 +189,7 @@ function BridgedCatalogTabs({
         setState((prev) => ({ ...prev, active: next }));
         triggerNativeOption(target.el);
       }}
-      highlightClassName="bg-white/[0.22] text-white"
+      highlightClassName="bg-white/[0.16] text-white"
       className="bg-[rgba(24,28,40,0.56)] border border-white/20 !p-1 !gap-1"
       options={state.options.map((o) => ({ value: o.value, label: o.label }))}
     />

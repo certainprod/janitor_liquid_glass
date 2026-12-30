@@ -359,6 +359,7 @@ html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_orderSelectAuth_rncsm_
 html[data-lg-jai="on"][data-lg-route="catalog"] .jn-radio-filter,
 html[data-lg-jai="on"][data-lg-route="catalog"] .jn-filter-bar {
   flex-shrink: 0 !important;
+  overflow: visible !important;
   background: var(--lg-surface-chrome) !important;
   backdrop-filter: blur(24px) saturate(1.85) !important;
   -webkit-backdrop-filter: blur(24px) saturate(1.85) !important;
@@ -688,7 +689,23 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   box-shadow: none !important;
 }
 
-/* Crisp neutral Apple-style card typography: short titles centered, overflowing left-aligned w/ fade mask */
+/* Crisp neutral Apple-style card typography: short titles centered, overflowing left-aligned w/ stationary fade mask & smooth hover marquee */
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.profile-character-card-stack-link-component-box, [class*="_nameRow_"]) {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.profile-character-card-stack-link-component-box, [class*="_nameRow_"]):has(> .pp-cc-name[data-lg-title-clipped="true"]) {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 88%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 88%, transparent 100%) !important;
+}
+
+html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper :is(.profile-character-card-stack-link-component-box, [class*="_nameRow_"]):has(> .pp-cc-name[data-lg-title-clipped="true"]:dir(rtl)) {
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 6%, #000 88%, transparent 100%) !important;
+  mask-image: linear-gradient(to left, transparent 0%, #000 6%, #000 88%, transparent 100%) !important;
+}
+
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-name {
   position: static !important;
   inset: auto !important;
@@ -716,6 +733,8 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 
 html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-name[data-lg-title-clipped="true"] {
   text-align: left !important;
+  padding-inline: 4px !important;
+  overflow: visible !important;
   will-change: transform;
 }
 
@@ -723,33 +742,12 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
   text-align: right !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .profile-character-card-name-box {
-  width: 100% !important;
-  background: transparent !important;
-  overflow: hidden !important;
-}
-
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .profile-character-card-name-box:has(.pp-cc-name[data-lg-title-clipped="true"]) {
-  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 84%, transparent 100%) !important;
-  mask-image: linear-gradient(to right, #000 0%, #000 84%, transparent 100%) !important;
-}
-
-html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .profile-character-card-name-box:has(.pp-cc-name[data-lg-title-clipped="true"]:dir(rtl)) {
-  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 84%, transparent 100%) !important;
-  mask-image: linear-gradient(to left, #000 0%, #000 84%, transparent 100%) !important;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper .pp-cc-name[data-lg-title-clipped="true"] {
     transform: translateX(0);
     transition: transform var(--lg-title-scroll-dur, 2.2s) cubic-bezier(0.37, 0, 0.63, 1);
   }
-  html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:hover .profile-character-card-name-box:has(.pp-cc-name[data-lg-title-clipped="true"]) {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%) !important;
-    mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%) !important;
-  }
   html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character"]) .pp-cc-wrapper:hover .pp-cc-name[data-lg-title-clipped="true"] {
-    overflow: visible !important;
     transform: translateX(var(--lg-title-scroll, -32%));
   }
 }
@@ -1444,4 +1442,157 @@ html[data-lg-jai="on"][data-lg-route="catalog"] button[class*="_chat_7a0mk_"]:ho
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.44),
     0 12px 32px rgba(10, 132, 255, 0.44) !important;
+}
+
+/* ============================================================================
+ * Discover / Creators segment (`/?segment=creators`) — macOS Tahoe Liquid Glass
+ * ============================================================================ */
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_sectionTitle_11ui2_"] {
+  font-family: var(--lg-font-display) !important;
+  font-size: 28px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.15 !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_sectionSubtitle_11ui2_"] {
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  margin-bottom: 18px !important;
+}
+
+/* Creator showcase card (`_card_1izsk_`): Tier 3 smoked glass (no per-card blur) */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] {
+  background: var(--lg-surface-card) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 24px !important;
+  padding: 18px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 14px 36px rgba(0, 0, 0, 0.3) !important;
+  transition: transform 200ms var(--lg-ease-out), border-color 180ms ease, background-color 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"]:hover {
+  background: rgba(24, 30, 44, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  transform: translateY(-2px);
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] [class*="_header_1izsk_"] {
+  margin-bottom: 14px !important;
+  gap: 12px !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] [class*="_header_1izsk_"] img {
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] [class*="_header_1izsk_"] :is(a, span, div, p) {
+  font-family: var(--lg-font-sans) !important;
+}
+
+/* Follow / Following pill button -> macOS Tahoe frosted glass pill */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] button[class*="_button_6gou3_"] {
+  height: 34px !important;
+  padding: 0 18px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.11) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 6px 16px rgba(0, 0, 0, 0.22) !important;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--lg-ease-out) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] button[class*="_button_6gou3_"]:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Character preview tiles inside Discover creator cards */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] [class*="_previewLink_1izsk_"] {
+  border-radius: 18px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  overflow: hidden !important;
+  background: rgba(12, 16, 26, 0.55) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28) !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] [class*="_previewLink_1izsk_"]:hover {
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] [class*="_previewImg_1izsk_"] {
+  transition: transform 280ms var(--lg-ease-out) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] [class*="_previewLink_1izsk_"]:hover [class*="_previewImg_1izsk_"] {
+  transform: scale(1.04);
+}
+
+/* Replace purple character title on preview tiles with crisp white SF Pro Display over dark smoked strip */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] [class*="_previewName_1izsk_"] {
+  color: rgba(255, 255, 255, 0.96) !important;
+  font-family: var(--lg-font-display) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85) !important;
+  padding: 6px 10px !important;
+  background: rgba(12, 16, 26, 0.68) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Replace bright purple stats ribbon on Discover preview tiles with neutral frosted Tahoe glass capsule */
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] .pp-cc-ribbon {
+  top: 8px !important;
+  right: 8px !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] .pp-cc-ribbon-wrap {
+  height: auto !important;
+  min-height: 22px !important;
+  line-height: 1.2 !important;
+  background: rgba(14, 18, 28, 0.78) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 9999px !important;
+  padding: 3px 9px !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-family: var(--lg-font-sans) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.36) !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] [class*="_ribbonStat_1izsk_"],
+html[data-lg-jai="on"][data-lg-route="catalog"] [class*="_card_1izsk_"] [class*="_ribbonGroup_1izsk_"] {
+  color: rgba(255, 255, 255, 0.94) !important;
 }

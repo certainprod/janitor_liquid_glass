@@ -126,16 +126,10 @@ export function clampCardTagList(
   return hiddenCount;
 }
 
-/**
- * Marks a card title container with `data-lg-title-clipped="true"` only when
- * its single-line text actually overflows horizontally, so short titles stay crisp.
- */
-export function syncCardTitleState(title: HTMLElement): void {
-  const overflow = title.scrollWidth - title.clientWidth;
-  const clipped = title.clientWidth > 0 && overflow > 1;
+function applyTitleScrollVars(title: HTMLElement, clipped: boolean, overflow: number): void {
   if (clipped) {
     title.setAttribute(TITLE_CLIPPED_ATTR, 'true');
-    const shift = Math.ceil(overflow) + 20;
+    const shift = Math.ceil(overflow) + 22;
     const dur = Math.max(1.6, Math.min(5.0, shift / 55)).toFixed(2);
     title.style.setProperty('--lg-title-scroll', `-${shift}px`);
     title.style.setProperty('--lg-title-scroll-dur', `${dur}s`);
@@ -144,6 +138,16 @@ export function syncCardTitleState(title: HTMLElement): void {
     title.style.removeProperty('--lg-title-scroll');
     title.style.removeProperty('--lg-title-scroll-dur');
   }
+}
+
+/**
+ * Marks a card title container with `data-lg-title-clipped="true"` only when
+ * its single-line text actually overflows horizontally, so short titles stay crisp.
+ */
+export function syncCardTitleState(title: HTMLElement): void {
+  const overflow = title.scrollWidth - title.clientWidth;
+  const clipped = title.clientWidth > 0 && overflow > 1;
+  applyTitleScrollVars(title, clipped, overflow);
 }
 
 /**
@@ -216,6 +220,7 @@ interface CardBatchEntry {
   hasMedia: boolean;
   isDescEmpty: boolean;
   titleClipped: boolean;
+  titleOverflow: number;
   initialDescClipped: boolean;
   tagTops: number[];
   naturalTagRows: number;
@@ -275,6 +280,7 @@ function processCardsBatch(cards: HTMLElement[]): void {
       hasMedia,
       isDescEmpty,
       titleClipped: false,
+      titleOverflow: 0,
       initialDescClipped: false,
       tagTops: [],
       naturalTagRows: 0,
@@ -292,8 +298,9 @@ function processCardsBatch(cards: HTMLElement[]): void {
   const toMeasureNatural: CardBatchEntry[] = [];
   for (const e of entries) {
     if (e.title) {
-      e.titleClipped =
-        e.title.clientWidth > 0 && e.title.scrollWidth > e.title.clientWidth + 1;
+      const overflow = e.title.scrollWidth - e.title.clientWidth;
+      e.titleOverflow = overflow;
+      e.titleClipped = e.title.clientWidth > 0 && overflow > 1;
     }
     if (e.tags.length > 0) {
       e.tagTops = e.tags.map((tag) => tag.offsetTop);
@@ -347,11 +354,7 @@ function processCardsBatch(cards: HTMLElement[]): void {
     e.budget = computeCardBodyBudget(e.naturalDescLines, e.naturalTagRows, e.isDescEmpty);
 
     if (e.title) {
-      if (e.titleClipped) {
-        e.title.setAttribute(TITLE_CLIPPED_ATTR, 'true');
-      } else {
-        e.title.removeAttribute(TITLE_CLIPPED_ATTR);
-      }
+      applyTitleScrollVars(e.title, e.titleClipped, e.titleOverflow);
     }
 
     if (e.desc) {
