@@ -1132,6 +1132,35 @@ html[data-lg-material="tinted"] .lg-settings-popover {
 }
 
 /* Unified macOS/iOS Tahoe styling for janitor+ paywall modal & table across all routes */
+html[data-lg-jai="on"] [class*="_plusSurface_"] {
+  background: rgba(18, 22, 34, 0.72) !important;
+  backdrop-filter: blur(28px) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 24px 64px rgba(0, 0, 0, 0.52) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-lg-jai="on"] [class*="_plusSurface_"] [class*="_nebula_"] {
+  display: none !important;
+}
+
+html[data-lg-jai="on"] [class*="_plusSurface_"] button[class*="_close_"] {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-lg-jai="on"] [class*="_plusSurface_"] button[class*="_close_"]:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
 html[data-lg-jai="on"] label[class*="_rowSelected_en3e4_"] {
   border-color: rgba(10, 132, 255, 0.65) !important;
   background: rgba(10, 132, 255, 0.12) !important;
@@ -1144,18 +1173,28 @@ html[data-lg-jai="on"] span[class*="_badge_en3e4_"] {
   border-radius: 9999px !important;
 }
 
-html[data-lg-jai="on"] :is(th[class*="_plusHead_en3e4_"], td[class*="_plus_en3e4_"]) {
+html[data-lg-jai="on"] :is(
+  th[class*="_plusHead_en3e4_"],
+  td[class*="_plus_en3e4_"],
+  table[data-testid="plan-comparison-table"] th[class*="_plusHead_"],
+  table[data-testid="plan-comparison-table"] td[class*="_plus_"]
+) {
   background: rgba(10, 132, 255, 0.12) !important;
-  border-color: rgba(10, 132, 255, 0.32) !important;
+  border-color: rgba(10, 132, 255, 0.34) !important;
 }
 
-html[data-lg-jai="on"] td[class*="_plus_en3e4_"] svg {
+html[data-lg-jai="on"] :is(
+  td[class*="_plus_en3e4_"] svg,
+  table[data-testid="plan-comparison-table"] td[class*="_plus_"] svg,
+  table[data-testid="plan-comparison-table"] svg[class*="_included_"]
+) {
   color: #409cff !important;
   stroke: #409cff !important;
 }
 
 html[data-lg-jai="on"] :is(
   [class*="_bonus_en3e4_"],
+  [class*="_bonus_"],
   [class*="_credit_en3e4_"],
   [class*="_signupBonus_"],
   [class*="_pill_en3e4_"]
@@ -1165,7 +1204,11 @@ html[data-lg-jai="on"] :is(
   color: rgba(255, 255, 255, 0.92) !important;
 }
 
-html[data-lg-jai="on"] button[class*="_cta_en3e4_"] {
+html[data-lg-jai="on"] :is(
+  button[class*="_cta_en3e4_"],
+  [class*="_plusSurface_"] button[class*="_primary_"],
+  [class*="_plusSurface_"] button[class*="_cta_"]
+) {
   border-radius: 9999px !important;
   background: #0a84ff !important;
   background-image: none !important;
@@ -1176,7 +1219,11 @@ html[data-lg-jai="on"] button[class*="_cta_en3e4_"] {
     0 10px 24px rgba(10, 132, 255, 0.36) !important;
 }
 
-html[data-lg-jai="on"] button[class*="_cta_en3e4_"]:hover {
+html[data-lg-jai="on"] :is(
+  button[class*="_cta_en3e4_"],
+  [class*="_plusSurface_"] button[class*="_primary_"],
+  [class*="_plusSurface_"] button[class*="_cta_"]
+):hover {
   background: #1a8eff !important;
 }
 
