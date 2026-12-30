@@ -208,6 +208,38 @@ describe('installFirefoxWebGLGuard', () => {
     restore();
   });
 
+  it('bypasses probing for connected trusted canvases marked data-lg-trusted-canvas', () => {
+    const trustedCanvas = document.createElement('canvas');
+    trustedCanvas.width = 320;
+    trustedCanvas.height = 180;
+    trustedCanvas.setAttribute('data-lg-trusted-canvas', '');
+    document.body.appendChild(trustedCanvas);
+
+    const untrustedCanvas = document.createElement('canvas');
+    untrustedCanvas.width = 120;
+    untrustedCanvas.height = 120;
+    document.body.appendChild(untrustedCanvas);
+
+    const { drawnSources, fakeWebGL } = setupCanvasMock({});
+    const restore = installFirefoxWebGLGuard();
+
+    const target = document.createElement('canvas');
+    target.width = 400;
+    target.height = 300;
+    const ctx = target.getContext('2d')!;
+
+    ctx.drawImage(trustedCanvas, 0, 0);
+    ctx.drawImage(trustedCanvas, 0, 0);
+    expect(drawnSources).toHaveLength(2);
+    expect(fakeWebGL.texImage2D).not.toHaveBeenCalled();
+
+    ctx.drawImage(untrustedCanvas, 0, 0);
+    expect(drawnSources).toHaveLength(3);
+    expect(fakeWebGL.texImage2D).toHaveBeenCalledTimes(1);
+
+    restore();
+  });
+
   it('skips drawImage monkey-patching on Chromium to avoid redundant GPU readback stalls', () => {
     const origUA = navigator.userAgent;
     Object.defineProperty(navigator, 'userAgent', {

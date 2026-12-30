@@ -56,7 +56,8 @@ function ReportIcon() {
 
 /**
  * Primary "Chat with <Character>" CTA bridged to `GlassActionButton`
- * with gooey droplet merge on click.
+ * with gooey droplet merge on click and smooth hover marquee when the
+ * character name is wider than the button interior.
  */
 function BridgedChatActionButton({ nativeButton }: { nativeButton: HTMLElement }) {
   const readState = () => ({
@@ -67,6 +68,9 @@ function BridgedChatActionButton({ nativeButton }: { nativeButton: HTMLElement }
   });
 
   const [state, setState] = useState(readState);
+  const wrapRef = React.useRef<HTMLSpanElement>(null);
+  const measureRef = React.useRef<HTMLSpanElement>(null);
+  const [marquee, setMarquee] = useState<{ maxWidth: number; shift: number; dur: number } | null>(null);
 
   useEffect(() => {
     const sync = () => {
@@ -87,24 +91,76 @@ function BridgedChatActionButton({ nativeButton }: { nativeButton: HTMLElement }
     return () => mo.disconnect();
   }, [nativeButton]);
 
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const measure = measureRef.current;
+    if (!wrap || !measure) return;
+
+    const update = () => {
+      const btn = wrap.querySelector<HTMLElement>('button[data-glass-host]');
+      if (!btn || btn.clientWidth <= 0) return;
+      // GlassActionButton size="lg": paddingLeft (24px) + apart droplet+gap (78px) = 102px
+      const available = Math.max(0, Math.floor(btn.clientWidth - 102));
+      const fullWidth = Math.ceil(measure.getBoundingClientRect().width);
+      const overflow = fullWidth - available;
+      if (available > 0 && overflow > 2) {
+        const shift = overflow + 8;
+        const dur = Number(Math.max(1.4, Math.min(5.0, shift / 48)).toFixed(2));
+        setMarquee((prev) =>
+          prev && prev.maxWidth === available && prev.shift === shift && prev.dur === dur
+            ? prev
+            : { maxWidth: available, shift, dur },
+        );
+      } else {
+        setMarquee((prev) => (prev === null ? prev : null));
+      }
+    };
+
+    update();
+    const ro = new ResizeObserver(update);
+    const btn = wrap.querySelector<HTMLElement>('button[data-glass-host]');
+    if (btn) ro.observe(btn);
+    ro.observe(measure);
+    return () => ro.disconnect();
+  }, [state.label]);
+
+  const labelStyle = marquee
+    ? ({
+        width: `${marquee.maxWidth}px`,
+        '--lg-cta-scroll': `-${marquee.shift}px`,
+        '--lg-cta-scroll-dur': `${marquee.dur}s`,
+      } as React.CSSProperties)
+    : undefined;
+
   return (
-    <GlassActionButton
-      material="tinted"
-      size="lg"
-      disabled={state.disabled}
-      pendingLabel="Opening chat"
-      successLabel="Opening"
-      resetAfter={2200}
-      className="w-full justify-center bg-[#0a84ff] text-white"
-      onAction={() => {
-        nativeButton.click();
-        return new Promise<void>((resolve) => {
-          window.setTimeout(resolve, 360);
-        });
-      }}
-    >
-      {state.label}
-    </GlassActionButton>
+    <span ref={wrapRef} className="lg-cta-bridge-wrap">
+      <span ref={measureRef} className="lg-cta-label-measure" aria-hidden="true">
+        {state.label}
+      </span>
+      <GlassActionButton
+        material="tinted"
+        size="lg"
+        disabled={state.disabled}
+        pendingLabel="Opening chat"
+        successLabel="Opening"
+        resetAfter={2200}
+        className="w-full justify-center bg-[#0a84ff] text-white"
+        onAction={() => {
+          nativeButton.click();
+          return new Promise<void>((resolve) => {
+            window.setTimeout(resolve, 360);
+          });
+        }}
+      >
+        <span
+          className="lg-cta-label-viewport"
+          data-lg-cta-clipped={marquee ? 'true' : undefined}
+          style={labelStyle}
+        >
+          <span className="lg-cta-label-text">{state.label}</span>
+        </span>
+      </GlassActionButton>
+    </span>
   );
 }
 
@@ -323,7 +379,7 @@ export function CharacterControlsBridge() {
       // 0. Hero card title (`_title_isbad_` / `_titleReddit_isbad_` / themed variants) -> layout A4 (split eyebrow/name, centered)
       document
         .querySelectorAll<HTMLElement>(
-          ':is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]) :is([class*="_title_isbad_"], [class*="_title"][class*="_isbad_"])',
+          ':is(.character-card-box:not([class*="_avatarRow"]), [class*="_card"][class*="_isbad_"]) :is([class*="_title_isbad_"], [class*="_title"][class*="_isbad_"])',
         )
         .forEach((titleEl) => {
           if (enhancedTitles.has(titleEl)) return;
@@ -356,10 +412,10 @@ export function CharacterControlsBridge() {
 
         const leftFooterHost =
           document.querySelector<HTMLElement>(
-            ':is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]) [class*="_actions_isbad_"]',
+            ':is(.character-card-box:not([class*="_avatarRow"]), [class*="_card"][class*="_isbad_"]) [class*="_actions"][class*="_isbad_"]',
           ) ??
           document.querySelector<HTMLElement>(
-            ':is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]) :is(.character-card-stack, [class*="_stack_isbad_"])',
+            ':is(.character-card-box:not([class*="_avatarRow"]), [class*="_card"][class*="_isbad_"]) :is(.character-card-stack, [class*="_stack"][class*="_isbad_"])',
           );
 
         bar.setAttribute(REPLACED_ATTR, 'true');

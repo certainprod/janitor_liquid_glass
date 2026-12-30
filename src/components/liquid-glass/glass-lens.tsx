@@ -200,6 +200,21 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     let selectedColor = 'white'
     /** The track the options sit on, as the clear lens shows it. */
     let track: Rgb = [1, 1, 1]
+    /** Cached resting height & container rect so spring overshoot and travel frames never force reflows. */
+    let baseH = 0
+    let rootBox = { left: 0, top: 0, width: 0, height: 0 }
+    let boxDirty = true
+    let backdropCanvas: HTMLCanvasElement | null = null
+    let backdropDirty = true
+    let backdropKey = ''
+    let paintedKey = ''
+    let paintRev = 0
+    const readRootBox = () => {
+      const a = root.getBoundingClientRect()
+      rootBox = { left: a.left, top: a.top, width: a.width, height: a.height }
+      boxDirty = false
+      return rootBox
+    }
     const luminance = (c: readonly number[]) => {
       const [r, g, b] = c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
       return 0.2126 * r + 0.7152 * g + 0.0722 * b
@@ -228,6 +243,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       my.x = b.y
       mw.x = b.w
       mh.x = b.h
+      baseH = b.h
       mr.x = b.r ?? Math.min(b.w, b.h) / 2
       mx.v = my.v = mw.v = mh.v = mr.v = 0
     }
@@ -286,7 +302,13 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       view.dirty = true
       setTimeout(() => {
         const el = root.querySelector('[data-glass-highlight]')?.parentElement
-        if (!active && el) selectedColor = getComputedStyle(el).color
+        if (!active && el) {
+          const nextColor = getComputedStyle(el).color
+          if (nextColor !== selectedColor) {
+            selectedColor = nextColor
+            paintRev++
+          }
+        }
       }, 400)
     }
     let wasTraveling = false
@@ -329,8 +351,11 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
         wasTraveling = traveling
         // Glass apart from the selection stays clear, on its way out too.
         const open = pressed || traveling || apart
-        if (!open || leaving) delete root.dataset.glassTraveling
-        else if ('glassMoving' in root.dataset) root.dataset.glassTraveling = ''
+        if (!open || leaving) {
+          if ('glassTraveling' in root.dataset) delete root.dataset.glassTraveling
+        } else if ('glassMoving' in root.dataset && !('glassTraveling' in root.dataset)) {
+          root.dataset.glassTraveling = ''
+        }
         const e = stepSpring(press, open ? 1 : 0, SPRINGS.press, dt)
         const g = stepSpring(bud, leaving ? 0 : 1, SPRINGS.press, dt)
         if (leaving && bud.x < 0.02) {
@@ -353,11 +378,14 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
         const pc = clamp(press.x)
         const frost = 1 - pc
         const padX = 16
-        // Room for the larger of the lens and its target: it may travel between sizes.
-        const tall = Math.max(target.h, mh.x)
+        // Room for the larger of the lens and its target: kept at resting height so spring overshoot
+        // never resizes the canvas mid-animation.
+        const tall = Math.max(target.h, baseH || mh.x)
         const padTop = Math.round(tall * 0.3 + 6)
         const padBottom = Math.round(tall * 1.1 + 8)
-        const box = root.getBoundingClientRect()
+        const box = boxDirty ? readRootBox() : rootBox
+        const w = Math.round(box.width) + 2 * padX
+        const h = Math.round(box.height) + padTop + padBottom
         // The optics follow the lens's own height, so they scale as it changes size.
         const unit = (mh.x / OPTION_UNITS) * s
         const swell = 1 + TRAVEL_H * p
@@ -370,8 +398,8 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
         return {
           left: -padX,
           top: -padTop,
-          width: root.offsetWidth + 2 * padX,
-          height: root.offsetHeight + padTop + padBottom,
+          width: w,
+          height: h,
           unit,
           cx: padX + mx.x,
           cy: padTop + my.x,
@@ -393,27 +421,54 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
           refraction: {
             paint: (back, front) => {
               const clearLens = root.hasAttribute('data-glass-clear-lens')
+              const travelingFlag = 'glassTraveling' in root.dataset ? 1 : 0
+              const dpr = Math.min(window.devicePixelRatio || 1, 2)
+              const nextKey = `${w}x${h}|${dpr}|${clearLens ? 1 : 0}|${travelingFlag}|${selectedColor}|${paintRev}|${clearLens ? `${Math.round(box.left)},${Math.round(box.top)}` : ''}`
+              if ((!clearLens || !backdropDirty) && nextKey === paintedKey) return false
               if (clearLens) {
-                drawAround(
-                  back,
-                  document.body,
-                  { left: box.left - padX, top: box.top - padTop, width: root.offsetWidth + 2 * padX, height: root.offsetHeight + padTop + padBottom },
-                  0,
-                  {
-                    skip: (el) => el === canvas || el === root || root.contains(el) || el.hasAttribute('data-glass-skip'),
-                    onStale: () => {
-                      view.dirty = true
-                      engine.wake()
-                    },
-                  },
-                )
+                const bKey = `${w}x${h}|${dpr}|${Math.round(box.left)},${Math.round(box.top)}`
+                if (backdropDirty || bKey !== backdropKey || !backdropCanvas) {
+                  const bw = Math.max(2, Math.round(w * dpr))
+                  const bh = Math.max(2, Math.round(h * dpr))
+                  backdropCanvas ??= document.createElement('canvas')
+                  if (backdropCanvas.width !== bw || backdropCanvas.height !== bh) {
+                    backdropCanvas.width = bw
+                    backdropCanvas.height = bh
+                  }
+                  const bctx = backdropCanvas.getContext('2d')
+                  if (bctx) {
+                    bctx.setTransform(1, 0, 0, 1, 0, 0)
+                    bctx.clearRect(0, 0, bw, bh)
+                    bctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+                    backdropDirty = false
+                    backdropKey = bKey
+                    drawAround(
+                      bctx,
+                      document.body,
+                      { left: box.left - padX, top: box.top - padTop, width: w, height: h },
+                      0,
+                      {
+                        skip: (el) => el === canvas || el === root || root.contains(el) || el.hasAttribute('data-glass-skip'),
+                        onStale: () => {
+                          backdropDirty = true
+                          paintedKey = ''
+                          view.dirty = true
+                          engine.wake()
+                        },
+                      },
+                    )
+                  }
+                }
+                if (backdropCanvas) back.drawImage(backdropCanvas, 0, 0, w, h)
               }
               back.translate(padX, padTop)
               front.translate(padX, padTop)
               paintOptions(back, front, root, selectedColor, through, () => {
+                paintedKey = ''
                 view.dirty = true
                 engine.wake()
               })
+              paintedKey = nextKey
             },
             refract: lerp(6, 37, pc) * OPTICS * lerp(0.06, 1, pc),
             magnify: 0.12 * pc,
@@ -428,7 +483,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
           reflection: {
             height: tall,
             paint: (around, reach) => {
-              drawAround(around, document.body, { left: box.left - padX, top: box.top - padTop, width: root.offsetWidth + 2 * padX, height: root.offsetHeight + padTop + padBottom }, reach, {
+              drawAround(around, document.body, { left: box.left - padX, top: box.top - padTop, width: w, height: h }, reach, {
                 skip: (el) => el === canvas || el.hasAttribute('data-glass-skip'),
                 onStale: () => {
                   view.dirty = true
@@ -464,14 +519,14 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       const a = root.getBoundingClientRect()
       const b = el.getBoundingClientRect()
       if (b.width < 2 || b.height < 2) return null
-      const c = engine.resolveColor(getComputedStyle(hl).backgroundColor)
-      color = [c[0], c[1], c[2]]
+      rootBox = { left: a.left, top: a.top, width: a.width, height: a.height }
+      boxDirty = false
       const s = engine.resolveColor(surfaceColorOf(root.parentElement))
-      surface = root.hasAttribute('data-glass-clear-lens') && s[0] < 0.14 && s[1] < 0.14 && s[2] < 0.18
-        ? [0.22, 0.27, 0.36]
-        : [s[0], s[1], s[2]]
+      surface = [s[0], s[1], s[2]]
       const t = engine.resolveColor(getComputedStyle(root).backgroundColor)
       track = [lerp(s[0], t[0], t[3]), lerp(s[1], t[1], t[3]), lerp(s[2], t[2], t[3])]
+      const c = engine.resolveColor(getComputedStyle(hl).backgroundColor)
+      color = [lerp(track[0], c[0], c[3]), lerp(track[1], c[1], c[3]), lerp(track[2], c[2], c[3])]
       const st = getComputedStyle(el)
       if (!active) selectedColor = st.color
       // The corners the highlight shows: its own, or its option's when the option clips it.
@@ -503,10 +558,12 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       }
       if (!slide || byKey || !next || !old || !view.visible || reduced.matches) {
         target = next
+        paintRev++
         if (active && !pressed) stop()
         return
       }
       selectedColor = keepColor
+      paintRev++
       start()
       target = next
       engine.wake()
@@ -600,6 +657,9 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       clearTimeout(graceTimer)
       // A new press ends glass that was on its way out.
       if (leaving) stop()
+      readRootBox()
+      backdropDirty = true
+      paintedKey = ''
       syncOrientation()
       pressed = true
       finger = e.pointerId
@@ -626,15 +686,45 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     root.addEventListener('pointerdown', onDown)
     root.addEventListener('keydown', onKey, { capture: true })
     root.addEventListener('dragstart', onDragStart)
+    const onScroll = () => {
+      boxDirty = true
+      backdropDirty = true
+    }
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true })
     const touchAction = root.style.touchAction
     syncOrientation()
-    const mo = new MutationObserver(() => syncOrientation())
-    mo.observe(root, { attributes: true, attributeFilter: ['aria-orientation', 'data-orientation'] })
+    const mo = new MutationObserver((records) => {
+      let orientChanged = false
+      let contentChanged = false
+      for (const r of records) {
+        if (r.type === 'attributes') {
+          if (r.attributeName === 'aria-orientation' || r.attributeName === 'data-orientation') orientChanged = true
+          else contentChanged = true
+        } else {
+          contentChanged = true
+        }
+      }
+      if (orientChanged) syncOrientation()
+      if (contentChanged) {
+        paintRev++
+        paintedKey = ''
+      }
+    })
+    mo.observe(root, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['aria-orientation', 'data-orientation', 'data-glass-clear-lens'],
+    })
     const io = new IntersectionObserver(([entry]) => {
       view.visible = entry.isIntersecting
     })
     io.observe(root)
     const ro = new ResizeObserver(() => {
+      boxDirty = true
+      backdropDirty = true
+      paintRev++
       syncOrientation()
       if (!active) sync(false)
     })
@@ -644,9 +734,12 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     return () => {
       engine.remove(view)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
+      if (backdropCanvas) backdropCanvas.width = backdropCanvas.height = 0
+      backdropCanvas = null
       io.disconnect()
       ro.disconnect()
       mo.disconnect()
+      window.removeEventListener('scroll', onScroll, true)
       root.removeEventListener('pointerdown', onDown)
       root.removeEventListener('keydown', onKey, { capture: true })
       root.removeEventListener('dragstart', onDragStart)

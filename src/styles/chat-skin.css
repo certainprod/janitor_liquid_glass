@@ -2284,7 +2284,7 @@ html[data-lg-jai="on"][data-lg-route="chat"] ::-webkit-scrollbar-track {
   html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_rum1c_"],
   html[data-lg-jai="on"][data-lg-route="chat"] [class*="_panel_"][class*="_docs_"],
   html[data-lg-jai="on"][data-lg-route="chat"] [data-chat-composer="true"]::before,
-  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"][data-lg-streaming-msg="true"] [class*="_container_1hqc4_"] :is(p, li, blockquote, pre) {
+  html[data-lg-jai="on"][data-lg-route="chat"] [class*="_messageDisplayWrapper_"][data-lg-streaming-msg="true"] :is([class*="_container_1hqc4_"], [class*="_markdown" i]) :is(p, li, blockquote, pre) {
     transition: none !important;
     animation: none !important;
   }

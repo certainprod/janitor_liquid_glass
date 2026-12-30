@@ -171,6 +171,11 @@ describe('CatalogControlsBridge & GlassShellRoot WebGL routing', () => {
     expect(tabsSlot).not.toBeNull();
     expect(periodSlot).not.toBeNull();
 
+    // Catalog GlassTabs re-enables clearLens for real backdrop refraction
+    expect(radioSlot!.querySelector('[data-glass-host]')?.hasAttribute('data-glass-clear-lens')).toBe(true);
+    expect(tabsSlot!.querySelector('[data-glass-host]')?.hasAttribute('data-glass-clear-lens')).toBe(true);
+    expect(periodSlot!.querySelector('[data-glass-host]')?.hasAttribute('data-glass-clear-lens')).toBe(true);
+
     // Nullable active state on default Home filter bar: no button falsely checked
     const tabButtons = Array.from(tabsSlot!.querySelectorAll<HTMLButtonElement>('[role="radio"]'));
     expect(tabButtons.map((b) => b.textContent)).toEqual([
@@ -211,6 +216,49 @@ describe('CatalogControlsBridge & GlassShellRoot WebGL routing', () => {
     expect(filterBar.hasAttribute('data-lg-replaced')).toBe(false);
     expect(periodToggle.hasAttribute('data-lg-replaced')).toBe(false);
     expect(document.querySelector('[data-lg-portal-slot]')).toBeNull();
+  });
+
+  it('bridges period toggle and filter tabs even when CSS-module hashes rotate', () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+
+    const filterBar = document.createElement('div');
+    filterBar.className = '_container_xyz99_4 jn-filter-bar';
+    const t1 = document.createElement('button');
+    t1.textContent = 'Following';
+    const t2 = document.createElement('button');
+    t2.className = '_tab_xyz99_34 _active_xyz99_67';
+    t2.textContent = 'Trending';
+    filterBar.append(t1, t2);
+
+    const periodToggle = document.createElement('div');
+    periodToggle.className = '_periodToggle_abc12_1';
+    const p1 = document.createElement('button');
+    p1.className = '_periodButton_abc12_5';
+    p1.textContent = '24hrs';
+    const p2 = document.createElement('button');
+    p2.className = '_periodButton_abc12_5 _periodActive_abc12_9';
+    p2.textContent = 'Weekly';
+    periodToggle.append(p1, p2);
+
+    document.body.append(filterBar, periodToggle);
+
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = ReactDOM.createRoot(host);
+    act(() => {
+      root!.render(<CatalogControlsBridge />);
+    });
+
+    const tabsSlot = document.querySelector<HTMLElement>('[data-lg-portal-slot="catalog-tabs"]');
+    const periodSlot = document.querySelector<HTMLElement>('[data-lg-portal-slot="catalog-period"]');
+    expect(tabsSlot).not.toBeNull();
+    expect(periodSlot).not.toBeNull();
+
+    const tabBtns = Array.from(tabsSlot!.querySelectorAll<HTMLButtonElement>('[role="radio"]'));
+    expect(tabBtns[1].getAttribute('aria-checked')).toBe('true');
+
+    const periodBtns = Array.from(periodSlot!.querySelectorAll<HTMLButtonElement>('[role="radio"]'));
+    expect(periodBtns[1].getAttribute('aria-checked')).toBe('true');
   });
 
   it('syncs data-lg-panel-open and data-lg-peek-open in Lite mode, ignores non-drawer dialogs, and cleans up on unmount', async () => {

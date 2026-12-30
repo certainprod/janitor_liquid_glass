@@ -21,7 +21,9 @@ html[data-lg-jai="on"][data-lg-route="profile"] .pp-uc-background :is(
   .profile-background-box-2,
   .profile-background-box-3,
   [class*="_tint_4bjuh_"],
-  [class*="_sheen_4bjuh_"]
+  [class*="_tint_"],
+  [class*="_sheen_4bjuh_"],
+  [class*="_sheen_"]
 ) {
   background: transparent !important;
   background-color: transparent !important;
@@ -158,7 +160,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]):not([data-lg-route="character
 }
 
 /* Dark smoked glass footer on profiles so white text stays legible on bright/white creator themes */
-html[data-lg-jai="on"][data-lg-route="profile"] :is(footer.pp-footer, footer[class*="_footer_iuvhl_"]) {
+html[data-lg-jai="on"][data-lg-route="profile"] :is(footer.pp-footer, footer[class*="_footer_iuvhl_"], footer[class*="_footer_"]) {
   background: var(--lg-surface-floating-dark) !important;
   backdrop-filter: blur(18px) saturate(1.5) !important;
   -webkit-backdrop-filter: blur(18px) saturate(1.5) !important;
@@ -173,7 +175,7 @@ html[data-lg-jai="on"][data-lg-route="profile"] :is(footer.pp-footer, footer[cla
   color: rgba(255, 255, 255, 0.9) !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="profile"] :is(footer.pp-footer, footer[class*="_footer_iuvhl_"]) :is(a[class*="_link_iuvhl_"], button[class*="_languageLink_iuvhl_"]) {
+html[data-lg-jai="on"][data-lg-route="profile"] :is(footer.pp-footer, footer[class*="_footer_iuvhl_"], footer[class*="_footer_"]) :is(a[class*="_link_iuvhl_"], a[class*="_link_"], button[class*="_languageLink_iuvhl_"], button[class*="_languageLink_"]) {
   color: rgba(255, 255, 255, 0.82) !important;
 }
 

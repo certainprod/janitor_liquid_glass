@@ -15,6 +15,7 @@ const EXCLUDED_ANCESTOR_SELECTOR = [
   '[data-lg-overlay-root]',
   '[data-lg-portal-slot]',
   '[class*="_description_"]',
+  '[class*="_description"][class*="_isbad_"]',
 ].join(', ');
 
 const MIN_LATIN_LETTERS = 4;

@@ -7,10 +7,10 @@ const DESC_LINE_HEIGHT_PX = 12 * 1.42;
 const TAG_ROW_PITCH_PX = 27.5;
 const DESC_LINES_VAR = '--lg-card-desc-lines';
 
-const CARD_SELECTOR = '.pp-cc-wrapper';
-const TITLE_SELECTOR = '.pp-cc-name';
-const TAG_LIST_SELECTOR = '.pp-cc-tags .chakra-wrap__list, .pp-cc-tags ul';
-const DESC_SELECTOR = '.pp-cc-description';
+const CARD_SELECTOR = '.pp-cc-wrapper, .profile-character-card-wrapper';
+const TITLE_SELECTOR = '.pp-cc-name, [class*="_nameRow_"] > [class*="_name"]';
+const TAG_LIST_SELECTOR = ':is(.pp-cc-tags, [class*="_tags_"]) :is(.chakra-wrap__list, ul, [class*="_tagsList_"])';
+const DESC_SELECTOR = '.pp-cc-description, [class*="_descriptionMarkdown_"]';
 const HIDDEN_ATTR = 'data-lg-tag-hidden';
 const MORE_ATTR = 'data-lg-tag-more';
 const TITLE_CLIPPED_ATTR = 'data-lg-title-clipped';

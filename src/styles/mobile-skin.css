@@ -780,7 +780,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
   a[href*="/register"],
   button[class*="login" i],
   button[class*="register" i]
-):not([class*="_description_"] *):not([class*="_comment"] *) {
+):not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *):not([class*="_comment"] *) {
   border-radius: 9999px !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   background: rgba(255, 255, 255, 0.1) !important;
@@ -790,7 +790,7 @@ html[data-lg-jai="on"]:not([data-lg-route="chat"]) :is(
     0 8px 24px rgba(0, 0, 0, 0.26) !important;
 }
 
-html[data-lg-jai="on"]:not([data-lg-route="chat"]) a[href*="/register"]:not([class*="_description_"] *):not([class*="_comment"] *) {
+html[data-lg-jai="on"]:not([data-lg-route="chat"]) a[href*="/register"]:not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *):not([class*="_comment"] *) {
   background: rgba(10, 132, 255, 0.85) !important;
   border-color: rgba(255, 255, 255, 0.34) !important;
   box-shadow:

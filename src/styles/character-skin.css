@@ -30,13 +30,13 @@ html[data-lg-jai="on"][data-lg-route="character"] .chakra-modal__content *,
 html[data-lg-jai="on"][data-lg-route="character"] [role="dialog"] *,
 html[data-lg-jai="on"][data-lg-route="character"] [role="menu"] *,
 html[data-lg-jai="on"][data-lg-route="character"] [role="tooltip"] *,
-html[data-lg-jai="on"][data-lg-route="character"] :is(div, p, span, a, label, button, strong, b, em, small, time, li, input, textarea):not([class*="_description_"]):not([class*="_description_"] *):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *) {
+html[data-lg-jai="on"][data-lg-route="character"] :is(div, p, span, a, label, button, strong, b, em, small, time, li, input, textarea):not([class*="_description_"]):not([class*="_description"][class*="_isbad_"]):not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *):not([data-lg-overlay-root] *):not([data-lg-portal-slot] *) {
   font-family: var(--lg-font-sans) !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] h1:not([class*="_description_"] *),
-html[data-lg-jai="on"][data-lg-route="character"] h2:not([class*="_description_"] *),
-html[data-lg-jai="on"][data-lg-route="character"] h3:not([class*="_description_"] *),
+html[data-lg-jai="on"][data-lg-route="character"] h1:not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *),
+html[data-lg-jai="on"][data-lg-route="character"] h2:not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *),
+html[data-lg-jai="on"][data-lg-route="character"] h3:not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *),
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_header_13utz_"] {
   font-family: var(--lg-font-display) !important;
   letter-spacing: -0.02em !important;
@@ -609,7 +609,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is([role="tooltip"]:not([clas
  *    Preserves creator custom HTML inside `[class*="_description_"]`
  * ============================================================================ */
 
-html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) {
+html[data-lg-jai="on"][data-lg-route="character"] :is(.box, .character-card-box[class*="_avatarRow"], [class*="_avatarRow"][class*="_isbad_"]):has(img.avatar-image) {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -623,13 +623,13 @@ html[data-lg-jai="on"][data-lg-route="character"] img.avatar-image {
 }
 
 /* Author pill (`by: @real_mashiro`) -> translucent frosted glass instead of flat gold/black box */
-html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) :is(div, a, span):has(> a[href*="/profiles/"]),
-html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) a[href*="/profiles/"] {
+html[data-lg-jai="on"][data-lg-route="character"] :is(.box, .character-card-box):has(img.avatar-image) :is(div, a, span):has(> a[href*="/profiles/"]),
+html[data-lg-jai="on"][data-lg-route="character"] :is(.box, .character-card-box):has(img.avatar-image) a[href*="/profiles/"] {
   border-radius: 9999px !important;
   transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) :is(div, span):has(> a[href*="/profiles/"]) {
+html[data-lg-jai="on"][data-lg-route="character"] :is(.box, .character-card-box):has(img.avatar-image) :is(div, span):has(> a[href*="/profiles/"]) {
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow:
@@ -637,19 +637,19 @@ html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) :is
     0 4px 14px rgba(0, 0, 0, 0.2) !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) :is(div, span):has(> a[href*="/profiles/"]):hover {
+html[data-lg-jai="on"][data-lg-route="character"] :is(.box, .character-card-box):has(img.avatar-image) :is(div, span):has(> a[href*="/profiles/"]):hover {
   background: rgba(255, 255, 255, 0.14) !important;
   border-color: rgba(255, 255, 255, 0.34) !important;
   transform: translateY(-1px);
 }
 
 /* Like/Favorite counter & heart button next to author pill */
-html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) button:has(svg) {
+html[data-lg-jai="on"][data-lg-route="character"] :is(.box, .character-card-box):has(img.avatar-image) button:has(svg) {
   border-radius: 9999px !important;
   transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] .box:has(img.avatar-image) button:has(svg):hover {
+html[data-lg-jai="on"][data-lg-route="character"] :is(.box, .character-card-box):has(img.avatar-image) button:has(svg):hover {
   transform: scale(1.06);
 }
 
@@ -659,7 +659,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
   a[href*="tag="],
   a[href*="tag_id="],
   a[href*="custom_tags="]
-):not([class*="_description_"] *) {
+):not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *) {
   display: inline-flex !important;
   border-radius: 9999px !important;
   text-decoration: none !important;
@@ -679,9 +679,9 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
   span[class*="_limitlessLg_"],
   a[href*="/tags/"] > span:not(.pp-cc-tags-custom),
   a[href*="tag_id="] > span:not(.pp-cc-tags-custom),
-  .box:has(img.avatar-image) [class*="tag" i]:not(.pp-cc-tags-custom):not(a):not(:has(> span)):not([class*="list" i]):not([class*="wrapper" i]):not([class*="container" i]):not([class*="group" i]):not([class*="row" i]):not([class*="_description_"] *),
-  .box:has(img.avatar-image) .chakra-tag:not(.pp-cc-tags-custom):not(:has(> span)):not([class*="_description_"] *)
-):not([class*="_description_"] *) {
+  :is(.box, .character-card-box):has(img.avatar-image) [class*="tag" i]:not(.pp-cc-tags-custom):not(.pp-cc-ribbon *):not(a):not(:has(> span)):not([class*="list" i]):not([class*="wrapper" i]):not([class*="container" i]):not([class*="group" i]):not([class*="row" i]):not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *),
+  :is(.box, .character-card-box):has(img.avatar-image) .chakra-tag:not(.pp-cc-tags-custom):not(.pp-cc-ribbon *):not(:has(> span)):not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *)
+):not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *) {
   background: rgba(255, 255, 255, 0.08) !important;
   background-image: none !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
@@ -701,7 +701,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
 html[data-lg-jai="on"][data-lg-route="character"] :is(
   span[class*="_limitlessLg_"],
   .pp-tag-limitless
-):not([class*="_description_"] *) {
+):not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *) {
   background: rgba(255, 96, 140, 0.15) !important;
   border-color: rgba(255, 132, 168, 0.34) !important;
   color: rgba(255, 222, 232, 0.96) !important;
@@ -714,7 +714,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
   a[href*="/tags/"] > span,
   a[href*="tag_id="] > span,
   a[href*="custom_tags="] > span
-):not([class*="_description_"] *):hover {
+):not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *):hover {
   background: rgba(255, 255, 255, 0.15) !important;
   border-color: rgba(255, 255, 255, 0.34) !important;
   color: #ffffff !important;
@@ -725,7 +725,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
 html[data-lg-jai="on"][data-lg-route="character"] :is(
   .pp-cc-tags-custom,
   a[href*="custom_tags="] > span
-):not([class*="_description_"] *) {
+):not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *) {
   border-radius: 9999px !important;
   padding: 4px 12px !important;
   font-family: var(--lg-font-sans) !important;
@@ -743,7 +743,7 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
 html[data-lg-jai="on"][data-lg-route="character"] :is(
   .pp-cc-tags-custom,
   a[href*="custom_tags="] > span
-):not([class*="_description_"] *):hover {
+):not([class*="_description_"] *):not([class*="_description"][class*="_isbad_"] *):hover {
   background: color-mix(in srgb, var(--tag-accent, currentColor) 24%, rgba(255, 255, 255, 0.1)) !important;
   border-color: color-mix(in srgb, var(--tag-accent, currentColor) 50%, rgba(255, 255, 255, 0.2)) !important;
   color: #ffffff !important;
@@ -884,9 +884,15 @@ html[data-lg-jai="on"][data-lg-route="character"] textarea:focus {
 }
 
 /* Neutralize native purple gradient backdrop & overlay layers behind the main character hero card */
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_background_gj1jh_"],
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_overlay_gj1jh_"],
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_baseOverlay_gj1jh_"] {
+html[data-lg-jai="on"][data-lg-route="character"] :is(
+  [class*="_background_gj1jh_"],
+  [class*="_overlay_gj1jh_"],
+  [class*="_baseOverlay_gj1jh_"],
+  [class*="_patternOverlay_gj1jh_"],
+  [class*="Pattern"][class*="_gj1jh_"],
+  [class*="Highlight"][class*="_gj1jh_"],
+  [class*="_gj1jh_"]:empty
+) {
   background: transparent !important;
   background-image: none !important;
   background-color: transparent !important;
@@ -903,16 +909,16 @@ html[data-lg-jai="on"][data-lg-route="character"] [data-lg-char-header-hidden="t
 }
 
 /* Balance bottom padding below relocated Block / Report footer (14px top = 14px bottom) */
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_actions_isbad_"]:has(> [data-lg-char-actions-footer="true"]) {
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_actions"][class*="_isbad_"]:has(> [data-lg-char-actions-footer="true"]) {
   margin-bottom: 0 !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]):has([data-lg-char-actions-footer="true"]) {
+html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box:not([class*="_avatarRow"]), [class*="_card"][class*="_isbad_"]):has([data-lg-char-actions-footer="true"]) {
   padding-bottom: 14px !important;
 }
 
 /* Main character hero card outer shell (`_card_isbad_` & themed variants like `_cardReddit_isbad_`) — clean neutral macOS Tahoe smoked glass (Tier 3) */
-html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]) {
+html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box:not([class*="_avatarRow"]), [class*="_card"][class*="_isbad_"]) {
   background: rgba(16, 19, 28, 0.74) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -974,8 +980,59 @@ html[data-lg-jai="on"][data-lg-route="character"] [data-lg-portal-slot="char-cha
   box-sizing: border-box !important;
 }
 
+/* Marquee scroll on hover when "Chat with <long name>" overflows the button interior */
+html[data-lg-jai="on"][data-lg-route="character"] .lg-cta-bridge-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] .lg-cta-label-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--lg-font-sans);
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] .lg-cta-label-viewport {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] .lg-cta-label-viewport[data-lg-cta-clipped="true"] {
+  overflow: hidden;
+  justify-content: flex-start;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] .lg-cta-label-text {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-lg-jai="on"][data-lg-route="character"] .lg-cta-label-viewport[data-lg-cta-clipped="true"] .lg-cta-label-text {
+    transform: translateX(0);
+    transition: transform var(--lg-cta-scroll-dur, 2s) cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  html[data-lg-jai="on"][data-lg-route="character"] [data-lg-portal-slot="char-chat-cta"] button[data-glass-host]:hover .lg-cta-label-viewport[data-lg-cta-clipped="true"] .lg-cta-label-text {
+    transform: translateX(var(--lg-cta-scroll, -24px));
+  }
+  html[data-lg-jai="on"][data-lg-route="character"] [data-lg-portal-slot="char-chat-cta"] button[data-glass-host]:hover .lg-cta-label-viewport[data-lg-cta-clipped="true"] {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  }
+}
+
 /* Default light-grey Chakra buttons inside character hero card ("Click to see more") -> Tahoe glass pill */
-html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]) button.chakra-button:not([data-lg-portal-slot] *) {
+html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box:not([class*="_avatarRow"]), [class*="_card"][class*="_isbad_"]) button.chakra-button:not([data-lg-portal-slot] *) {
   border-radius: 9999px !important;
   background: rgba(255, 255, 255, 0.1) !important;
   background-image: none !important;
@@ -987,14 +1044,14 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box, [clas
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]) button.chakra-button:not([data-lg-portal-slot] *):hover {
+html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box:not([class*="_avatarRow"]), [class*="_card"][class*="_isbad_"]) button.chakra-button:not([data-lg-portal-slot] *):hover {
   background: rgba(255, 255, 255, 0.16) !important;
   border-color: rgba(255, 255, 255, 0.32) !important;
   color: #ffffff !important;
 }
 
 /* Remove gold/purple border from creator badge & make it neutral frosted glass */
-html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]) a[href*="/profiles/"] {
+html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box:not([class*="_avatarRow"]), [class*="_card"][class*="_isbad_"]) a[href*="/profiles/"] {
   border-color: rgba(255, 255, 255, 0.2) !important;
 }
 
@@ -1135,8 +1192,8 @@ html[data-lg-jai="on"][data-lg-route="character"] :is(
   color: #ffd4d1 !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]) a[href*="/profiles/"],
-html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box, [class*="_card_isbad_"], [class*="_card"][class*="_isbad_"]) a[href*="/profiles/"] span,
+html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box:not([class*="_avatarRow"]), [class*="_card"][class*="_isbad_"]) a[href*="/profiles/"],
+html[data-lg-jai="on"][data-lg-route="character"] :is(.character-card-box:not([class*="_avatarRow"]), [class*="_card"][class*="_isbad_"]) a[href*="/profiles/"] span,
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_heading_13utz_"],
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_heading_kkcf6_"] {
   color: rgba(255, 255, 255, 0.92) !important;
@@ -1151,9 +1208,9 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_characterInfoHeader_
   background: none !important;
 }
 
-/* Bio backdrop (`_description_isbad_`): clean neutral smoked glass + SF Pro base font (Tier 3)
+/* Bio backdrop (`_description_isbad_` & themed variants like `_descriptionReddit_isbad_`): clean neutral smoked glass + SF Pro base font (Tier 3)
  * while preserving any custom creator HTML/inline styles inside the bio. */
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_description_isbad_"] {
+html[data-lg-jai="on"][data-lg-route="character"] :is([class*="_description_isbad_"], [class*="_description"][class*="_isbad_"]) {
   background: rgba(16, 19, 28, 0.68) !important;
   background-image: none !important;
   backdrop-filter: none !important;
@@ -1213,6 +1270,7 @@ html[data-lg-jai="on"][data-lg-route="character"] li[class*="_item_1ww5p_"] {
 
 html[data-lg-jai="on"][data-lg-route="character"] :is(
   [class*="_itemPinned_1ww5p_"],
+  [class*="_itemPinned"][class*="_1ww5p_"],
   li[class*="_item_1ww5p_"]:has([class*="_pinnedLabel_"]),
   li[class*="_item_1ww5p_"]:has([class*="_pinnedText_"]),
   li[class*="_item_1ww5p_"]:has([class*="pinned" i])
@@ -1261,12 +1319,12 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp
   transition: transform 180ms var(--lg-ease-out), border-color 150ms ease, background-color 150ms ease !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper[class*="_wrapperDefault_"] {
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) {
   background: rgba(16, 20, 30, 0.76) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper[class*="_wrapperDefault_"]:hover {
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]):hover {
   background: rgba(24, 28, 40, 0.84) !important;
   border-color: rgba(255, 255, 255, 0.22) !important;
 }
@@ -1286,7 +1344,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp
 }
 
 /* Strip native purple/magenta gradient backdrop layers ONLY on default cards (preserve event palettes!) */
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper[class*="_wrapperDefault_"] :is(.pp-cc-gradient-1, .pp-cc-gradient-2, .pp-cc-gradient-3) {
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) :is(.pp-cc-gradient-1, .pp-cc-gradient-2, .pp-cc-gradient-3) {
   background: none !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -1414,8 +1472,40 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp
   margin-bottom: 0 !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-description :is(img, picture, figure, video, iframe, hr) {
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-description:not([data-lg-desc-media="true"]) :is(img, picture, figure, video, iframe, hr) {
   display: none !important;
+}
+
+/* Compact mini-banner for cards whose description contains only an image/video (no text) */
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-description[data-lg-desc-media="true"] {
+  display: block !important;
+  height: calc(var(--lg-card-desc-lines, 3) * 12px * 1.42) !important;
+  -webkit-line-clamp: unset !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-description[data-lg-desc-media="true"] > :not(:has(img, picture, video)):not(img):not(picture):not(video),
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-description[data-lg-desc-media="true"] :is(hr, br) {
+  display: none !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-description[data-lg-desc-media="true"] :is(p, span, a, figure, picture, div):has(img, picture, video) {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-description[data-lg-desc-media="true"] :is(img, video) {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 25% !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-description[data-lg-desc-clipped="true"] {
@@ -1443,13 +1533,13 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp
 }
 
 /* Subtle glass hairline divider (replace purple line + sparkle image ONLY on default cards) */
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper[class*="_wrapperDefault_"] .pp-cc-star-line {
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) .pp-cc-star-line {
   border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
   background: none !important;
   margin: 4px 10px 0 !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper[class*="_wrapperDefault_"] .pp-cc-star {
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"]) .pp-cc-star {
   display: none !important;
 }
 
@@ -1502,7 +1592,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp
   font-size: 11px !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper [class*="_tags_1lzk6_"] {
+html[data-lg-jai="on"][data-lg-route="character"] [class*="_section_13utz_"] .pp-cc-wrapper :is(.pp-cc-tags, .profile-character-card-tags, [class*="_tags_1lzk6_"]) {
   margin: 0 !important;
   padding: 8px 10px 42px !important;
 }
@@ -1798,7 +1888,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_card_lixs0_"] :is(
 }
 
 /* Published chats "Top / New" segmented capsule -> macOS Tahoe frosted glass pill */
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_sortTabs_c0dwn_"] {
+html[data-lg-jai="on"][data-lg-route="character"] :is([class*="_sortTabs_c0dwn_"], [class*="_sortTabs_"]) {
   display: inline-flex !important;
   align-items: center !important;
   gap: 2px !important;
@@ -1809,7 +1899,7 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_sortTabs_c0dwn_"] {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_sortTab_c0dwn_"] {
+html[data-lg-jai="on"][data-lg-route="character"] :is([class*="_sortTab_c0dwn_"], [class*="_sortTab_"]) {
   height: 28px !important;
   padding: 0 12px !important;
   border-radius: 9999px !important;
@@ -1825,12 +1915,12 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_sortTab_c0dwn_"] {
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_sortTab_c0dwn_"]:hover:not([class*="_sortTabActive_c0dwn_"]) {
+html[data-lg-jai="on"][data-lg-route="character"] :is([class*="_sortTab_c0dwn_"], [class*="_sortTab_"]):hover:not([class*="_sortTabActive_c0dwn_"]):not([class*="_sortTabActive_"]) {
   background: rgba(255, 255, 255, 0.08) !important;
   color: rgba(255, 255, 255, 0.92) !important;
 }
 
-html[data-lg-jai="on"][data-lg-route="character"] [class*="_sortTab_c0dwn_"][class*="_sortTabActive_c0dwn_"] {
+html[data-lg-jai="on"][data-lg-route="character"] :is([class*="_sortTab_c0dwn_"], [class*="_sortTab_"]):is([class*="_sortTabActive_c0dwn_"], [class*="_sortTabActive_"]) {
   background: rgba(255, 255, 255, 0.18) !important;
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   color: #ffffff !important;
@@ -1842,8 +1932,12 @@ html[data-lg-jai="on"][data-lg-route="character"] [class*="_sortTab_c0dwn_"][cla
 
 /* Published chats carousel prev/next arrow buttons -> circular Tahoe glass controls */
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_controls_1jy7t_"] {
+  position: static !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  width: 100% !important;
   height: auto !important;
-  margin-bottom: 14px !important;
+  margin: 10px 0 0 !important;
 }
 
 html[data-lg-jai="on"][data-lg-route="character"] [class*="_controlsContainer_1jy7t_"] {

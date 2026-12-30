@@ -219,6 +219,8 @@ describe('Design System Invariants (docs/design-system.md)', () => {
         '--lg-aura-angle',
         '--lg-title-scroll',
         '--lg-title-scroll-dur',
+        '--lg-cta-scroll',
+        '--lg-cta-scroll-dur',
       ]);
 
       const unknown: string[] = [];
@@ -537,6 +539,111 @@ describe('Design System Invariants (docs/design-system.md)', () => {
         }
       }
 
+      expect(violations).toEqual([]);
+    });
+  });
+
+  describe('8. Themed & hashed selector resilience invariants', () => {
+    it('pairs themed [class*="_<part>"][class*="_isbad_"] selectors and excludes _avatarRow from hero card outer shell', () => {
+      const charCss = readProjectFile('src/styles/character-skin.css');
+      const charBridge = readProjectFile('src/shell/CharacterControlsBridge.tsx');
+      const charRules = parseCssRules('src/styles/character-skin.css', charCss);
+
+      const badParts = ['description', 'card', 'title', 'actions', 'stack'] as const;
+      const violations: string[] = [];
+
+      for (const rule of charRules) {
+        for (const sel of splitSelectors(rule.selector)) {
+          for (const part of badParts) {
+            if (sel.includes(`_${part}_isbad_`) && !sel.includes(`[class*="_${part}"][class*="_isbad_"]`)) {
+              violations.push(`character-skin.css missing themed _${part}_isbad_ pair :: ${sel}`);
+            }
+          }
+          const decls = parseDeclarations(rule.body);
+          const setsCardBox = decls.some(
+            ({ prop, value }) =>
+              ((prop === 'background' || prop === 'background-color') && !/transparent|none/i.test(value)) ||
+              (prop === 'box-shadow' && !/^none\b/i.test(value)),
+          );
+          if (
+            setsCardBox &&
+            sel.includes('.character-card-box') &&
+            !getSelectorSubject(sel).includes(':has(') &&
+            !sel.includes(':not([class*="_avatarRow"])') &&
+            !sel.includes('button.chakra-button') &&
+            !sel.includes('a[href*="/profiles/"]')
+          ) {
+            violations.push(`character-skin.css outer .character-card-box missing :not([class*="_avatarRow"]) :: ${sel}`);
+          }
+        }
+      }
+
+      for (const part of badParts) {
+        if (
+          charBridge.includes(`_${part}_isbad_`) &&
+          !charBridge.includes(`[class*="_${part}"][class*="_isbad_"]`)
+        ) {
+          violations.push(`CharacterControlsBridge.tsx missing themed _${part}_isbad_ pair`);
+        }
+      }
+      expect(charBridge).toContain('.character-card-box:not([class*="_avatarRow"])');
+      expect(violations).toEqual([]);
+    });
+
+    it('protects themed _description<Theme>_isbad_ inside creator HTML :not(...) guards and adapters', () => {
+      const violations: string[] = [];
+
+      for (const rule of ALL_RULES) {
+        for (const sel of splitSelectors(rule.selector)) {
+          if (
+            sel.includes(':not([class*="_description_"] *)') &&
+            !sel.includes(':not([class*="_description"][class*="_isbad_"] *)')
+          ) {
+            violations.push(`${rule.file} missing :not([class*="_description"][class*="_isbad_"] *) :: ${sel}`);
+          }
+          if (
+            sel.includes(':not([class*="_description_"])') &&
+            !sel.includes(':not([class*="_description"][class*="_isbad_"])')
+          ) {
+            violations.push(`${rule.file} missing :not([class*="_description"][class*="_isbad_"]) :: ${sel}`);
+          }
+        }
+      }
+
+      expect(readProjectFile('src/adapters/details-animator.ts')).toContain(
+        '[class*="_description"][class*="_isbad_"]',
+      );
+      expect(readProjectFile('src/adapters/title-normalizer.ts')).toContain(
+        '[class*="_description"][class*="_isbad_"]',
+      );
+      expect(violations).toEqual([]);
+    });
+
+    it('neutralizes gj1jh themed character pattern overlays', () => {
+      const charCss = readProjectFile('src/styles/character-skin.css');
+      expect(charCss).toContain('[class*="_patternOverlay_gj1jh_"]');
+      expect(charCss).toContain('[class*="Pattern"][class*="_gj1jh_"]');
+    });
+
+    it('pairs _tags_1lzk6_ and _stack_1lzk6_ with semantic classes and keeps Similar Characters parity', () => {
+      const violations: string[] = [];
+
+      for (const rule of ALL_RULES) {
+        for (const sel of splitSelectors(rule.selector)) {
+          if (sel.includes('_tags_1lzk6_') && !sel.includes('.pp-cc-tags')) {
+            violations.push(`${rule.file} missing .pp-cc-tags alongside _tags_1lzk6_ :: ${sel}`);
+          }
+          if (sel.includes('_stack_1lzk6_') && !sel.includes('.profile-character-card-stack')) {
+            violations.push(
+              `${rule.file} missing .profile-character-card-stack alongside _stack_1lzk6_ :: ${sel}`,
+            );
+          }
+        }
+      }
+
+      const charCss = readProjectFile('src/styles/character-skin.css');
+      expect(charCss).toContain('[class*="_section_13utz_"] .pp-cc-wrapper .pp-cc-description[data-lg-desc-media="true"]');
+      expect(charCss).toContain('[class*="_section_13utz_"] .pp-cc-wrapper:is([class*="_wrapperDefault_"], [class*="_wrapperUnlinked_"])');
       expect(violations).toEqual([]);
     });
   });

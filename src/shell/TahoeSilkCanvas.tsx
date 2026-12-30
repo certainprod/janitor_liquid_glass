@@ -263,6 +263,7 @@ export function TahoeSilkCanvas({ staticOnly: forceStatic = false }: { staticOnl
       width={CANVAS_W}
       height={CANVAS_H}
       aria-hidden="true"
+      data-lg-trusted-canvas=""
       style={{
         width: '100%',
         height: '100%',

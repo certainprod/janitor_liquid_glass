@@ -12,7 +12,7 @@
  */
 
 const SCOPE_SELECTOR =
-  '[class*="_accordionPanel_"], [class*="_messageDisplayWrapper_"], [class*="_description_"], [class*="_entryCard_b9f6y_"], [class*="_macrosCard_"], [class*="_section_zu1b3_"], .box';
+  '[class*="_accordionPanel_"], [class*="_messageDisplayWrapper_"], [class*="_description_"], [class*="_description"][class*="_isbad_"], .character-card-box, [class*="_entryCard_b9f6y_"], [class*="_macrosCard_"], [class*="_section_zu1b3_"], .box';
 
 const ACCORDION_ITEM_SELECTOR =
   '[class*="_characterInfoAccordionItem_"], [class*="_accordionCard_oustq_"], [class*="_section_yisgr_"], [class*="_container_ajdre_"]';

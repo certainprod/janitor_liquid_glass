@@ -337,4 +337,51 @@ describe('card-tags-clamp', () => {
     vi.useRealTimers();
     vi.restoreAllMocks();
   });
+
+  it('handles themed cards using fallback CSS-module classes without .pp-cc-name/.pp-cc-description/.pp-cc-tags', () => {
+    const card = document.createElement('div');
+    card.className = 'profile-character-card-wrapper _wrapperReddit_1lzk6_51';
+
+    const nameRow = document.createElement('div');
+    nameRow.className = '_nameRow_1lzk6_1083';
+    const title = document.createElement('div');
+    title.className = '_nameReddit_1lzk6_587';
+    title.textContent = 'Very Long Reddit Themed Title That Overflows Horizontally';
+    Object.defineProperty(title, 'scrollWidth', { configurable: true, value: 300 });
+    Object.defineProperty(title, 'clientWidth', { configurable: true, value: 180 });
+    nameRow.appendChild(title);
+
+    const desc = document.createElement('div');
+    desc.className = '_descriptionMarkdown_1lzk6_1215';
+    desc.innerHTML = '<p>A long description overflowing the clamped container.</p>';
+    Object.defineProperty(desc, 'scrollHeight', { configurable: true, value: 110 });
+    Object.defineProperty(desc, 'clientHeight', { configurable: true, value: 52 });
+
+    const tagsWrap = document.createElement('div');
+    tagsWrap.className = '_tags_1lzk6_1240';
+    const ul = createTagList(10);
+    ul.className = '_tagsList_1lzk6_1246';
+    mockRowLayout(ul, 2);
+    tagsWrap.appendChild(ul);
+
+    card.append(nameRow, desc, tagsWrap);
+    document.body.appendChild(card);
+
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      cb(0);
+      return 1;
+    });
+
+    const dispose = installCardTagsClamp();
+
+    expect(title.getAttribute('data-lg-title-clipped')).toBe('true');
+    expect(desc.getAttribute('data-lg-desc-clipped')).toBe('true');
+    expect(ul.querySelector('[data-lg-tag-more="true"]')?.textContent).toBe('+3');
+
+    dispose();
+    expect(title.hasAttribute('data-lg-title-clipped')).toBe(false);
+    expect(desc.hasAttribute('data-lg-desc-clipped')).toBe(false);
+    expect(ul.querySelector('[data-lg-tag-more="true"]')).toBeNull();
+    vi.restoreAllMocks();
+  });
 });

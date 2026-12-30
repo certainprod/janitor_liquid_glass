@@ -230,6 +230,9 @@ export function installFirefoxWebGLGuard(): () => void {
     if (isUnreadyMedia(source)) return false;
 
     if (typeof HTMLCanvasElement !== 'undefined' && source instanceof HTMLCanvasElement) {
+      if (source.hasAttribute('data-lg-trusted-canvas')) {
+        return true;
+      }
       if (!source.isConnected && verifiedDetachedCanvases.has(source)) {
         return true;
       }

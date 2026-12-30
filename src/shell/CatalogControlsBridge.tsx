@@ -44,7 +44,7 @@ const CATALOG_SPECS: readonly CatalogControlSpec[] = [
   },
   {
     kind: 'catalog-period',
-    containerSelector: '[class*="_periodToggle_98mcy_"]',
+    containerSelector: '[class*="_periodToggle_"]',
     itemSelector: ':scope > button',
     ariaLabel: 'Trending period',
   },
@@ -85,7 +85,8 @@ function readCatalogActiveIndex(
         item.getAttribute('aria-current') === 'page' ||
         item.getAttribute('aria-current') === 'true' ||
         item.classList.contains('jn-filter-bar__tab--active') ||
-        (typeof item.className === 'string' && item.className.includes('_active_ergpp_')),
+        (typeof item.className === 'string' &&
+          (item.className.includes('_active_ergpp_') || /_active_[a-z0-9]+_/i.test(item.className))),
     );
     return explicitIdx;
   }
@@ -182,6 +183,7 @@ function BridgedCatalogTabs({
     <GlassTabs
       aria-label={spec.ariaLabel}
       size="md"
+      clearLens
       value={state.active}
       onValueChange={(next) => {
         const target = state.options.find((o) => o.value === next);
@@ -199,7 +201,7 @@ function BridgedCatalogTabs({
 /**
  * Watches catalog routes (`/`, `/?segment=...`, `/search`, `/discover`) and
  * mounts real WebGL2 `GlassTabs` controls via React Portals for `.jn-radio-filter`,
- * `.jn-filter-bar`, and `[class*="_periodToggle_98mcy_"]`.
+ * `.jn-filter-bar`, and `[class*="_periodToggle_"]`.
  */
 export function CatalogControlsBridge() {
   const [targets, setTargets] = useState<CatalogPortalTarget[]>([]);
